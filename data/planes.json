@@ -1,0 +1,69 @@
+{
+  "ivaPct": 16,
+  "pruebaGratisDias": 30,
+  "comisionTarjetaPct": 4,
+  "nota": "Los precios no incluyen IVA; abajo de cada uno se muestra el total con IVA.",
+  "terminos": [
+    ["Sin cobro por pedido", "No cobro comisión ni porcentaje por tus ventas, así que no hay que conciliar ventas cada mes. Lo único que se cobra por pago con tarjeta es la tarifa de la pasarela (Mercado Pago), directo a tu cuenta."],
+    ["30 días gratis", "La mensualidad empieza a cobrarse el día 31. Si cancelas antes, no pagas mensualidad."],
+    ["Sin entrada, si quieres", "En Recoger y mesa y en Con entrega puedes arrancar con entrada de $0 en un subdominio mío (por ejemplo, tunegocio.axrobles.com). La entrada de $1,500 + IVA cubre tu dominio propio y el montaje."],
+    ["Sin plazo forzoso", "Cancelas la mensualidad con 30 días de aviso."]
+  ],
+  "planes": [
+    {
+      "id": "recoger",
+      "nombre": "Recoger y mesa",
+      "para": "Cafeterías, heladerías y restaurantes donde el cliente recoge o pide desde la mesa.",
+      "entrada": 1500,
+      "sinEntrada": true,
+      "mensualidad": 990,
+      "tiempo": "Listo en 7 a 14 días",
+      "incluye": [
+        "Menú digital con fotos, categorías y extras, editable desde tu panel",
+        "Pedidos para recoger en tu local",
+        "Pedidos en mesa con código QR (uno por mesa)",
+        "Pago con tarjeta en línea",
+        "Panel de cocina en tiempo real, con avisos y pausa de pedidos",
+        "Seguimiento del pedido para tu cliente",
+        "Cupones y promociones",
+        "Tablero de ventas con exportación a CSV",
+        "Montaje de tu menú y capacitación básica",
+        "Hosting, base de datos, respaldos, soporte y actualizaciones"
+      ]
+    },
+    {
+      "id": "entrega",
+      "nombre": "Con entrega",
+      "para": "Negocios que reparten con su propia gente y quieren dejar de depender de las apps.",
+      "entrada": 1500,
+      "sinEntrada": true,
+      "mensualidad": 1790,
+      "tiempo": "Listo en 2 a 3 semanas",
+      "destacado": true,
+      "incluye": [
+        "Todo lo de Recoger y mesa",
+        "Entrega a domicilio con zonas y costo de envío por distancia",
+        "App de repartidor: recibe el pedido, ve la dirección y marca entregado, con GPS",
+        "Reembolsos solicitados por el cliente y aprobados desde tu panel"
+      ]
+    },
+    {
+      "id": "hechoparati",
+      "nombre": "Hecho para ti",
+      "para": "Negocios grandes o con marca propia que quieren que yo lo configure y lance todo.",
+      "entrada": 4900,
+      "sinEntrada": false,
+      "mensualidad": 2490,
+      "tiempo": "Listo en 3 a 4 semanas",
+      "incluye": [
+        "Todo lo de Con entrega",
+        "Diseño con tu marca: tu identidad aplicada al menú y al sitio de pedidos",
+        "Captura de tu menú completo (hasta 80 productos) y configuración de zonas, cupones y promociones",
+        "Hasta 3 sucursales",
+        "Kit de lanzamiento: QR de mesas y mostrador listos para imprimir, publicaciones para anunciar el arranque, mensaje de difusión por WhatsApp y cupón de lanzamiento",
+        "Capacitación a tu equipo",
+        "Hasta 4 cambios de menú al mes hechos por mí, y soporte prioritario"
+      ]
+    }
+  ]
+}

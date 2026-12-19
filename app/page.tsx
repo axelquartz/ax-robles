@@ -9,6 +9,7 @@ import v from "@/data/vaqueros.json";
 import SavingsCalc from "@/components/SavingsCalc";
 import DeviceShowcase from "@/components/DeviceShowcase";
 import ContactForm from "@/components/ContactForm";
+import Planes from "@/components/Planes";
 import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
 const wrap = "mx-auto max-w-6xl px-5";
@@ -24,7 +25,7 @@ export default function Home() {
             <div>
               <h1 className="text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">Te ayudo a vender más en línea.</h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">
-                Construyo marcas, sitios web y sistemas de pedidos con pago para restaurantes, heladerías y cafeterías. De la identidad al cobro y la cocina, todo conectado y sin comisión por pedido a las apps.
+                Construyo marcas, sitios web y sistemas de pedidos con pago para restaurantes, heladerías y cafeterías. De la identidad al cobro y la cocina, todo conectado y sin cobro por pedido.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <a href={wa("Hola, quiero vender más en línea.")} className={btnPrimary}>Escríbeme por WhatsApp</a>
@@ -84,8 +85,10 @@ export default function Home() {
           </div>
         </section>
 
+        <Planes />
+
         <section id="servicios" className={`${wrap} ${sec}`}>
-          <h2 className="max-w-2xl text-4xl sm:text-6xl">Empieza por lo que necesitas hoy. Crece cuando el negocio lo pida.</h2>
+          <h2 className="max-w-2xl text-4xl sm:text-6xl">Marca y sitio, para verte a la altura de tu producto.</h2>
           <div className="mt-12 divide-y divide-line border-y border-line">
             {services.map((s) => (
               <article key={s.id} className="grid gap-6 py-8 lg:grid-cols-[1fr_1.2fr_auto] lg:gap-12">
@@ -95,18 +98,16 @@ export default function Home() {
                 </div>
                 <ul className="space-y-1.5">{s.entrego.map((e) => <li key={e} className="flex gap-2"><span className="text-accent">+</span>{e}</li>)}</ul>
                 <div className="lg:text-right">
-                  {"etiqueta" in s && <div className="mb-2 inline-block rounded-full border border-line px-3 py-1 text-xs text-accent">{s.etiqueta}</div>}
-                  <div className="text-2xl font-display font-light tracking-tight">{s.precio}</div>
+                  <div className="text-2xl font-display font-light tracking-tight">{s.precio}<span className="text-base text-mute"> + IVA</span></div>
                   {"mensualidad" in s && <div className="mt-1 text-lg text-ink/90">{s.mensualidad}</div>}
                   {"mensualidadIncluye" in s && <div className="mt-1 max-w-[18rem] text-sm text-mute lg:ml-auto">{s.mensualidadIncluye}</div>}
-                  {"despues" in s && <div className="mt-3 max-w-[18rem] text-sm text-mute lg:ml-auto">{s.despues}</div>}
                   {"nota" in s && <div className="mt-1 text-sm text-mute">{s.nota}</div>}
                   <div className="mt-2 text-sm text-mute">{s.tiempo}</div>
                 </div>
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm text-mute">Precios en pesos mexicanos, de referencia. La comisión de la pasarela de pago (Mercado Pago) la paga el negocio por cada cobro con tarjeta; no la cobro yo. Cada proyecto se cotiza por escrito antes de empezar. ¿Tienes una tienda en línea? También la cotizo a la medida.</p>
+          <p className="mt-6 text-sm text-mute">Precios en pesos mexicanos, de referencia, más IVA. Cada proyecto se cotiza por escrito antes de empezar. ¿Tienes una tienda en línea? También la cotizo a la medida.</p>
         </section>
 
         <section id="yo" className={`border-y border-line bg-surface ${sec}`}>

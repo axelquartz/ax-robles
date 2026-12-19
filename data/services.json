@@ -25,25 +25,5 @@
     "precio": "$7,000 – $13,000 MXN",
     "mensualidad": "$600 al mes",
     "mensualidadIncluye": "Hosting, dominio, certificado de seguridad y cambios menores."
-  },
-  {
-    "id": "pedidos",
-    "nombre": "Tu propio sistema de pedidos",
-    "para": "Restaurantes que ya venden y quieren cobrar y entregar a domicilio sin intermediarios.",
-    "entrego": [
-      "Sin comisión por pedido a plataformas de reparto",
-      "Menú con fotos y extras, editable desde tu panel",
-      "Checkout por pasos con pago con tarjeta",
-      "Panel de cocina en tiempo real, con avisos y pausa de pedidos",
-      "Domicilio con envío por distancia, repartidor propio y GPS",
-      "Cupones, promociones y reseñas",
-      "Reembolsos y tablero de ventas con exportación a CSV"
-    ],
-    "tiempo": "4 a 8 semanas",
-    "precio": "$11,000 – $16,000 MXN",
-    "etiqueta": "Precio de lanzamiento, primeros 3 clientes",
-    "mensualidad": "+ $1,500 – $2,500 al mes",
-    "mensualidadIncluye": "Hosting, base de datos, dominio, respaldos, soporte y actualizaciones.",
-    "despues": "Después del lanzamiento: $25,000 – $40,000 MXN de instalación."
   }
 ]
