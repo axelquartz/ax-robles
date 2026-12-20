@@ -60,7 +60,7 @@ export default function SavingsCalc() {
         </dl>
       </div>
       <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`} className="mt-7 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Quiero platicar mi caso</a>
-      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido y los primeros {data.pruebaGratisDias} días son gratis. Cifras sin IVA.</p>
+      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido y la mensualidad de los primeros {data.pruebaGratisDias} días es gratis (la entrada se paga al contratar). Cifras sin IVA.</p>
     </div>
   );
 }

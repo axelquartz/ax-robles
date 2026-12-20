@@ -4,10 +4,30 @@
   "comisionTarjetaPct": 4,
   "nota": "Los precios no incluyen IVA; abajo de cada uno se muestra el total con IVA.",
   "terminos": [
-    ["Sin cobro por pedido", "No cobro comisión ni porcentaje por tus ventas, así que no hay que conciliar ventas cada mes. Lo único que se cobra por pago con tarjeta es la tarifa de la pasarela (Mercado Pago), directo a tu cuenta."],
-    ["30 días gratis", "La mensualidad empieza a cobrarse el día 31. Si cancelas antes, no pagas mensualidad."],
-    ["Sin entrada, si quieres", "En Recoger y mesa y en Con entrega puedes arrancar con entrada de $0 en un subdominio mío (por ejemplo, tunegocio.axrobles.com). La entrada de $1,500 + IVA cubre tu dominio propio y el montaje."],
-    ["Sin plazo forzoso", "Cancelas la mensualidad con 30 días de aviso."]
+    [
+      "Sin cobro por pedido",
+      "No cobro comisión ni porcentaje por tus ventas, así que no hay que conciliar ventas cada mes. Lo único que se cobra por pago con tarjeta es la tarifa de la pasarela (Mercado Pago), directo a tu cuenta."
+    ],
+    [
+      "Entrada desde el día uno",
+      "La entrada se paga al contratar y no se reembolsa: cubre tu dominio propio y el montaje."
+    ],
+    [
+      "30 días de mensualidad gratis",
+      "Los 30 días gratis son solo de la mensualidad, que empieza a cobrarse el día 31. Si cancelas antes de que termine ese mes, no pagas mensualidad."
+    ],
+    [
+      "Sin entrada, si quieres",
+      "En Recoger y mesa y en Con entrega puedes arrancar con entrada de $0 en un subdominio mío (por ejemplo, tunegocio.axrobles.com). La entrada de $1,500 + IVA cubre tu dominio propio y el montaje."
+    ],
+    [
+      "Sin plazo forzoso",
+      "Cancelas la mensualidad con 30 días de aviso."
+    ],
+    [
+      "Tiempos con margen",
+      "El plazo de lanzamiento es estimado y cuenta desde que pagas la entrada y me mandas tu menú y tus datos. Prefiero darte un plazo con margen y entregar antes."
+    ]
   ],
   "planes": [
     {
@@ -17,7 +37,7 @@
       "entrada": 1500,
       "sinEntrada": true,
       "mensualidad": 990,
-      "tiempo": "Listo en 7 a 14 días",
+      "tiempo": "Lanzamiento estimado: 7 a 14 días",
       "incluye": [
         "Menú digital con fotos, categorías y extras, editable desde tu panel",
         "Pedidos para recoger en tu local",
@@ -38,7 +58,7 @@
       "entrada": 1500,
       "sinEntrada": true,
       "mensualidad": 1790,
-      "tiempo": "Listo en 2 a 3 semanas",
+      "tiempo": "Lanzamiento estimado: 2 a 3 semanas",
       "destacado": true,
       "incluye": [
         "Todo lo de Recoger y mesa",
@@ -54,7 +74,7 @@
       "entrada": 4900,
       "sinEntrada": false,
       "mensualidad": 2490,
-      "tiempo": "Listo en 3 a 4 semanas",
+      "tiempo": "Lanzamiento estimado: 3 a 4 semanas",
       "incluye": [
         "Todo lo de Con entrega",
         "Diseño con tu marca: tu identidad aplicada al menú y al sitio de pedidos",
