@@ -31,6 +31,7 @@ export default function Home() {
                 <a href={wa("Hola, quiero vender más en línea.")} className={btnPrimary}>Escríbeme por WhatsApp</a>
                 <Link href="/casos/vaqueros" className={btnGhost}>Ver un sistema funcionando</Link>
               </div>
+              <Link href="/pedidos" className="mt-6 inline-flex items-center gap-2 text-accent underline-offset-4 hover:underline">¿Repartes a domicilio? Pedidos Directos: 30 días sin pagar nada →</Link>
             </div>
             <div className="flex justify-center lg:justify-end"><SavingsCalc /></div>
           </div>

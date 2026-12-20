@@ -39,17 +39,18 @@ function revisarMenu(csv: string): { productos: number; problema: string | null 
   return { productos: lineas.length - 1, problema: null };
 }
 
-// Ligas de pago (Mercado Pago). Se leen al compilar; sin ellas no se muestra ningún botón de pago.
+// Ligas de pago (Mercado Pago), una por producto. Se leen al compilar; sin ellas no se muestra ningún botón de pago.
 const PAGO_ACTIVO = process.env.NEXT_PUBLIC_PAGO_ACTIVO === "1";
-const LIGAS: Record<string, { entrada?: string; mensualidad?: string }> = {
-  recoger: { entrada: process.env.NEXT_PUBLIC_MP_ENTRADA_RECOGER, mensualidad: process.env.NEXT_PUBLIC_MP_MENSUAL_RECOGER },
-  entrega: { entrada: process.env.NEXT_PUBLIC_MP_ENTRADA_ENTREGA, mensualidad: process.env.NEXT_PUBLIC_MP_MENSUAL_ENTREGA },
-  hechoparati: { entrada: process.env.NEXT_PUBLIC_MP_ENTRADA_HECHOPARATI, mensualidad: process.env.NEXT_PUBLIC_MP_MENSUAL_HECHOPARATI },
+const MP = {
+  mensual: process.env.NEXT_PUBLIC_MP_MENSUAL,
+  fundador: process.env.NEXT_PUBLIC_MP_MENSUAL_FUNDADOR,
+  dominio: process.env.NEXT_PUBLIC_MP_DOMINIO,
+  hechoparati: process.env.NEXT_PUBLIC_MP_HECHOPARATI,
 };
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
-  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
+  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
 };
 
 export default function AltaForm() {
@@ -61,12 +62,16 @@ export default function AltaForm() {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
-    if (p && data.planes.some((x) => x.id === p)) setF((v) => ({ ...v, plan: p, dominio: p === "hechoparati" ? "propio" : v.dominio }));
+    if (p && data.planes.some((x) => x.id === p)) setF((v) => ({ ...v, plan: p }));
   }, []);
 
-  const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[1];
+  const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
   const sub = subTocado ? slugify(f.subdominio) : slugify(f.negocio);
-  const entrada = f.dominio === "subdominio" && plan.sinEntrada ? 0 : plan.entrada;
+  // Pagos únicos: Hecho para ti (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
+  const hayFundadores = data.fundadores.lugares > 0;
+  const esFundador = hayFundadores && f.fundador;
+  const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
+  const entrada = plan.entrada + (f.dominio === "propio" ? data.dominioPropio : 0);
   const menu = useMemo(() => revisarMenu(f.menuCsv), [f.menuCsv]);
   const field = "mt-1 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute";
   const set = (k: keyof typeof vacio) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -110,7 +115,7 @@ export default function AltaForm() {
     if (p) { setAviso(p); return; }
     setEstado("enviando");
     try {
-      const cuerpo = { "form-name": "alta", ...f, subdominio: sub, aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
+      const cuerpo = { "form-name": "alta", ...f, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
       const r = await fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -123,16 +128,18 @@ export default function AltaForm() {
   }
 
   if (estado === "enviado") {
-    const ligas = LIGAS[plan.id] ?? {};
-    const pagar = PAGO_ACTIVO && (entrada === 0 || ligas.entrada) && ligas.mensualidad;
+    const ligaMensual = esFundador ? MP.fundador : MP.mensual;
+    const faltaLiga = (plan.id === "hechoparati" && !MP.hechoparati) || (f.dominio === "propio" && !MP.dominio);
+    const pagar = PAGO_ACTIVO && ligaMensual && !faltaLiga;
     return (
       <div className="rounded-3xl border border-line bg-surface p-8" role="status">
         <h2 className="text-3xl">Recibí tu alta{f.negocio ? `, ${f.negocio}` : ""}.</h2>
         <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{f.dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
         {pagar ? (
           <div className="mt-6 space-y-3">
-            {entrada > 0 && ligas.entrada && <a href={ligas.entrada} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar entrada: {mx(conIva(entrada))} con IVA</a>}
-            <a href={ligas.mensualidad} className={`${entrada > 0 ? btnGhost : btnPrimary} w-full justify-center sm:w-auto`}>Activar mensualidad ({data.pruebaGratisDias} días gratis)</a>
+            {plan.id === "hechoparati" && MP.hechoparati && <a href={MP.hechoparati} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar Hecho para ti: {mx(conIva(plan.entrada))} con IVA</a>}
+            {f.dominio === "propio" && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(conIva(data.dominioPropio))} con IVA</a>}
+            <a href={ligaMensual} className={`${entrada > 0 ? btnGhost : btnPrimary} w-full justify-center sm:w-auto`}>Activar mensualidad ({data.pruebaGratisDias} días gratis)</a>
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1}.</p>
           </div>
         ) : (
@@ -156,21 +163,27 @@ export default function AltaForm() {
           <legend className="text-2xl">¿Qué plan quieres?</legend>
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
-              <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id, dominio: p.sinEntrada ? f.dominio : "propio" })} className="mr-3" />
-              <span className="text-xl">{p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} + IVA al mes</span>
+              <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
+              <span className="text-xl">{p.id === "hechoparati" ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} + IVA al mes{p.entrada ? ` + ${mx(p.entrada)} + IVA una vez` : ", sin entrada"}</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className={`block rounded-2xl border p-4 text-sm ${plan.sinEntrada ? "cursor-pointer" : "opacity-50"} ${f.dominio === "subdominio" ? "border-accent/60" : "border-line"}`}>
-              <input type="radio" name="dominio" value="subdominio" disabled={!plan.sinEntrada} checked={f.dominio === "subdominio"} onChange={set("dominio")} className="mr-2" />
-              Subdominio mío, sin entrada <span className="block text-mute">tunegocio.axrobles.com · $0 de entrada</span>
+            <label className={`block cursor-pointer rounded-2xl border p-4 text-sm ${f.dominio === "subdominio" ? "border-accent/60" : "border-line"}`}>
+              <input type="radio" name="dominio" value="subdominio" checked={f.dominio === "subdominio"} onChange={set("dominio")} className="mr-2" />
+              Subdominio, sin costo <span className="block text-mute">tunegocio.axrobles.com</span>
             </label>
             <label className={`block cursor-pointer rounded-2xl border p-4 text-sm ${f.dominio === "propio" ? "border-accent/60" : "border-line"}`}>
               <input type="radio" name="dominio" value="propio" checked={f.dominio === "propio"} onChange={set("dominio")} className="mr-2" />
-              Dominio propio <span className="block text-mute">{mx(plan.entrada)} + IVA de entrada, una vez</span>
+              Dominio propio <span className="block text-mute">{mx(data.dominioPropio)} + IVA, una vez</span>
             </label>
           </div>
+          {hayFundadores && (
+            <label className={`flex cursor-pointer gap-3 rounded-2xl border p-4 text-sm ${f.fundador ? "border-accent/60" : "border-line"}`}>
+              <input type="checkbox" checked={f.fundador} onChange={set("fundador")} className="mt-1" />
+              <span>Quiero el precio de fundador: {mx(data.fundadores.mensualidad)} + IVA al mes por {data.fundadores.meses} meses, {data.fundadores.condicion}. <span className="text-mute">Quedan {data.fundadores.lugares} de {data.fundadores.cupo}.</span></span>
+            </label>
+          )}
         </fieldset>
       )}
 
@@ -243,14 +256,14 @@ export default function AltaForm() {
           <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line text-sm sm:grid-cols-2">
             <div className="bg-bg p-5"><dt className="text-mute">Plan</dt><dd className="mt-1 text-lg">{plan.nombre}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{f.dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Entrada (una vez)</dt><dd className="mt-1 text-lg">{entrada ? `${mx(conIva(entrada))} con IVA` : "$0"}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(conIva(plan.mensualidad))} con IVA, desde el día {data.pruebaGratisDias + 1}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? `${mx(conIva(entrada))} con IVA` : "$0"}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(conIva(mensualidad))} con IVA, desde el día {data.pruebaGratisDias + 1}{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos} producto(s)</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo.replace("Lanzamiento estimado: ", "")}</dd></div>
           </dl>
           <label className="flex gap-3 text-sm">
             <input type="checkbox" checked={f.aceptaTerminos} onChange={set("aceptaTerminos")} className="mt-1" />
-            <span>Leí los <a className="underline" href="/#planes" target="_blank">términos del plan</a>: la entrada no se reembolsa, la mensualidad empieza el día {data.pruebaGratisDias + 1} y se cancela con 30 días de aviso.</span>
+            <span>Leí los <a className="underline" href="/pedidos#planes" target="_blank">términos del plan</a>: la mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1} y puedo cancelar cuando quiera.</span>
           </label>
           <label className="flex gap-3 text-sm">
             <input type="checkbox" checked={f.aceptaWhatsapp} onChange={set("aceptaWhatsapp")} className="mt-1" />

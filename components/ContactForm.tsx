@@ -3,12 +3,12 @@ import { useState } from "react";
 import site from "@/data/site.json";
 
 const giros = ["Restaurante", "Heladería", "Cafetería", "Otro negocio de comida"];
-const necesidades = ["Marca", "Sitio y menú digital", "Pedidos: Recoger y mesa", "Pedidos: Con entrega", "Pedidos: Hecho para ti", "No sé, quiero que me orienten"];
+const necesidades = ["Marca", "Sitio y menú digital", "Pedidos Directos", "Pedidos Directos + Hecho para ti", "No sé, quiero que me orienten"];
 
 type Estado = "libre" | "enviando" | "enviado" | "error";
 
 export default function ContactForm() {
-  const [f, setF] = useState({ nombre: "", contacto: "", giro: giros[0], necesito: necesidades[3], detalle: "", "bot-field": "" });
+  const [f, setF] = useState({ nombre: "", contacto: "", giro: giros[0], necesito: necesidades[2], detalle: "", "bot-field": "" });
   const [estado, setEstado] = useState<Estado>("libre");
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
   const msg = `Hola, soy ${f.nombre || "[mi nombre]"}. Tengo un negocio: ${f.giro}. Me interesa: ${f.necesito}.${f.detalle ? " " + f.detalle : ""}`;

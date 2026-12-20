@@ -1,42 +1,77 @@
 import data from "@/data/planes.json";
 import { wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
-const mx = (n: number) => `$${n.toLocaleString("es-MX")}`;
+const mx = (n: number) => `$${n.toLocaleString("es-MX", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 const conIva = (n: number) => Math.round(n * (1 + data.ivaPct / 100));
 
-/** Los tres planes de pedidos propios. Precios sin IVA con el total con IVA debajo. Los datos viven en data/planes.json. */
+// Ancla de precio: un pedido típico con la comisión típica de una app. Supuestos visibles en la página.
+const ANCLA = { ticket: 150, comisionPct: 25 };
+const comisionApp = (ANCLA.ticket * ANCLA.comisionPct) / 100;
+const porDia = (mensualidad: number) => Math.round(conIva(mensualidad) / 30);
+
+const plan = data.planes.find((p) => p.id === "entrega") ?? data.planes[0];
+const hecho = data.planes.find((p) => p.id === "hechoparati");
+const f = data.fundadores;
+const hayFundadores = f.lugares > 0;
+
+/** Pedidos Directos: un plan, precio de fundador con cupo real y extras de pago único. Los datos viven en data/planes.json. */
 export default function Planes() {
   return (
     <section id="planes" className="mx-auto max-w-6xl px-5 py-24 sm:py-36">
-      <p className="mb-5 text-lg text-mute">Tu propio sistema de pedidos</p>
-      <h2 className="max-w-3xl text-4xl sm:text-6xl">Sin cobro por pedido. {data.pruebaGratisDias} días de mensualidad gratis.</h2>
-      <p className="mt-5 max-w-2xl text-lg text-mute">Elige según cómo vendes. Una entrada baja que cubre dominio y montaje (o arranca sin entrada) y una mensualidad fija: no importa cuántos pedidos recibas, no cobro nada por pedido.</p>
+      <p className="mb-5 text-lg text-mute">{data.producto}</p>
+      <h2 className="max-w-3xl text-4xl sm:text-6xl">Un plan, sin entrada y sin comisión. {data.pruebaGratisDias} días gratis.</h2>
+      <p className="mt-5 max-w-2xl text-lg text-mute">Una mensualidad fija, vendas 100 pedidos o 2,000. Si cancelas antes del día {data.pruebaGratisDias + 1}, no pagas nada.</p>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {data.planes.map((p) => (
-          <article key={p.id} className={`flex flex-col rounded-3xl border p-7 sm:p-8 ${"destacado" in p && p.destacado ? "border-accent/60 bg-surface" : "border-line"}`}>
-            {"destacado" in p && p.destacado && <div className="mb-3 inline-block self-start rounded-full border border-accent/50 px-3 py-1 text-xs text-accent">Para negocios que reparten</div>}
-            <h3 className="text-3xl">{p.nombre}</h3>
-            <p className="mt-2 text-mute">{p.para}</p>
-
-            <div className="mt-6">
+      <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <article className="flex flex-col rounded-3xl border border-accent/60 bg-surface p-7 sm:p-9">
+          <h3 className="text-3xl">{plan.nombre}</h3>
+          <p className="mt-2 text-mute">{plan.para}</p>
+          <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4">
+            <div>
               <div className="text-sm text-mute">Mensualidad</div>
-              <div className="text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(p.mensualidad)}<span className="text-lg text-mute"> + IVA</span></div>
-              <div className="mt-1 text-sm text-mute">{mx(conIva(p.mensualidad))} con IVA · gratis los primeros {data.pruebaGratisDias} días</div>
+              <div className="text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(plan.mensualidad)}<span className="text-lg text-mute"> + IVA</span></div>
+              <div className="mt-1 text-sm text-mute">{mx(conIva(plan.mensualidad))} con IVA, unos {mx(porDia(plan.mensualidad))} al día</div>
             </div>
-            <div className="mt-5">
-              <div className="text-sm text-mute">Entrada única</div>
-              <div className="text-2xl font-display font-light tracking-tight tabular-nums">{mx(p.entrada)}<span className="text-base text-mute"> + IVA</span></div>
-              <div className="mt-1 text-sm text-mute">{mx(conIva(p.entrada))} con IVA · se paga al contratar y no se reembolsa · {p.id === "hechoparati" ? "incluye diseño con tu marca y kit de lanzamiento" : "cubre tu dominio propio y el montaje"}</div>
-              {p.sinEntrada && <div className="mt-1 text-sm text-ink/90">O arranca sin entrada, en un subdominio mío.</div>}
+            <div>
+              <div className="text-sm text-mute">Entrada</div>
+              <div className="text-5xl font-display font-light tracking-tight tabular-nums">$0</div>
+              <div className="mt-1 text-sm text-mute">Arrancas en tunegocio.axrobles.com</div>
             </div>
+          </div>
+          {hayFundadores && (
+            <div className="mt-6 rounded-2xl border border-accent/50 px-4 py-3 text-[15px]">
+              <span className="text-accent">Precio de fundador:</span> {mx(f.mensualidad)} + IVA al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}. <span className="text-mute">Quedan {f.lugares} de {f.cupo}.</span>
+            </div>
+          )}
+          <ul className="mt-6 grid gap-1.5 text-[15px] sm:grid-cols-2 sm:gap-x-6">{plan.incluye.map((x) => <li key={x} className="flex gap-2"><span className="text-accent">+</span>{x}</li>)}</ul>
+          <div className="mt-6 text-sm text-mute">{plan.tiempo}</div>
+          <a href={`/empezar?plan=${plan.id}`} className={`${btnPrimary} mt-6 justify-center`}>Empezar gratis</a>
+          <a href={wa(`Hola, me interesa ${data.producto} (${data.pruebaGratisDias} días gratis).`)} className="mt-3 text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Prefiero preguntar por WhatsApp</a>
+        </article>
 
-            <ul className="mt-6 space-y-1.5 text-[15px]">{p.incluye.map((x) => <li key={x} className="flex gap-2"><span className="text-accent">+</span>{x}</li>)}</ul>
-            <div className="mt-6 text-sm text-mute">{p.tiempo}</div>
-            <a href={`/empezar?plan=${p.id}`} className={`${"destacado" in p && p.destacado ? btnPrimary : btnGhost} mt-6 justify-center`}>Empezar con {p.nombre}</a>
-            <a href={wa(`Hola, me interesa el plan ${p.nombre} (${data.pruebaGratisDias} días de mensualidad gratis).`)} className="mt-3 text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Prefiero preguntar por WhatsApp</a>
-          </article>
-        ))}
+        <div className="flex flex-col gap-6">
+          <div className="rounded-3xl border border-line p-7">
+            <div className="text-sm text-mute">Con una app, de un pedido de {mx(ANCLA.ticket)}</div>
+            <div className="mt-1 text-3xl font-display font-light tracking-tight tabular-nums">{mx(comisionApp)}<span className="text-base text-mute"> se van en comisión</span></div>
+            <p className="mt-2 text-sm text-mute">Con {ANCLA.comisionPct}% de comisión. Con tu sistema no me llevo nada de ese pedido: solo corre la tarifa de Mercado Pago.</p>
+          </div>
+          <div className="rounded-3xl border border-line p-7">
+            <h3 className="text-2xl">Extras, de pago único</h3>
+            <dl className="mt-4 space-y-5 text-[15px]">
+              <div>
+                <dt className="flex justify-between gap-3"><span>Dominio propio</span><span className="tabular-nums">{mx(data.dominioPropio)} + IVA</span></dt>
+                <dd className="mt-1 text-sm text-mute">Tu menú en tu propia dirección, como tunegocio.com. {mx(conIva(data.dominioPropio))} con IVA.</dd>
+              </div>
+              {hecho && (
+                <div>
+                  <dt className="flex justify-between gap-3"><span>{hecho.nombre}</span><span className="tabular-nums">{mx(hecho.entrada)} + IVA</span></dt>
+                  <dd className="mt-1 text-sm text-mute">{hecho.incluye.slice(1).join(". ")}. {mx(conIva(hecho.entrada))} con IVA. {hecho.tiempo}.</dd>
+                  <a href={`/empezar?plan=${hecho.id}`} className={`${btnGhost} mt-3 text-sm`}>Empezar con {hecho.nombre}</a>
+                </div>
+              )}
+            </dl>
+          </div>
+        </div>
       </div>
 
       <dl className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
@@ -44,7 +79,7 @@ export default function Planes() {
           <div key={t} className="bg-bg p-6 sm:p-7"><dt className="text-lg text-accent">{t}</dt><dd className="mt-2 text-mute">{d}</dd></div>
         ))}
       </dl>
-      <p className="mt-6 text-sm text-mute">{data.nota} Precios en pesos mexicanos. Cada proyecto se confirma por escrito antes de empezar. ¿Dudas? Escríbeme y lo vemos con tus números.</p>
+      <p className="mt-6 text-sm text-mute">{data.nota} Precios en pesos mexicanos. ¿Dudas? Escríbeme y lo vemos con tus números.</p>
     </section>
   );
 }
