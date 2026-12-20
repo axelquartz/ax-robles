@@ -33,7 +33,8 @@ export default function Planes() {
 
             <ul className="mt-6 space-y-1.5 text-[15px]">{p.incluye.map((x) => <li key={x} className="flex gap-2"><span className="text-accent">+</span>{x}</li>)}</ul>
             <div className="mt-6 text-sm text-mute">{p.tiempo}</div>
-            <a href={wa(`Hola, me interesa el plan ${p.nombre} (${data.pruebaGratisDias} días de mensualidad gratis).`)} className={`${"destacado" in p && p.destacado ? btnPrimary : btnGhost} mt-6 justify-center`}>Quiero el plan {p.nombre}</a>
+            <a href={`/empezar?plan=${p.id}`} className={`${"destacado" in p && p.destacado ? btnPrimary : btnGhost} mt-6 justify-center`}>Empezar con {p.nombre}</a>
+            <a href={wa(`Hola, me interesa el plan ${p.nombre} (${data.pruebaGratisDias} días de mensualidad gratis).`)} className="mt-3 text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Prefiero preguntar por WhatsApp</a>
           </article>
         ))}
       </div>
