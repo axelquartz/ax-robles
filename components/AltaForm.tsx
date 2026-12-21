@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import data from "@/data/planes.json";
+import pagos from "@/data/pagos.json";
 import site from "@/data/site.json";
 import { btnPrimary, btnGhost } from "@/components/Chrome";
 import MarcaPreview from "@/components/MarcaPreview";
@@ -41,12 +42,13 @@ function revisarMenu(csv: string): { productos: number; problema: string | null 
 }
 
 // Ligas de pago (Mercado Pago), una por producto. Se leen al compilar; sin ellas no se muestra ningún botón de pago.
-const PAGO_ACTIVO = process.env.NEXT_PUBLIC_PAGO_ACTIVO === "1";
+// Las ligas viven en data/pagos.json; las variables de Netlify, si existen, tienen prioridad.
+const PAGO_ACTIVO = process.env.NEXT_PUBLIC_PAGO_ACTIVO ? process.env.NEXT_PUBLIC_PAGO_ACTIVO === "1" : pagos.activo;
 const MP = {
-  mensual: process.env.NEXT_PUBLIC_MP_MENSUAL,
-  fundador: process.env.NEXT_PUBLIC_MP_MENSUAL_FUNDADOR,
-  dominio: process.env.NEXT_PUBLIC_MP_DOMINIO,
-  hechoparati: process.env.NEXT_PUBLIC_MP_HECHOPARATI,
+  mensual: process.env.NEXT_PUBLIC_MP_MENSUAL || pagos.ligas.mensual,
+  fundador: process.env.NEXT_PUBLIC_MP_MENSUAL_FUNDADOR || pagos.ligas.fundador,
+  dominio: process.env.NEXT_PUBLIC_MP_DOMINIO || pagos.ligas.dominio,
+  hechoparati: process.env.NEXT_PUBLIC_MP_HECHOPARATI || pagos.ligas.hechoparati,
 };
 
 const vacio = {
