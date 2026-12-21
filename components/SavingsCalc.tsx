@@ -19,7 +19,7 @@ function Slider({ id, label, value, min, max, step, fmt, onChange }: { id: strin
 
 type Inicial = { pedidos?: number; ticket?: number; comision?: number; migra?: number; plan?: string };
 
-/** Ahorro NETO: solo cuentan los pedidos que pasan a tu canal propio, y se descuentan la mensualidad del plan y la tarifa de la pasarela. Sin IVA.
+/** Ahorro NETO: solo cuentan los pedidos que pasan a tu canal propio, y se descuentan la mensualidad del plan (IVA incluido) y la tarifa de la pasarela.
  *  `inicial` cambia los valores de arranque (por ejemplo, en /pedidos arranca con 300 pedidos y ticket de $200). */
 export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
   const [pedidos, setPedidos] = useState(inicial.pedidos ?? 200);
@@ -68,7 +68,7 @@ export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
         <dl className="mt-4 space-y-1 text-sm">
           <div className="flex justify-between gap-3"><dt className="text-mute">Hoy pagas a las apps</dt><dd className="tabular-nums">{mx(hoy)}/mes</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-mute">Comisión que dejas de pagar, menos {data.comisionTarjetaPct}% de tarjeta</dt><dd className="tabular-nums">{mx(bruto)}/mes</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-mute">Mensualidad (+ IVA)</dt><dd className="tabular-nums">-{mx(plan.mensualidad)}/mes</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-mute">Mensualidad (IVA incluido)</dt><dd className="tabular-nums">-{mx(plan.mensualidad)}/mes</dd></div>
         </dl>
         {equilibrio !== null && (
           <p className="mt-4 rounded-2xl border border-line bg-bg/60 px-4 py-3 text-sm text-mute">
@@ -79,7 +79,7 @@ export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
       </div>
       <a href="/empezar?plan=entrega" className="mt-7 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Empezar gratis</a>
       <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`} className="mt-3 block text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Mandarme este cálculo por WhatsApp</a>
-      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido, no hay entrada y los primeros {data.pruebaGratisDias} días son gratis. El precio de fundador es para los primeros {data.fundadores.cupo}, {data.fundadores.condicion}. Cifras sin IVA.</p>
+      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido, no hay entrada y los primeros {data.pruebaGratisDias} días son gratis. El precio de fundador es para los primeros {data.fundadores.cupo}, {data.fundadores.condicion}. Precios con IVA incluido.</p>
     </div>
   );
 }
