@@ -17,27 +17,39 @@ function Slider({ id, label, value, min, max, step, fmt, onChange }: { id: strin
   );
 }
 
-/** Ahorro NETO: solo cuentan los pedidos que pasan a tu canal propio, y se descuentan la mensualidad del plan y la tarifa de la pasarela. Sin IVA. */
-export default function SavingsCalc() {
-  const [pedidos, setPedidos] = useState(200);
-  const [ticket, setTicket] = useState(150);
-  const [comision, setComision] = useState(25);
-  const [migra, setMigra] = useState(30);
-  const [planId, setPlanId] = useState("recoger");
-  const plan = data.planes.find((p) => p.id === planId) ?? data.planes[0];
+type Inicial = { pedidos?: number; ticket?: number; comision?: number; migra?: number; plan?: string };
+
+/** Ahorro NETO: solo cuentan los pedidos que pasan a tu canal propio, y se descuentan la mensualidad del plan y la tarifa de la pasarela. Sin IVA.
+ *  `inicial` cambia los valores de arranque (por ejemplo, en /pedidos arranca con 300 pedidos y ticket de $200). */
+export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
+  const [pedidos, setPedidos] = useState(inicial.pedidos ?? 200);
+  const [ticket, setTicket] = useState(inicial.ticket ?? 150);
+  const [comision, setComision] = useState(inicial.comision ?? 25);
+  const [migra, setMigra] = useState(inicial.migra ?? 30);
+  const [planId, setPlanId] = useState(inicial.plan ?? "entrega");
+  // Opciones de precio del plan: normal y, mientras haya lugares, fundador.
+  const base = data.planes.find((p) => p.id === "entrega") ?? data.planes[0];
+  const opciones = [
+    { id: "entrega", nombre: base.nombre, mensualidad: base.mensualidad },
+    ...(data.fundadores.lugares > 0 ? [{ id: "fundador", nombre: "Precio fundador", mensualidad: data.fundadores.mensualidad }] : []),
+  ];
+  const plan = opciones.find((p) => p.id === planId) ?? opciones[0];
 
   const ventas = pedidos * ticket;
   const hoy = ventas * (comision / 100);
   const pasan = ventas * (migra / 100);
   const bruto = pasan * (Math.max(0, comision - data.comisionTarjetaPct) / 100);
   const neto = bruto - plan.mensualidad;
-  const msg = `Hola, hice el cálculo en tu sitio: con ${pedidos} pedidos al mes por apps, ticket de ${mx(ticket)}, ${comision}% de comisión y ${migra}% de pedidos pasando a mi canal, el plan ${plan.nombre} me dejaría unos ${mx(neto)} netos al mes. Quiero platicar.`;
+  // Punto de equilibrio: cuántos pedidos directos al mes cubren la mensualidad con este ticket y esta comisión.
+  const ahorroPorPedido = ticket * (Math.max(0, comision - data.comisionTarjetaPct) / 100);
+  const equilibrio = ahorroPorPedido > 0 ? Math.ceil(plan.mensualidad / ahorroPorPedido) : null;
+  const msg = `Hola, hice el cálculo en tu sitio: con ${pedidos} pedidos al mes por apps, ticket de ${mx(ticket)}, ${comision}% de comisión y ${migra}% de pedidos pasando a mi canal, ${plan.nombre} (${mx(plan.mensualidad)} al mes) me dejaría unos ${mx(neto)} netos al mes. Quiero platicar.`;
 
   return (
     <div className="console-in w-full max-w-md rounded-3xl border border-line bg-surface/80 p-6 shadow-[0_40px_120px_-40px_rgba(240,184,107,.3)] backdrop-blur sm:p-8">
       <h2 className="text-2xl leading-tight sm:text-3xl">¿Cuánto podrías recuperar cada mes?</h2>
-      <div className="mt-6 grid grid-cols-3 gap-2" role="group" aria-label="Plan">
-        {data.planes.map((p) => (
+      <div className={`mt-6 grid gap-2 ${opciones.length > 1 ? "grid-cols-2" : "grid-cols-1"}`} role="group" aria-label="Precio">
+        {opciones.map((p) => (
           <button key={p.id} type="button" aria-pressed={p.id === planId} onClick={() => setPlanId(p.id)} className={`rounded-xl border px-2 py-2 text-xs transition sm:text-sm ${p.id === planId ? "border-accent text-accent" : "border-line text-mute hover:border-mute"}`}>
             {p.nombre}<span className="block text-[11px] text-mute">{mx(p.mensualidad)}/mes</span>
           </button>
@@ -50,17 +62,24 @@ export default function SavingsCalc() {
         <Slider id="c-migra" label="Pedidos que pasan a tu canal propio" value={migra} min={10} max={80} step={5} fmt={(n) => `${n}%`} onChange={setMigra} />
       </div>
       <div className="mt-8 border-t border-line pt-6">
-        <div className="text-sm text-mute">Ahorro neto estimado con el plan {plan.nombre}</div>
+        <div className="text-sm text-mute">Ahorro neto estimado con {plan.nombre}</div>
         <div className={`mt-1 text-5xl font-display font-light tracking-tight tabular-nums sm:text-6xl ${neto > 0 ? "text-accent" : "text-mute"}`} aria-live="polite">{mx(neto)}</div>
-        <div className="mt-1 text-mute">{neto > 0 ? <>al mes, <span className="text-ink tabular-nums">{mx(neto * 12)}</span> al año.</> : "al mes: con estos números aún no cubre la mensualidad. Prueba otro plan o más pedidos."}</div>
+        <div className="mt-1 text-mute">{neto > 0 ? <>al mes, <span className="text-ink tabular-nums">{mx(neto * 12)}</span> al año.</> : "al mes: con estos números el ahorro en comisiones aún no cubre la mensualidad. El orden de tus pedidos de WhatsApp no entra en esta cuenta."}</div>
         <dl className="mt-4 space-y-1 text-sm">
           <div className="flex justify-between gap-3"><dt className="text-mute">Hoy pagas a las apps</dt><dd className="tabular-nums">{mx(hoy)}/mes</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-mute">Comisión que dejas de pagar, menos {data.comisionTarjetaPct}% de tarjeta</dt><dd className="tabular-nums">{mx(bruto)}/mes</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-mute">Mensualidad (+ IVA)</dt><dd className="tabular-nums">-{mx(plan.mensualidad)}/mes</dd></div>
         </dl>
+        {equilibrio !== null && (
+          <p className="mt-4 rounded-2xl border border-line bg-bg/60 px-4 py-3 text-sm text-mute">
+            La mensualidad se paga con <span className="text-ink tabular-nums">{equilibrio.toLocaleString("es-MX")} pedidos directos al mes</span>
+            {equilibrio < 30 ? <>, menos de uno al día</> : Math.round(equilibrio / 30) === 1 ? <>, más o menos <span className="text-ink">uno al día</span></> : <>, unos <span className="text-ink tabular-nums">{Math.round(equilibrio / 30)} al día</span></>}. Cada pedido directo te ahorra unos <span className="text-ink tabular-nums">{mx(ahorroPorPedido)}</span>.
+          </p>
+        )}
       </div>
-      <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`} className="mt-7 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Quiero platicar mi caso</a>
-      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido y la mensualidad de los primeros {data.pruebaGratisDias} días es gratis (la entrada se paga al contratar). Cifras sin IVA.</p>
+      <a href="/empezar?plan=entrega" className="mt-7 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Empezar gratis</a>
+      <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`} className="mt-3 block text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Mandarme este cálculo por WhatsApp</a>
+      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido, no hay entrada y los primeros {data.pruebaGratisDias} días son gratis. El precio de fundador es para los primeros {data.fundadores.cupo}, {data.fundadores.condicion}. Cifras sin IVA.</p>
     </div>
   );
 }

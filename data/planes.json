@@ -1,88 +1,78 @@
 {
+  "producto": "Pedidos Directos de AX Robles",
   "ivaPct": 16,
   "pruebaGratisDias": 30,
   "comisionTarjetaPct": 4,
+  "dominioPropio": 1500,
+  "fundadores": {
+    "cupo": 5,
+    "lugares": 5,
+    "mensualidad": 499,
+    "meses": 12,
+    "condicion": "a cambio de un testimonio y de tu permiso para publicar tus números",
+    "nota": "Actualizar \"lugares\" a mano cada vez que entra un fundador; con 0 deja de mostrarse."
+  },
   "nota": "Los precios no incluyen IVA; abajo de cada uno se muestra el total con IVA.",
   "terminos": [
     [
       "Sin cobro por pedido",
-      "No cobro comisión ni porcentaje por tus ventas, así que no hay que conciliar ventas cada mes. Lo único que se cobra por pago con tarjeta es la tarifa de la pasarela (Mercado Pago), directo a tu cuenta."
+      "No cobro comisión ni porcentaje por tus ventas. Lo único que se descuenta por pago con tarjeta es la tarifa de Mercado Pago, que llega directo a tu cuenta."
     ],
     [
-      "Entrada desde el día uno",
-      "La entrada se paga al contratar y no se reembolsa: cubre tu dominio propio y el montaje."
+      "Sin entrada",
+      "Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin pagar nada por adelantado."
     ],
     [
-      "30 días de mensualidad gratis",
-      "Los 30 días gratis son solo de la mensualidad, que empieza a cobrarse el día 31. Si cancelas antes de que termine ese mes, no pagas mensualidad."
+      "30 días gratis",
+      "La mensualidad empieza a cobrarse el día 31. Si cancelas antes, no pagas nada."
     ],
     [
-      "Sin entrada, si quieres",
-      "En Recoger y mesa y en Con entrega puedes arrancar con entrada de $0 en un subdominio mío (por ejemplo, tunegocio.axrobles.com). La entrada de $1,500 + IVA cubre tu dominio propio y el montaje."
+      "Cancela cuando quieras",
+      "No hay plazo forzoso."
     ],
     [
-      "Sin plazo forzoso",
-      "Cancelas la mensualidad con 30 días de aviso."
+      "Tus datos son tuyos",
+      "Si cancelas, te llevas tus pedidos con el nombre y el teléfono de tus clientes en un archivo CSV."
     ],
     [
       "Tiempos con margen",
-      "El plazo de lanzamiento es estimado y cuenta desde que pagas la entrada y me mandas tu menú y tus datos. Prefiero darte un plazo con margen y entregar antes."
+      "El plazo de lanzamiento es estimado y cuenta desde que me mandas tu menú y tus datos. Prefiero darte un plazo con margen y entregar antes."
     ]
   ],
   "planes": [
     {
-      "id": "recoger",
-      "nombre": "Recoger y mesa",
-      "para": "Cafeterías, heladerías y restaurantes donde el cliente recoge o pide desde la mesa.",
-      "entrada": 1500,
-      "sinEntrada": true,
-      "mensualidad": 990,
-      "tiempo": "Lanzamiento estimado: 7 a 14 días",
-      "incluye": [
-        "Menú digital con fotos, categorías y extras, editable desde tu panel",
-        "Pedidos para recoger en tu local",
-        "Pedidos en mesa con código QR (uno por mesa)",
-        "Pago con tarjeta en línea",
-        "Panel de cocina en tiempo real, con avisos y pausa de pedidos",
-        "Seguimiento del pedido para tu cliente",
-        "Cupones y promociones",
-        "Tablero de ventas con exportación a CSV",
-        "Montaje de tu menú y capacitación básica",
-        "Hosting, base de datos, respaldos, soporte y actualizaciones"
-      ]
-    },
-    {
       "id": "entrega",
-      "nombre": "Con entrega",
-      "para": "Negocios que reparten con su propia gente y quieren dejar de depender de las apps.",
-      "entrada": 1500,
+      "nombre": "Pedidos Directos",
+      "para": "Restaurantes que entregan con sus propios repartidores y hoy toman pedidos por WhatsApp o por teléfono.",
+      "entrada": 0,
       "sinEntrada": true,
-      "mensualidad": 1790,
+      "mensualidad": 799,
       "tiempo": "Lanzamiento estimado: 2 a 3 semanas",
-      "destacado": true,
       "incluye": [
-        "Todo lo de Recoger y mesa",
+        "Menú de pedidos con tu logo y tus colores, editable desde tu panel",
+        "Cobro con tarjeta por Mercado Pago, directo a tu cuenta",
+        "Panel de cocina en tiempo real, con avisos y pausa de pedidos",
         "Entrega a domicilio con zonas y costo de envío por distancia",
-        "App de repartidor: recibe el pedido, ve la dirección y marca entregado, con GPS",
-        "Reembolsos solicitados por el cliente y aprobados desde tu panel"
+        "App de repartidor: ve la dirección y marca entregado, con GPS",
+        "Seguimiento del pedido para tu cliente",
+        "También pedidos para recoger y en mesa con QR",
+        "Cupones, promociones y tablero de ventas",
+        "Kit de lanzamiento en tu panel: cupón de \"pide directo\", cartel con QR, stickers para el empaque y mensaje para tus clientes",
+        "Hosting, respaldos, soporte y actualizaciones"
       ]
     },
     {
       "id": "hechoparati",
       "nombre": "Hecho para ti",
-      "para": "Negocios grandes o con marca propia que quieren que yo lo configure y lance todo.",
+      "para": "Si quieres que yo diseñe tu menú a mano y lo deje listo por ti.",
       "entrada": 4900,
-      "sinEntrada": false,
-      "mensualidad": 2490,
+      "sinEntrada": true,
+      "mensualidad": 799,
       "tiempo": "Lanzamiento estimado: 3 a 4 semanas",
       "incluye": [
-        "Todo lo de Con entrega",
-        "Diseño con tu marca: tu identidad aplicada al menú y al sitio de pedidos",
-        "Captura de tu menú completo (hasta 80 productos) y configuración de zonas, cupones y promociones",
-        "Hasta 3 sucursales",
-        "Kit de lanzamiento: QR de mesas y mostrador listos para imprimir, publicaciones para anunciar el arranque, mensaje de difusión por WhatsApp y cupón de lanzamiento",
-        "Capacitación a tu equipo",
-        "Hasta 4 cambios de menú al mes hechos por mí, y soporte prioritario"
+        "Todo lo de Pedidos Directos",
+        "Diseño a mano con tu marca, hecho por mí",
+        "Captura de tu menú completo y configuración de zonas, cupones y promociones"
       ]
     }
   ]

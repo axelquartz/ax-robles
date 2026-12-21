@@ -1,0 +1,5 @@
+categoria,producto,descripcion,precio,opciones,foto
+Hamburguesas,Clásica,Carne de 150 g con queso americano,119,"Término*: Medio, Tres cuartos, Bien cocida | Extras (varios): Tocino +20, Queso extra +15",
+Hamburguesas,Doble,Dos carnes y doble queso,159,"Término*: Medio, Tres cuartos, Bien cocida | Extras (varios): Tocino +20, Queso extra +15",
+Papas,Papas a la francesa,Porción con sal de mar,49,"Tamaño*: Chica, Grande +20",
+Bebidas,Refresco,Lata de 355 ml,30,"Sabor*: Cola, Limón, Naranja",

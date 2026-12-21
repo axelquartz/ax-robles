@@ -1,0 +1,63 @@
+{
+  "nota": "Textos de la página /pedidos. Las preguntas con \"pendiente\": true no se muestran hasta que Axel confirme la respuesta; al confirmarla, se escribe en \"r\" y se quita \"pendiente\".",
+  "hero": {
+    "para": "Para restaurantes de Guadalajara que entregan con sus propios repartidores",
+    "titulo": "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca.",
+    "texto": "Tus clientes arman su pedido y pagan con tarjeta en tu propio link. Tu cocina lo ve al instante y tu repartidor recibe la dirección en su celular. Pruébalo 30 días sin pagar nada.",
+    "puntos": ["Sin entrada", "Sin comisión por pedido", "30 días gratis", "Cancela cuando quieras", "Tus datos son tuyos"]
+  },
+  "problemas": [
+    {
+      "t": "Los pedidos por WhatsApp se enredan.",
+      "d": "Tomar pedidos por mensaje o por teléfono quita tiempo en la hora pico y deja espacio para errores de dirección, de sabor o de cobro."
+    },
+    {
+      "t": "Las apps se quedan con una parte de cada pedido.",
+      "d": "En los planes que Uber Eats publica para México, la comisión va de 25% a 30%. En un pedido de $150, son hasta $45 que no llegan a tu caja."
+    },
+    {
+      "t": "Tu cliente paga más en la app.",
+      "d": "En un ejercicio de Expansión (octubre de 2026), un platillo de $175 terminó en $218 en Uber Eats, $197 en DiDi Food y $187 en Rappi, con envío y cargos de servicio."
+    }
+  ],
+  "pasos": [
+    ["Haz tu alta en línea", "Llenas tus datos, tu horario y tu menú en una plantilla. Son unos minutos, sin llamadas ni juntas."],
+    ["Monto tu tienda", "La armo con lo que mandaste. Lanzamiento estimado de 2 a 3 semanas."],
+    ["Comparte tu link y tu QR", "Tus clientes piden y pagan solos. La cocina lo ve al instante y tu repartidor ve la dirección en su celular."]
+  ],
+  "vistas": [
+    { "t": "Lo que ve tu cliente", "d": "Menú con fotos, opciones obligatorias para que el pedido llegue completo y pago con tarjeta.", "img": "/vaqueros/menu.jpg", "alt": "Menú en el celular del cliente", "w": 780, "h": 1688 },
+    { "t": "Lo que ve tu cocina", "d": "Cada pedido aparece al momento, con aviso sonoro, y avanza con un toque.", "img": "/vaqueros/cocina-2.jpg", "alt": "Panel de cocina con pedidos de ejemplo", "w": 1640, "h": 805 },
+    { "t": "Lo que ve tu cliente al esperar", "d": "El estado del pedido en vivo y el recorrido del repartidor.", "img": "/vaqueros/seguimiento.jpg", "alt": "Seguimiento del pedido con un pedido de ejemplo", "w": 780, "h": 1688 }
+  ],
+  "comparativa": {
+    "cols": ["", "WhatsApp a mano", "Apps de reparto", "Pedidos Directos"],
+    "filas": [
+      ["Comisión por pedido", "$0", "De 25% a 30% en los planes de Uber Eats", "$0. Mensualidad fija"],
+      ["Cobro", "Efectivo o transferencia por confirmar", "Lo cobra la app", "Tarjeta por Mercado Pago, a tu cuenta"],
+      ["Pedido completo", "Depende de quien contesta", "Sí", "Sí: opciones obligatorias por producto"],
+      ["Repartidores", "Los tuyos, coordinados por mensaje", "Los de la app", "Los tuyos, con app y GPS"],
+      ["Tu marca", "Sí", "Junto a tu competencia", "Solo tu negocio"],
+      ["Clientes nuevos", "Los traes tú", "La app sí te los trae", "Los traes tú, con tu link y tu QR"]
+    ],
+    "nota": "No tienes que dejar las apps. Te recomiendo usarlas para que te conozcan clientes nuevos y pasar a tu link a los que ya te piden seguido."
+  },
+  "faq": [
+    { "q": "¿Me garantizas más ventas?", "r": "No. El sistema toma, cobra y organiza tus pedidos sin comisión, pero no hace publicidad por ti: los clientes llegan por tu marca, tu link y tu QR." },
+    { "q": "¿Cuánto cuesta?", "r": "$799 + IVA al mes, sin entrada y sin cobro por pedido. Los primeros 5 restaurantes pagan $499 + IVA al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Aparte, y solo si los quieres: dominio propio por $1,500 + IVA y Hecho para ti por $4,900 + IVA, una vez." },
+    { "q": "¿Puedo probarlo sin pagar?", "r": "Sí. Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin entrada, y los primeros 30 días son gratis. Si cancelas antes del día 31, no pagas nada." },
+    { "q": "¿Me cobras algo por cada pedido?", "r": "No. Lo único que se descuenta por cada pago con tarjeta es la tarifa de Mercado Pago, que llega directo a tu cuenta." },
+    { "q": "¿Qué pasa si quiero cancelar?", "r": "Cancelas cuando quieras; no hay plazo forzoso. Te llevas tus pedidos con el nombre y el teléfono de tus clientes en un archivo CSV." },
+    { "q": "¿Tengo que dejar Rappi, Uber Eats o DiDi?", "r": "No. Te recomiendo seguir en las apps para que te encuentren clientes nuevos y pasar a tu link a los que ya te conocen, con tu QR en el empaque y en el mostrador." },
+    { "q": "¿Quién entrega los pedidos?", "r": "Tus propios repartidores. Usan una app que les muestra la dirección y marca el pedido como entregado, con GPS." },
+    { "q": "¿Necesito juntas o visitas?", "r": "No. El alta se hace en línea: subes tus datos, tu horario y tu menú en una plantilla." },
+    { "q": "¿Cuánto tarda en estar listo?", "r": "De 2 a 3 semanas, o de 3 a 4 con Hecho para ti. El plazo cuenta desde que me mandas tu menú y tus datos." },
+    { "q": "¿Puedo cambiar mi menú y mis precios?", "r": "Sí, desde tu panel, cuando quieras." },
+    { "q": "¿Qué es Hecho para ti?", "r": "Un pago único de $4,900 + IVA para que yo diseñe tu menú a mano con tu marca, capture tu menú completo y configure tus zonas, cupones y promociones." },
+    { "q": "¿Los precios incluyen IVA?", "r": "No. Debajo de cada precio está el total con IVA." },
+    { "q": "¿Me das factura?", "r": "", "pendiente": true },
+    { "q": "¿Quién me ayuda si algo falla en plena hora pico?", "r": "", "pendiente": true },
+    { "q": "¿Sirve si tengo varias sucursales?", "r": "", "pendiente": true },
+    { "q": "¿Me devuelves el dominio propio o Hecho para ti si cancelo?", "r": "", "pendiente": true }
+  ]
+}
