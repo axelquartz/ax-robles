@@ -4,8 +4,11 @@ import { wa, btnPrimary, btnGhost } from "@/components/Chrome";
 const mx = (n: number) => `$${n.toLocaleString("es-MX", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 // Ancla de precio: un pedido típico con la comisión típica de una app. Supuestos visibles en la página.
-const ANCLA = { ticket: 150, comisionPct: 25 };
+const ANCLA = { ticket: 200, comisionPct: 25 };
 const comisionApp = (ANCLA.ticket * ANCLA.comisionPct) / 100;
+// Tarifa de Mercado Pago del mismo pedido: porcentaje + cuota fija, más IVA (data/planes.json).
+const mp = data.tarifaMercadoPago;
+const tarifaMpAncla = Math.round((ANCLA.ticket * (mp.pct / 100) + mp.fijo) * (1 + mp.ivaPct / 100));
 const porDia = (mensualidad: number) => Math.round(mensualidad / 30);
 
 const plan = data.planes.find((p) => p.id === "entrega") ?? data.planes[0];
@@ -18,7 +21,7 @@ export default function Planes() {
   return (
     <section id="planes" className="mx-auto max-w-6xl px-5 py-24 sm:py-36">
       <p className="mb-5 text-lg text-mute">{data.producto}</p>
-      <h2 className="max-w-3xl text-4xl sm:text-6xl">Un plan, sin entrada y sin comisión. {data.pruebaGratisDias} días gratis.</h2>
+      <h2 className="max-w-3xl text-4xl sm:text-6xl">Un plan, sin entrada y sin comisión mía por pedido. {data.pruebaGratisDias} días gratis.</h2>
       <p className="mt-5 max-w-2xl text-lg text-mute">Una mensualidad fija, vendas 100 pedidos o 2,000. Si cancelas antes del día {data.pruebaGratisDias + 1}, no pagas nada.</p>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -52,7 +55,7 @@ export default function Planes() {
           <div className="rounded-3xl border border-line p-7">
             <div className="text-sm text-mute">Con una app, de un pedido de {mx(ANCLA.ticket)}</div>
             <div className="mt-1 text-3xl font-display font-light tracking-tight tabular-nums">{mx(comisionApp)}<span className="text-base text-mute"> se van en comisión</span></div>
-            <p className="mt-2 text-sm text-mute">Con {ANCLA.comisionPct}% de comisión. Con tu sistema no me llevo nada de ese pedido: solo corre la tarifa de Mercado Pago.</p>
+            <p className="mt-2 text-sm text-mute">Con {ANCLA.comisionPct}% de comisión. Con tu sistema yo no me llevo nada de ese pedido. Lo que sí corre es la tarifa de Mercado Pago por el pago con tarjeta, unos {mx(tarifaMpAncla)} {mp.plazo}, y la cobra Mercado Pago, no yo.</p>
           </div>
           <div className="rounded-3xl border border-line p-7">
             <h3 className="text-2xl">Extras, de pago único</h3>

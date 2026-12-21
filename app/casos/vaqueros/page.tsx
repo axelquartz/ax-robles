@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import site from "@/data/site.json";
 import v from "@/data/vaqueros.json";
+import planes from "@/data/planes.json";
 import DeviceShowcase from "@/components/DeviceShowcase";
 import CaseStory, { type Chapter } from "@/components/CaseStory";
 import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/Chrome";
@@ -26,7 +27,7 @@ const capitulos: Chapter[] = [
   {
     titulo: "El cliente paga directo, sin intermediarios.",
     dolor: "Las plataformas de reparto se quedaban con una comisión excesiva de cada pedido.",
-    solucion: "Un checkout de cuatro pasos —resumen, entrega, datos y pago— con tarjeta a través de Mercado Pago. Solo se paga la tarifa de la pasarela.",
+    solucion: "Un checkout de cuatro pasos (resumen, entrega, datos y pago) con tarjeta a través de Mercado Pago. Solo corre la tarifa de Mercado Pago por cada pago.",
     puntos: ["Cero comisión por pedido a plataformas", "Recoger, mesa o domicilio", "Cupones y promociones"],
     img: "/vaqueros/checkout.jpg", label: "Checkout por pasos", tipo: "movil",
   },
@@ -92,7 +93,7 @@ export default function Caso() {
                 <div className="font-display text-8xl font-light leading-none tracking-tighter text-accent sm:text-9xl">0%</div>
                 <div>
                   <h3 className="text-2xl sm:text-3xl">Sin comisión por pedido a las apps de reparto.</h3>
-                  <p className="mt-4 text-mute">Cada pedido llega directo a tu cocina y el cliente es tuyo. Solo pagas la tarifa de la pasarela de pago, no un porcentaje a una plataforma.</p>
+                  <p className="mt-4 text-mute">Cada pedido llega directo a tu cocina y el cliente es tuyo. Solo corre la tarifa de Mercado Pago por cada pago con tarjeta, no un porcentaje a una plataforma.</p>
                 </div>
               </div>
               <div className="flex flex-col justify-between gap-10 bg-bg p-8 sm:p-10">
@@ -134,7 +135,7 @@ export default function Caso() {
               <div>
                 <h3 className="text-2xl font-normal tracking-tight">El resultado</h3>
                 <p className="mt-4 leading-relaxed text-mute">Hoy el restaurante recibe {v.metricas[0].valor} pedidos al mes con un ticket promedio de {v.metricas[2].valor} y un tiempo de entrega de {v.metricas[1].valor} en promedio.</p>
-                <p className="mt-4 leading-relaxed text-mute">No paga comisión por pedido a plataformas de reparto, controla toda la operación y conoce sus números. Es el mismo sistema que puedo construir para tu negocio.</p>
+                <p className="mt-4 leading-relaxed text-mute">No paga comisión por pedido a plataformas de reparto, controla toda la operación y conoce sus números. Es el mismo sistema que hoy ofrezco a otros restaurantes como Pedidos Directos.</p>
               </div>
             </div>
           </div>
@@ -184,11 +185,12 @@ export default function Caso() {
         <section className="hero-glow border-t border-line py-28 text-center sm:py-44">
           <div className="mx-auto max-w-4xl px-5">
             <h2 className="text-5xl leading-[0.98] sm:text-7xl lg:text-8xl">¿Y si tus pedidos fueran tuyos?</h2>
-            <p className="mx-auto mt-8 max-w-xl text-lg text-mute sm:text-xl">Un sistema propio para tu restaurante: más ventas, domicilio bajo tu control y cero comisiones por pedido a las apps. Platicamos y te digo qué necesita tu negocio.</p>
+            <p className="mx-auto mt-8 max-w-xl text-lg text-mute sm:text-xl">Pedidos Directos es este mismo sistema para tu restaurante, con tu marca: una mensualidad fija, sin entrada, sin comisión mía por pedido y {planes.pruebaGratisDias} días gratis.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <a href={wa("Hola, vi el caso de Vaquero's y quiero algo similar.")} className={btnPrimary}>Escríbeme por WhatsApp</a>
-              <Link href="/#servicios" className={btnGhost}>Ver servicios y precios</Link>
+              <a href="/empezar?plan=entrega" className={btnPrimary}>Empezar gratis</a>
+              <Link href="/pedidos" className={btnGhost}>Ver Pedidos Directos y precios</Link>
             </div>
+            <a href={wa("Hola, vi el caso de Vaquero's y quiero saber si Pedidos Directos me sirve.")} className="mt-6 inline-block text-sm text-mute underline underline-offset-4 transition hover:text-ink">O pregúntame por WhatsApp</a>
           </div>
         </section>
       </main>

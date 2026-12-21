@@ -15,7 +15,7 @@ import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/C
 export const metadata: Metadata = {
   title: "Pedidos Directos · AX Robles",
   description:
-    "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca. Menú en línea con pago, panel de cocina y app de repartidor para restaurantes con reparto propio. $949 al mes con IVA incluido, sin entrada, sin comisión y 30 días gratis.",
+    "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca. Menú en línea con pago, panel de cocina y app de repartidor para restaurantes con reparto propio. $949 al mes con IVA incluido, sin entrada, sin comisión por pedido para AX Robles y 30 días gratis.",
   openGraph: {
     title: "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca",
     description: "Sin entrada, sin comisión por pedido y 30 días gratis. Cancela cuando quieras.",
@@ -54,7 +54,7 @@ export default function Pedidos() {
                 <a href="#planes" className={btnGhost}>Ver qué incluye</a>
               </div>
               <p className="mt-6 text-sm text-mute">
-                Ya cobra pedidos reales en Vaquero Wings: {v.metricas[0]?.valor ?? ""} pedidos al mes.{" "}
+                Vaquero Wings ya recibe sus pedidos con este sistema: {v.metricas[0]?.valor ?? ""} al mes.{" "}
                 <a href={site.demoUrl} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">Prueba su menú</a>
               </p>
             </div>
@@ -68,7 +68,8 @@ export default function Pedidos() {
               <dl className="mt-5 divide-y divide-line text-[15px]">
                 {[
                   ["Entrada", "$0"],
-                  ["Comisión por pedido", "$0"],
+                  ["Mi comisión por pedido", "$0"],
+                  ["Tarifa de Mercado Pago", "La cobra Mercado Pago por pago con tarjeta"],
                   ["Prueba", `${dias} días gratis`],
                   ["Plazo forzoso", "Ninguno"],
                   ["Dominio propio (opcional)", `${mx(planes.dominioPropio)}, una vez`],
@@ -105,7 +106,7 @@ export default function Pedidos() {
             </div>
             <p className="mt-10 text-xs text-mute">
               Fuentes:{" "}
-              <a className="underline" href="https://www.uber.com/es-MX/newsroom/uber-eats-comisiones-para-pymes-mexico" target="_blank" rel="noreferrer">Uber Eats, comisiones para PyMEs en México (marzo 2024)</a>;{" "}
+              <a className="underline" href="https://www.uber.com/es-MX/newsroom/uber-eats-comisiones-para-pymes-mexico" target="_blank" rel="noreferrer">Uber Eats, comisiones para PyMEs en México (13 de marzo de 2024)</a>;{" "}
               <a className="underline" href="https://expansion.mx/tecnologia/2026/10/05/pedir-comida-app-cuotas-servicio-profeco" target="_blank" rel="noreferrer">Expansión, 5 de octubre de 2026</a>.
             </p>
           </div>
@@ -197,7 +198,7 @@ export default function Pedidos() {
             <div>
               <h2 className="text-4xl sm:text-6xl">Pruébalo {dias} días sin pagar nada.</h2>
               <p className="mt-5 max-w-xl text-lg text-mute">
-                Arrancas en un subdominio, sin entrada. Si cancelas antes del día {dias + 1}, no pagas nada, y te llevas tus pedidos y los datos de tus clientes. Lo único que corre es la tarifa de Mercado Pago de lo que vendas.
+                Arrancas en un subdominio, sin entrada. Si cancelas antes del día {dias + 1}, no pagas nada, y te llevas tus pedidos y los datos de tus clientes. Lo único que corre es la tarifa que Mercado Pago cobra por cada pago con tarjeta.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">

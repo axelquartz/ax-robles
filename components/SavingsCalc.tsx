@@ -19,11 +19,15 @@ function Slider({ id, label, value, min, max, step, fmt, onChange }: { id: strin
 
 type Inicial = { pedidos?: number; ticket?: number; comision?: number; migra?: number; plan?: string };
 
-/** Ahorro NETO: solo cuentan los pedidos que pasan a tu canal propio, y se descuentan la mensualidad del plan (IVA incluido) y la tarifa de la pasarela.
- *  `inicial` cambia los valores de arranque (por ejemplo, en /pedidos arranca con 300 pedidos y ticket de $200). */
+// Tarifa de Mercado Pago por pago con tarjeta: porcentaje + cuota fija, más IVA (datos en data/planes.json).
+const mp = data.tarifaMercadoPago;
+const tarifaMp = (ticket: number) => (ticket * (mp.pct / 100) + mp.fijo) * (1 + mp.ivaPct / 100);
+
+/** Ahorro NETO: solo cuentan los pedidos que pasan a tu canal propio, y se descuentan la mensualidad del plan (IVA incluido) y la tarifa de Mercado Pago de cada pedido.
+ *  `inicial` cambia los valores de arranque (por ejemplo, en /pedidos arranca con 300 pedidos). */
 export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
   const [pedidos, setPedidos] = useState(inicial.pedidos ?? 200);
-  const [ticket, setTicket] = useState(inicial.ticket ?? 150);
+  const [ticket, setTicket] = useState(inicial.ticket ?? 200);
   const [comision, setComision] = useState(inicial.comision ?? 25);
   const [migra, setMigra] = useState(inicial.migra ?? 30);
   const [planId, setPlanId] = useState(inicial.plan ?? "entrega");
@@ -37,11 +41,11 @@ export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
 
   const ventas = pedidos * ticket;
   const hoy = ventas * (comision / 100);
-  const pasan = ventas * (migra / 100);
-  const bruto = pasan * (Math.max(0, comision - data.comisionTarjetaPct) / 100);
+  // Por cada pedido que pasa a tu link: dejas de pagar la comisión de la app y Mercado Pago cobra su tarifa.
+  const ahorroPorPedido = Math.max(0, ticket * (comision / 100) - tarifaMp(ticket));
+  const bruto = pedidos * (migra / 100) * ahorroPorPedido;
   const neto = bruto - plan.mensualidad;
   // Punto de equilibrio: cuántos pedidos directos al mes cubren la mensualidad con este ticket y esta comisión.
-  const ahorroPorPedido = ticket * (Math.max(0, comision - data.comisionTarjetaPct) / 100);
   const equilibrio = ahorroPorPedido > 0 ? Math.ceil(plan.mensualidad / ahorroPorPedido) : null;
   const msg = `Hola, hice el cálculo en tu sitio: con ${pedidos} pedidos al mes por apps, ticket de ${mx(ticket)}, ${comision}% de comisión y ${migra}% de pedidos pasando a mi canal, ${plan.nombre} (${mx(plan.mensualidad)} al mes) me dejaría unos ${mx(neto)} netos al mes. Quiero platicar.`;
 
@@ -67,7 +71,7 @@ export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
         <div className="mt-1 text-mute">{neto > 0 ? <>al mes, <span className="text-ink tabular-nums">{mx(neto * 12)}</span> al año.</> : "al mes: con estos números el ahorro en comisiones aún no cubre la mensualidad. El orden de tus pedidos de WhatsApp no entra en esta cuenta."}</div>
         <dl className="mt-4 space-y-1 text-sm">
           <div className="flex justify-between gap-3"><dt className="text-mute">Hoy pagas a las apps</dt><dd className="tabular-nums">{mx(hoy)}/mes</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-mute">Comisión que dejas de pagar, menos {data.comisionTarjetaPct}% de tarjeta</dt><dd className="tabular-nums">{mx(bruto)}/mes</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-mute">Comisión que dejas de pagar, menos la tarifa de Mercado Pago</dt><dd className="tabular-nums">{mx(bruto)}/mes</dd></div>
           <div className="flex justify-between gap-3"><dt className="text-mute">Mensualidad (IVA incluido)</dt><dd className="tabular-nums">-{mx(plan.mensualidad)}/mes</dd></div>
         </dl>
         {equilibrio !== null && (
@@ -79,7 +83,7 @@ export default function SavingsCalc({ inicial = {} }: { inicial?: Inicial }) {
       </div>
       <a href="/empezar?plan=entrega" className="mt-7 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Empezar gratis</a>
       <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`} className="mt-3 block text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Mandarme este cálculo por WhatsApp</a>
-      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro nada por pedido, no hay entrada y los primeros {data.pruebaGratisDias} días son gratis. El precio de fundador es para los primeros {data.fundadores.cupo}, {data.fundadores.condicion}. Precios con IVA incluido.</p>
+      <p className="mt-4 text-xs leading-relaxed text-mute">Estimación, no una promesa: solo cuentan los pedidos que pasen a tu canal propio. No cobro comisión por pedido, no hay entrada y los primeros {data.pruebaGratisDias} días son gratis. La tarifa de Mercado Pago se calcula como {mp.pct}% + ${mp.fijo} por pago, más IVA ({mp.plazo}); la cobra Mercado Pago, no yo, y es menor si recibes tu dinero en más días. El precio de fundador es para los primeros {data.fundadores.cupo}, {data.fundadores.condicion}. Precios con IVA incluido.</p>
     </div>
   );
 }

@@ -4,7 +4,7 @@
     "para": "Para restaurantes de Guadalajara que entregan con sus propios repartidores",
     "titulo": "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca.",
     "texto": "Tus clientes arman su pedido y pagan con tarjeta en tu propio link. Tu cocina lo ve al instante y tu repartidor recibe la dirección en su celular. Pruébalo 30 días sin pagar nada.",
-    "puntos": ["Sin entrada", "Sin comisión por pedido", "30 días gratis", "Cancela cuando quieras", "Tus datos son tuyos"]
+    "puntos": ["Sin entrada", "Sin comisión mía por pedido", "30 días gratis", "Cancela cuando quieras", "Tus datos son tuyos"]
   },
   "problemas": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "t": "Las apps se quedan con una parte de cada pedido.",
-      "d": "En los planes que Uber Eats publica para México, la comisión va de 25% a 30%. En un pedido de $150, son hasta $45 que no llegan a tu caja."
+      "d": "En los planes que Uber Eats anunció para México en marzo de 2024, la comisión va de 25% a 30%. En un pedido de $200, son hasta $60 que no llegan a tu caja."
     },
     {
       "t": "Tu cliente paga más en la app.",
@@ -33,8 +33,8 @@
   "comparativa": {
     "cols": ["", "WhatsApp a mano", "Apps de reparto", "Pedidos Directos"],
     "filas": [
-      ["Comisión por pedido", "$0", "De 25% a 30% en los planes de Uber Eats", "$0. Mensualidad fija"],
-      ["Cobro", "Efectivo o transferencia por confirmar", "Lo cobra la app", "Tarjeta por Mercado Pago, a tu cuenta"],
+      ["Comisión por pedido", "$0", "De 25% a 30% en los planes de Uber Eats", "$0 para mí. Mensualidad fija"],
+      ["Cobro", "Efectivo o transferencia por confirmar", "Lo cobra la app", "Tarjeta por Mercado Pago, a tu cuenta, menos la tarifa de Mercado Pago"],
       ["Pedido completo", "Depende de quien contesta", "Sí", "Sí: opciones obligatorias por producto"],
       ["Repartidores", "Los tuyos, coordinados por mensaje", "Los de la app", "Los tuyos, con app y GPS"],
       ["Tu marca", "Sí", "Junto a tu competencia", "Solo tu negocio"],
@@ -44,9 +44,9 @@
   },
   "faq": [
     { "q": "¿Me garantizas más ventas?", "r": "No. El sistema toma, cobra y organiza tus pedidos sin comisión, pero no hace publicidad por ti: los clientes llegan por tu marca, tu link y tu QR." },
-    { "q": "¿Cuánto cuesta?", "r": "$949 al mes, con IVA incluido, sin entrada y sin cobro por pedido. Los primeros 5 restaurantes pagan $599 al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Aparte, y solo si los quieres: dominio propio por $1,790 y Hecho para ti por $5,790, una vez. Todo con IVA incluido." },
+    { "q": "¿Cuánto cuesta?", "r": "$949 al mes, con IVA incluido, sin entrada y sin comisión mía por pedido (Mercado Pago cobra su tarifa por cada pago con tarjeta). Los primeros 5 restaurantes pagan $599 al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Aparte, y solo si los quieres: dominio propio por $1,790 y Hecho para ti por $5,790, una vez. Todo con IVA incluido." },
     { "q": "¿Puedo probarlo sin pagar?", "r": "Sí. Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin entrada, y los primeros 30 días son gratis. Si cancelas antes del día 31, no pagas nada." },
-    { "q": "¿Me cobras algo por cada pedido?", "r": "No. Lo único que se descuenta por cada pago con tarjeta es la tarifa de Mercado Pago, que llega directo a tu cuenta." },
+    { "q": "¿Me cobras algo por cada pedido?", "r": "Yo no: no cobro comisión ni porcentaje por tus pedidos. Lo que sí se descuenta en cada pago con tarjeta es la tarifa de Mercado Pago. La cobra Mercado Pago, no yo, depende del plazo en que quieras recibir tu dinero y la ves en tu propia cuenta. El resto llega directo a ti." },
     { "q": "¿Qué pasa si quiero cancelar?", "r": "Cancelas cuando quieras; no hay plazo forzoso. Te llevas tus pedidos con el nombre y el teléfono de tus clientes en un archivo CSV." },
     { "q": "¿Tengo que dejar Rappi, Uber Eats o DiDi?", "r": "No. Te recomiendo seguir en las apps para que te encuentren clientes nuevos y pasar a tu link a los que ya te conocen, con tu QR en el empaque y en el mostrador." },
     { "q": "¿Quién entrega los pedidos?", "r": "Tus propios repartidores. Usan una app que les muestra la dirección y marca el pedido como entregado, con GPS." },
