@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import data from "@/data/planes.json";
 import site from "@/data/site.json";
 import { btnPrimary, btnGhost } from "@/components/Chrome";
+import MarcaPreview from "@/components/MarcaPreview";
+import { colorDeLogo, hexValido } from "@/lib/marca";
 
 /**
  * Alta en línea: el restaurante elige plan, llena sus datos, su horario y sube su menú en CSV.
@@ -50,7 +52,7 @@ const MP = {
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
-  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
+  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", color: "#C49B6C", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
 };
 
 export default function AltaForm() {
@@ -59,6 +61,9 @@ export default function AltaForm() {
   const [subTocado, setSubTocado] = useState(false);
   const [estado, setEstado] = useState<Estado>("libre");
   const [aviso, setAviso] = useState<string | null>(null);
+  const [logo, setLogo] = useState<File | null>(null);
+  const [logoVista, setLogoVista] = useState<string | null>(null);
+  const [colorTocado, setColorTocado] = useState(false);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
@@ -108,6 +113,20 @@ export default function AltaForm() {
     setAviso(null);
   }
 
+  async function leerLogo(e: React.ChangeEvent<HTMLInputElement>) {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(archivo.type)) { setAviso("Sube tu logo en PNG, JPG, WebP o SVG."); return; }
+    if (archivo.size > 2_000_000) { setAviso("El logo pesa más de 2 MB; súbelo más ligero."); return; }
+    setAviso(null);
+    setLogo(archivo);
+    setLogoVista((anterior) => { if (anterior) URL.revokeObjectURL(anterior); return URL.createObjectURL(archivo); });
+    if (!colorTocado) {
+      const c = await colorDeLogo(archivo);
+      if (c) setF((v) => ({ ...v, color: c }));
+    }
+  }
+
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     if (paso < 4) { avanzar(); return; }
@@ -116,11 +135,20 @@ export default function AltaForm() {
     setEstado("enviando");
     try {
       const cuerpo = { "form-name": "alta", ...f, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
-      const r = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(cuerpo as Record<string, string>).toString(),
-      });
+      // Con logo va como multipart para que Netlify guarde el archivo; sin logo, como siempre.
+      let r: Response;
+      if (logo) {
+        const datos = new FormData();
+        for (const [k, v] of Object.entries(cuerpo)) datos.append(k, String(v));
+        datos.append("logo", logo);
+        r = await fetch("/__forms.html", { method: "POST", body: datos });
+      } else {
+        r = await fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(cuerpo as Record<string, string>).toString(),
+        });
+      }
       setEstado(r.ok ? "enviado" : "error");
     } catch {
       setEstado("error");
@@ -207,6 +235,24 @@ export default function AltaForm() {
             <label className="block text-sm">Instagram (opcional)
               <input className={field} value={f.instagram} onChange={set("instagram")} placeholder="https://instagram.com/tunegocio" />
             </label>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-[1fr_1fr]">
+            <div className="space-y-4">
+              <label className="block text-sm">Tu logo (opcional)
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void leerLogo(e)} className={`${field} file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-bg`} />
+                <span className="mt-1 block text-mute">Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo.</span>
+              </label>
+              <label className="block text-sm">Color de tu marca
+                <span className="mt-1 flex items-center gap-3">
+                  <input type="color" value={hexValido(f.color) ?? "#C49B6C"} onChange={(e) => { setColorTocado(true); setF({ ...f, color: e.target.value.toUpperCase() }); }} className="h-12 w-16 cursor-pointer rounded-xl border border-line bg-surface" aria-label="Elegir color" />
+                  <span className="font-mono text-mute">{hexValido(f.color) ?? "#C49B6C"}</span>
+                </span>
+              </label>
+            </div>
+            <div>
+              <span className="mb-1 block text-sm">Así se verá tu tienda</span>
+              <MarcaPreview nombre={f.negocio} logo={logoVista} color={f.color} />
+            </div>
           </div>
           <label className="block text-sm">Dirección del local
             <input required className={field} value={f.direccion} onChange={set("direccion")} autoComplete="street-address" />
