@@ -18,7 +18,6 @@ type Estado = "libre" | "enviando" | "enviado" | "error";
 
 const PASOS = ["Plan", "Tu negocio", "Horario", "Menú", "Confirmar"];
 const mx = (n: number) => `$${n.toLocaleString("es-MX")}`;
-const conIva = (n: number) => Math.round(n * (1 + data.ivaPct / 100));
 
 const slugify = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " y ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30).replace(/-+$/g, "");
@@ -165,8 +164,8 @@ export default function AltaForm() {
         <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{f.dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
         {pagar ? (
           <div className="mt-6 space-y-3">
-            {plan.id === "hechoparati" && MP.hechoparati && <a href={MP.hechoparati} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar Hecho para ti: {mx(conIva(plan.entrada))} con IVA</a>}
-            {f.dominio === "propio" && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(conIva(data.dominioPropio))} con IVA</a>}
+            {plan.id === "hechoparati" && MP.hechoparati && <a href={MP.hechoparati} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar Hecho para ti: {mx(plan.entrada)}</a>}
+            {f.dominio === "propio" && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(data.dominioPropio)}</a>}
             <a href={ligaMensual} className={`${entrada > 0 ? btnGhost : btnPrimary} w-full justify-center sm:w-auto`}>Activar mensualidad ({data.pruebaGratisDias} días gratis)</a>
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1}.</p>
           </div>
@@ -189,10 +188,11 @@ export default function AltaForm() {
       {paso === 0 && (
         <fieldset className="space-y-4">
           <legend className="text-2xl">¿Qué plan quieres?</legend>
+          <p className="text-sm text-mute">Todos los precios ya incluyen IVA.</p>
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
               <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
-              <span className="text-xl">{p.id === "hechoparati" ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} + IVA al mes{p.entrada ? ` + ${mx(p.entrada)} + IVA una vez` : ", sin entrada"}</span>
+              <span className="text-xl">{p.id === "hechoparati" ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
@@ -203,13 +203,13 @@ export default function AltaForm() {
             </label>
             <label className={`block cursor-pointer rounded-2xl border p-4 text-sm ${f.dominio === "propio" ? "border-accent/60" : "border-line"}`}>
               <input type="radio" name="dominio" value="propio" checked={f.dominio === "propio"} onChange={set("dominio")} className="mr-2" />
-              Dominio propio <span className="block text-mute">{mx(data.dominioPropio)} + IVA, una vez</span>
+              Dominio propio <span className="block text-mute">{mx(data.dominioPropio)}, una vez</span>
             </label>
           </div>
           {hayFundadores && (
             <label className={`flex cursor-pointer gap-3 rounded-2xl border p-4 text-sm ${f.fundador ? "border-accent/60" : "border-line"}`}>
               <input type="checkbox" checked={f.fundador} onChange={set("fundador")} className="mt-1" />
-              <span>Quiero el precio de fundador: {mx(data.fundadores.mensualidad)} + IVA al mes por {data.fundadores.meses} meses, {data.fundadores.condicion}. <span className="text-mute">Quedan {data.fundadores.lugares} de {data.fundadores.cupo}.</span></span>
+              <span>Quiero el precio de fundador: {mx(data.fundadores.mensualidad)} al mes por {data.fundadores.meses} meses, {data.fundadores.condicion}. <span className="text-mute">Quedan {data.fundadores.lugares} de {data.fundadores.cupo}.</span></span>
             </label>
           )}
         </fieldset>
@@ -302,8 +302,8 @@ export default function AltaForm() {
           <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line text-sm sm:grid-cols-2">
             <div className="bg-bg p-5"><dt className="text-mute">Plan</dt><dd className="mt-1 text-lg">{plan.nombre}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{f.dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? `${mx(conIva(entrada))} con IVA` : "$0"}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(conIva(mensualidad))} con IVA, desde el día {data.pruebaGratisDias + 1}{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, desde el día {data.pruebaGratisDias + 1}{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos} producto(s)</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo.replace("Lanzamiento estimado: ", "")}</dd></div>
           </dl>

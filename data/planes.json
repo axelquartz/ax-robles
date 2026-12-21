@@ -1,18 +1,17 @@
 {
   "producto": "Pedidos Directos de AX Robles",
-  "ivaPct": 16,
   "pruebaGratisDias": 30,
   "comisionTarjetaPct": 4,
-  "dominioPropio": 1500,
+  "dominioPropio": 1790,
   "fundadores": {
     "cupo": 5,
     "lugares": 5,
-    "mensualidad": 499,
+    "mensualidad": 599,
     "meses": 12,
     "condicion": "a cambio de un testimonio y de tu permiso para publicar tus números",
     "nota": "Actualizar \"lugares\" a mano cada vez que entra un fundador; con 0 deja de mostrarse."
   },
-  "nota": "Los precios no incluyen IVA; abajo de cada uno se muestra el total con IVA.",
+  "nota": "Todos los precios ya incluyen IVA. Lo que ves es lo que pagas.",
   "terminos": [
     [
       "Sin cobro por pedido",
@@ -46,7 +45,7 @@
       "para": "Restaurantes que entregan con sus propios repartidores y hoy toman pedidos por WhatsApp o por teléfono.",
       "entrada": 0,
       "sinEntrada": true,
-      "mensualidad": 799,
+      "mensualidad": 949,
       "tiempo": "Lanzamiento estimado: 2 a 3 semanas",
       "incluye": [
         "Menú de pedidos con tu logo y tus colores, editable desde tu panel",
@@ -65,9 +64,9 @@
       "id": "hechoparati",
       "nombre": "Hecho para ti",
       "para": "Si quieres que yo diseñe tu menú a mano y lo deje listo por ti.",
-      "entrada": 4900,
+      "entrada": 5790,
       "sinEntrada": true,
-      "mensualidad": 799,
+      "mensualidad": 949,
       "tiempo": "Lanzamiento estimado: 3 a 4 semanas",
       "incluye": [
         "Todo lo de Pedidos Directos",

@@ -15,7 +15,7 @@ import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/C
 export const metadata: Metadata = {
   title: "Pedidos Directos · AX Robles",
   description:
-    "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca. Menú en línea con pago, panel de cocina y app de repartidor para restaurantes con reparto propio. $799 + IVA al mes, sin entrada, sin comisión y 30 días gratis.",
+    "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca. Menú en línea con pago, panel de cocina y app de repartidor para restaurantes con reparto propio. $949 al mes con IVA incluido, sin entrada, sin comisión y 30 días gratis.",
   openGraph: {
     title: "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca",
     description: "Sin entrada, sin comisión por pedido y 30 días gratis. Cancela cuando quieras.",
@@ -61,9 +61,9 @@ export default function Pedidos() {
             {/* La oferta completa en una tarjeta: lo que Axel pidió ver claro. */}
             <div className="console-in w-full max-w-md justify-self-center rounded-3xl border border-line bg-surface/80 p-6 shadow-[0_40px_120px_-40px_rgba(240,184,107,.3)] backdrop-blur sm:p-8 lg:justify-self-end">
               <div className="text-sm text-mute">{planes.producto}</div>
-              <div className="mt-2 text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(base.mensualidad)}<span className="text-lg text-mute"> + IVA al mes</span></div>
+              <div className="mt-2 text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(base.mensualidad)}<span className="text-lg text-mute"> al mes</span></div>
               {fund.lugares > 0 && (
-                <p className="mt-3 rounded-2xl border border-accent/50 px-4 py-3 text-sm">Fundadores: {mx(fund.mensualidad)} + IVA al mes por {fund.meses} meses, {fund.condicion}. <span className="text-mute">Quedan {fund.lugares} de {fund.cupo}.</span></p>
+                <p className="mt-3 rounded-2xl border border-accent/50 px-4 py-3 text-sm">Fundadores: {mx(fund.mensualidad)} al mes por {fund.meses} meses, {fund.condicion}. <span className="text-mute">Quedan {fund.lugares} de {fund.cupo}.</span></p>
               )}
               <dl className="mt-5 divide-y divide-line text-[15px]">
                 {[
@@ -71,13 +71,13 @@ export default function Pedidos() {
                   ["Comisión por pedido", "$0"],
                   ["Prueba", `${dias} días gratis`],
                   ["Plazo forzoso", "Ninguno"],
-                  ["Dominio propio (opcional)", `${mx(planes.dominioPropio)} + IVA, una vez`],
+                  ["Dominio propio (opcional)", `${mx(planes.dominioPropio)}, una vez`],
                 ].map(([k, val]) => (
                   <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-mute">{k}</dt><dd className="text-right tabular-nums">{val}</dd></div>
                 ))}
               </dl>
               <a href="/empezar?plan=entrega" className="mt-6 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Empezar gratis</a>
-              <p className="mt-3 text-center text-xs text-mute">Si cancelas antes del día {dias + 1}, no pagas nada.</p>
+              <p className="mt-3 text-center text-xs text-mute">Precios con IVA incluido. Si cancelas antes del día {dias + 1}, no pagas nada.</p>
             </div>
           </div>
         </section>

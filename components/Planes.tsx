@@ -2,12 +2,11 @@ import data from "@/data/planes.json";
 import { wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
 const mx = (n: number) => `$${n.toLocaleString("es-MX", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
-const conIva = (n: number) => Math.round(n * (1 + data.ivaPct / 100));
 
 // Ancla de precio: un pedido típico con la comisión típica de una app. Supuestos visibles en la página.
 const ANCLA = { ticket: 150, comisionPct: 25 };
 const comisionApp = (ANCLA.ticket * ANCLA.comisionPct) / 100;
-const porDia = (mensualidad: number) => Math.round(conIva(mensualidad) / 30);
+const porDia = (mensualidad: number) => Math.round(mensualidad / 30);
 
 const plan = data.planes.find((p) => p.id === "entrega") ?? data.planes[0];
 const hecho = data.planes.find((p) => p.id === "hechoparati");
@@ -29,8 +28,8 @@ export default function Planes() {
           <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
               <div className="text-sm text-mute">Mensualidad</div>
-              <div className="text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(plan.mensualidad)}<span className="text-lg text-mute"> + IVA</span></div>
-              <div className="mt-1 text-sm text-mute">{mx(conIva(plan.mensualidad))} con IVA, unos {mx(porDia(plan.mensualidad))} al día</div>
+              <div className="text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(plan.mensualidad)}<span className="text-lg text-mute"> al mes</span></div>
+              <div className="mt-1 text-sm text-mute">IVA incluido, unos {mx(porDia(plan.mensualidad))} al día</div>
             </div>
             <div>
               <div className="text-sm text-mute">Entrada</div>
@@ -40,7 +39,7 @@ export default function Planes() {
           </div>
           {hayFundadores && (
             <div className="mt-6 rounded-2xl border border-accent/50 px-4 py-3 text-[15px]">
-              <span className="text-accent">Precio de fundador:</span> {mx(f.mensualidad)} + IVA al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}. <span className="text-mute">Quedan {f.lugares} de {f.cupo}.</span>
+              <span className="text-accent">Precio de fundador:</span> {mx(f.mensualidad)} al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}. <span className="text-mute">Quedan {f.lugares} de {f.cupo}.</span>
             </div>
           )}
           <ul className="mt-6 grid gap-1.5 text-[15px] sm:grid-cols-2 sm:gap-x-6">{plan.incluye.map((x) => <li key={x} className="flex gap-2"><span className="text-accent">+</span>{x}</li>)}</ul>
@@ -59,13 +58,13 @@ export default function Planes() {
             <h3 className="text-2xl">Extras, de pago único</h3>
             <dl className="mt-4 space-y-5 text-[15px]">
               <div>
-                <dt className="flex justify-between gap-3"><span>Dominio propio</span><span className="tabular-nums">{mx(data.dominioPropio)} + IVA</span></dt>
-                <dd className="mt-1 text-sm text-mute">Tu menú en tu propia dirección, como tunegocio.com. {mx(conIva(data.dominioPropio))} con IVA.</dd>
+                <dt className="flex justify-between gap-3"><span>Dominio propio</span><span className="tabular-nums">{mx(data.dominioPropio)}</span></dt>
+                <dd className="mt-1 text-sm text-mute">Tu menú en tu propia dirección, como tunegocio.com.</dd>
               </div>
               {hecho && (
                 <div>
-                  <dt className="flex justify-between gap-3"><span>{hecho.nombre}</span><span className="tabular-nums">{mx(hecho.entrada)} + IVA</span></dt>
-                  <dd className="mt-1 text-sm text-mute">{hecho.incluye.slice(1).join(". ")}. {mx(conIva(hecho.entrada))} con IVA. {hecho.tiempo}.</dd>
+                  <dt className="flex justify-between gap-3"><span>{hecho.nombre}</span><span className="tabular-nums">{mx(hecho.entrada)}</span></dt>
+                  <dd className="mt-1 text-sm text-mute">{hecho.incluye.slice(1).join(". ")}. {hecho.tiempo}.</dd>
                   <a href={`/empezar?plan=${hecho.id}`} className={`${btnGhost} mt-3 text-sm`}>Empezar con {hecho.nombre}</a>
                 </div>
               )}
