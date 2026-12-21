@@ -7,9 +7,9 @@ const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
 const data = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-data" });
 
 export const metadata: Metadata = {
-  title: "AX Robles · Marca, sitio y pedidos en línea para negocios de comida",
+  title: "AX Robles · Pedidos Directos para restaurantes",
   description:
-    "Sistemas de pedidos propios, con pago y panel de cocina, para restaurantes, heladerías y cafeterías. Sin comisión por pedido a las apps.",
+    "Tu propio menú de pedidos en línea, con tu marca, pago con tarjeta, panel de cocina y app de repartidor. $949 al mes con IVA incluido, sin entrada, sin comisión por pedido a las apps y 30 días gratis.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,7 +1,13 @@
 {
   "producto": "Pedidos Directos de AX Robles",
   "pruebaGratisDias": 30,
-  "comisionTarjetaPct": 4,
+  "tarifaMercadoPago": {
+    "pct": 3.49,
+    "fijo": 4,
+    "ivaPct": 16,
+    "plazo": "con el dinero al instante",
+    "nota": "Tarifa de Mercado Pago por cobro en línea con tarjeta: porcentaje + cuota fija por pago, más IVA. La cobra Mercado Pago, no AX Robles. Es menor si el restaurante elige recibir su dinero en 14 o 30 días. Revisar contra la cuenta de Mercado Pago y actualizar aquí si cambia."
+  },
   "dominioPropio": 1790,
   "fundadores": {
     "cupo": 5,
@@ -14,8 +20,8 @@
   "nota": "Todos los precios ya incluyen IVA. Lo que ves es lo que pagas.",
   "terminos": [
     [
-      "Sin cobro por pedido",
-      "No cobro comisión ni porcentaje por tus ventas. Lo único que se descuenta por pago con tarjeta es la tarifa de Mercado Pago, que llega directo a tu cuenta."
+      "Sin comisión mía por pedido",
+      "No cobro comisión ni porcentaje por tus ventas. Lo que sí se descuenta en cada pago con tarjeta es la tarifa de Mercado Pago: la cobra Mercado Pago, no yo, y el resto llega directo a tu cuenta."
     ],
     [
       "Sin entrada",

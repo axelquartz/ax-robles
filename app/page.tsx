@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import site from "@/data/site.json";
-import services from "@/data/services.json";
 import brand from "@/data/brand.json";
-import sitios from "@/data/sitios.json";
+import planes from "@/data/planes.json";
+import o from "@/data/oferta.json";
 import BrandGallery from "@/components/BrandGallery";
 import v from "@/data/vaqueros.json";
 import SavingsCalc from "@/components/SavingsCalc";
@@ -14,6 +14,8 @@ import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/C
 
 const wrap = "mx-auto max-w-6xl px-5";
 const sec = "py-24 sm:py-36";
+const base = planes.planes[0];
+const mx = (n: number) => `$${n.toLocaleString("es-MX")}`;
 
 export default function Home() {
   return (
@@ -23,15 +25,16 @@ export default function Home() {
         <section className="hero-glow">
           <div className={`${wrap} grid items-center gap-16 py-20 sm:py-32 lg:grid-cols-[1.4fr_1fr]`}>
             <div>
-              <h1 className="text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">Te ayudo a vender más en línea.</h1>
+              <p className="text-mute">{o.hero.para}</p>
+              <h1 className="mt-4 text-5xl leading-[1.02] sm:text-7xl lg:text-8xl">Tus pedidos en línea, con tu marca y sin comisión para las apps.</h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">
-                Construyo marcas, sitios web y sistemas de pedidos con pago para restaurantes, heladerías y cafeterías. De la identidad al cobro y la cocina, todo conectado y sin cobro por pedido.
+                Pedidos Directos es tu propio menú de pedidos con pago con tarjeta, panel de cocina y app para tus repartidores. {mx(base.mensualidad)} al mes con IVA incluido, sin entrada, sin comisión mía por pedido y {planes.pruebaGratisDias} días gratis.
               </p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <a href={wa("Hola, quiero vender más en línea.")} className={btnPrimary}>Escríbeme por WhatsApp</a>
-                <Link href="/casos/vaqueros" className={btnGhost}>Ver un sistema funcionando</Link>
+                <a href="/empezar?plan=entrega" className={btnPrimary}>Empezar gratis</a>
+                <Link href="/pedidos" className={btnGhost}>Ver cómo funciona</Link>
               </div>
-              <Link href="/pedidos" className="mt-6 inline-flex items-center gap-2 text-accent underline-offset-4 hover:underline">¿Repartes a domicilio? Pedidos Directos: 30 días sin pagar nada →</Link>
+              <a href={wa("Hola, vi Pedidos Directos en tu sitio y quiero saber si me sirve.")} className="mt-6 inline-flex items-center gap-2 text-accent underline-offset-4 hover:underline">¿Dudas? Escríbeme por WhatsApp →</a>
             </div>
             <div className="flex justify-center lg:justify-end"><SavingsCalc /></div>
           </div>
@@ -57,7 +60,7 @@ export default function Home() {
               <p className="mt-3 text-xs text-mute">
                 Música: “Raving Energy” de Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noreferrer" className="underline">incompetech.com</a>), licencia <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY 4.0</a>.
               </p>
-              <a href="#contacto" className={`${btnPrimary} mt-6`}>Cuéntame de tu negocio</a>
+              <a href="/empezar?plan=entrega" className={`${btnPrimary} mt-6`}>Empezar gratis</a>
             </div>
             <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
               {[
@@ -88,42 +91,14 @@ export default function Home() {
 
         <Planes />
 
-        <section id="servicios" className={`${wrap} ${sec}`}>
-          <h2 className="max-w-2xl text-4xl sm:text-6xl">Marca y sitio, para verte a la altura de tu producto.</h2>
-          <div className="mt-12 divide-y divide-line border-y border-line">
-            {services.map((s) => (
-              <article key={s.id} className="grid gap-6 py-8 lg:grid-cols-[1fr_1.2fr_auto] lg:gap-12">
-                <div>
-                  <h3 className="text-3xl">{s.nombre}</h3>
-                  <p className="mt-2 text-mute">{s.para}</p>
-                </div>
-                <ul className="space-y-1.5">{s.entrego.map((e) => <li key={e} className="flex gap-2"><span className="text-accent">+</span>{e}</li>)}</ul>
-                <div className="lg:text-right">
-                  <div className="text-2xl font-display font-light tracking-tight">{s.precio}<span className="text-base text-mute"> + IVA</span></div>
-                  {"mensualidad" in s && <div className="mt-1 text-lg text-ink/90">{s.mensualidad}</div>}
-                  {"mensualidadIncluye" in s && <div className="mt-1 max-w-[18rem] text-sm text-mute lg:ml-auto">{s.mensualidadIncluye}</div>}
-                  {"nota" in s && <div className="mt-1 text-sm text-mute">{s.nota}</div>}
-                  <div className="mt-2 text-sm text-mute">{s.tiempo}</div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-mute">Precios en pesos mexicanos, de referencia, más IVA. Cada proyecto se cotiza por escrito antes de empezar. ¿Tienes una tienda en línea? También la cotizo a la medida.</p>
-        </section>
-
         <section id="yo" className={`border-y border-line bg-surface ${sec}`}>
           <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.3fr]`}>
             <Image src="/axel-camisa.jpg" alt="Axel Robles" width={1000} height={1250} className="aspect-[4/5] w-full max-w-sm rounded-3xl object-cover object-top" />
             <div>
               <h2 className="text-4xl sm:text-6xl">Trabajas conmigo, no con una agencia.</h2>
-              <p className="mt-5 max-w-xl text-mute">Diseño y programo pensando en la operación: cada comisión, cada pedido perdido y cada devolución cuentan. Me hago cargo de todo, desde la marca hasta la cocina, y trabajas directo conmigo en cada paso. Si algo no ayuda a vender, no lo pongo.</p>
+              <p className="mt-5 max-w-xl text-mute">Soy Axel Robles. Vengo del branding para negocios de comida, y diseño y programo Pedidos Directos pensando en la operación: cada comisión, cada pedido perdido y cada error de dirección cuentan. Yo monto tu tienda con lo que me mandas, sin llamadas ni juntas.</p>
               <ol className="mt-8 space-y-5">
-                {[
-                  ["Platicamos", "Entiendo tu negocio, tus números y qué te está frenando."],
-                  ["Te propongo", "Alcance, tiempo y precio claros por escrito, antes de empezar."],
-                  ["Construyo", "Ves avances cada semana y decides con prototipos reales."],
-                  ["Te acompaño", "Lanzamos, medimos y ajustamos con lo que pase en la operación."],
-                ].map(([t, d], n) => (
+                {o.pasos.map(([t, d], n) => (
                   <li key={t} className="grid grid-cols-[2rem_1fr] gap-3">
                     <span className="font-mono text-sm text-accent">{String(n + 1).padStart(2, "0")}</span>
                     <p><strong className="font-normal text-ink">{t}.</strong> <span className="text-mute">{d}</span></p>
@@ -134,35 +109,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="sitios" className="py-24 sm:py-36">
-          <div className={wrap}>
-            <h2 className="max-w-3xl text-4xl sm:text-6xl">Sitios que se ven y se cargan a la altura de tu producto.</h2>
-            <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              {sitios.map((x) => (
-                <Link key={x.slug} href={`/casos/${x.slug}`} className="group block">
-                  <div className="overflow-hidden rounded-2xl border border-line bg-bg">
-                    <div className="flex gap-1.5 border-b border-line px-4 py-3"><span className="h-2.5 w-2.5 rounded-full bg-line" /><span className="h-2.5 w-2.5 rounded-full bg-line" /><span className="h-2.5 w-2.5 rounded-full bg-line" /></div>
-                    <Image src={x.img} alt={`Sitio de ${x.nombre}`} width={1800} height={1125} sizes="(min-width:1024px) 560px, 100vw" className="aspect-[16/10] w-full object-cover object-top transition duration-700 group-hover:scale-[1.02] motion-reduce:transition-none" />
-                  </div>
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <div className="text-2xl tracking-tight">{x.nombre}</div>
-                    <div className="text-sm text-accent">Ver el caso</div>
-                  </div>
-                  <p className="mt-2 text-sm text-mute">{x.giro}</p>
-                  <p className="mt-3 max-w-xl leading-relaxed text-mute">{x.resumen}</p>
-                  <ul className="mt-4 space-y-1.5 text-sm text-ink/90">
-                    {x.incluye.map((i) => <li key={i} className="flex gap-2"><span className="text-accent">+</span>{i}</li>)}
-                  </ul>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="marca" className="border-y border-line bg-surface py-24 sm:py-36">
           <div className={wrap}>
           <h2 className="max-w-3xl text-4xl sm:text-6xl">Marcas que se antojan.</h2>
-          <p className="mt-4 max-w-xl text-mute">Identidades para heladerías, cafeterías y restaurantes. Toca cada proyecto para verlo completo.</p>
+          <p className="mt-4 max-w-xl text-mute">Identidades que diseñé para heladerías, cafeterías y restaurantes. Con Hecho para ti, diseño tu menú de pedidos a mano con el mismo cuidado. Toca cada proyecto para verlo completo.</p>
           <BrandGallery brands={brand} />
         </div>
         </section>
@@ -171,8 +121,8 @@ export default function Home() {
           <div className={`${wrap} grid gap-12 lg:grid-cols-2`}>
             <div>
               <h2 className="text-4xl sm:text-6xl">Cuéntame de tu negocio.</h2>
-              <p className="mt-5 max-w-md text-mute">Respondo el mismo día hábil. La primera llamada no cuesta y sales con una idea clara, aunque no trabajemos juntos.</p>
-              <a href={wa("Hola, quiero cotizar.")} className="mt-8 inline-block text-accent underline underline-offset-4">O escríbeme directo por WhatsApp</a>
+              <p className="mt-5 max-w-md text-mute">¿Tienes dudas antes de empezar? Déjame tu pregunta y te respondo el mismo día hábil.</p>
+              <a href={wa("Hola, tengo una duda sobre Pedidos Directos.")} className="mt-8 inline-block text-accent underline underline-offset-4">O escríbeme directo por WhatsApp</a>
               <p className="mt-4 text-mute">Correo: <a className="text-ink underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a></p>
             </div>
             <ContactForm />
