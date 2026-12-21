@@ -10,7 +10,7 @@ import Planes from "@/components/Planes";
 import Faq from "@/components/Faq";
 import BarraMovil from "@/components/BarraMovil";
 import ContactForm from "@/components/ContactForm";
-import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/Chrome";
+import { Header, Footer, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
 export const metadata: Metadata = {
   title: "Pedidos Directos · AX Robles",
@@ -54,7 +54,7 @@ export default function Pedidos() {
                 <a href="#planes" className={btnGhost}>Ver qué incluye</a>
               </div>
               <p className="mt-6 text-sm text-mute">
-                Vaquero Wings ya recibe sus pedidos con este sistema: {v.metricas[0]?.valor ?? ""} al mes.{" "}
+                Vaquero Wings ya recibe sus pedidos con este sistema.{" "}
                 <a href={site.demoUrl} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4">Prueba su menú</a>
               </p>
             </div>
@@ -142,9 +142,6 @@ export default function Pedidos() {
             <p className="mb-4 text-lg text-mute">Caso: Vaquero Wings</p>
             <h2 className="max-w-4xl text-4xl sm:text-6xl">Vaquero Wings ya recibe sus pedidos así.</h2>
             <p className="mt-6 max-w-2xl text-lg text-mute">{v.resumen}</p>
-            {v.metricas.some((m) => m.valor) && (
-              <div className="mt-12 grid grid-cols-3 gap-4">{v.metricas.map((m) => <Metric key={m.etiqueta} {...m} />)}</div>
-            )}
           </div>
         </section>
 
