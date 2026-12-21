@@ -50,12 +50,12 @@ export default function Home() {
                 controls
                 preload="none"
                 playsInline
-                poster="/videos/caso-90s.jpg"
-                aria-label="Video de 90 segundos: cómo Vaquero Wings vende directo con su propia plataforma de pedidos"
+                poster="/videos/caso-vaquero.jpg"
+                aria-label="Video de minuto y medio: cómo Vaquero Wings vende directo con su propia plataforma de pedidos"
                 className="aspect-video w-full rounded-3xl border border-line bg-black object-cover shadow-[0_40px_120px_-30px_rgba(240,184,107,.3)]"
               >
-                <source src="/videos/caso-90s.mp4" type="video/mp4" />
-                Tu navegador no reproduce video. <a href="/videos/caso-90s.mp4" className="text-accent underline">Descárgalo aquí</a>.
+                <source src="/videos/caso-vaquero.mp4" type="video/mp4" />
+                Tu navegador no reproduce video. <a href="/videos/caso-vaquero.mp4" className="text-accent underline">Descárgalo aquí</a>.
               </video>
               <p className="mt-3 text-xs text-mute">
                 Música: “Raving Energy” de Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noreferrer" className="underline">incompetech.com</a>), licencia <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">CC BY 4.0</a>.
