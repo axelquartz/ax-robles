@@ -21,7 +21,8 @@ export default function PaqueteMarca({ galeria = "/#marca" }: { galeria?: string
   // Entregables propios del paquete (sin la primera línea, "Todo lo de Hecho para ti", ni la última, "nada físico"),
   // más lo que trae Hecho para ti, para que se vea completo.
   const propios = conMarca.incluye.slice(1, -1);
-  const deHecho = hecho ? hecho.incluye.slice(1) : [];
+  // De Hecho para ti se omite "Diseño a mano con tu marca" porque aquí se dice con la marca nueva.
+  const deHecho = ["Tu menú de pedidos diseñado a mano con tu marca nueva", ...(hecho ? hecho.incluye.slice(2) : [])];
   const notaFisico = conMarca.incluye[conMarca.incluye.length - 1];
   const muestras = (brand as Brand[]).slice(0, 3);
 
