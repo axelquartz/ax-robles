@@ -5,7 +5,7 @@ import v from "@/data/vaqueros.json";
 import planes from "@/data/planes.json";
 import DeviceShowcase from "@/components/DeviceShowcase";
 import CaseStory, { type Chapter } from "@/components/CaseStory";
-import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/Chrome";
+import { Header, Footer, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
 export const metadata = { title: "Vaquero's · Caso de estudio · AX Robles" };
 
@@ -34,7 +34,7 @@ const capitulos: Chapter[] = [
   {
     titulo: "Una cocina que se entera al instante.",
     solucion: "Un tablero donde cada pedido aparece al momento, en columnas por estatus, y avanza con un toque.",
-    puntos: ["Aviso sonoro y notificaciones push", "Notas del cliente destacadas", "Tiempo de entrega promedio de 15 minutos"],
+    puntos: ["Aviso sonoro y notificaciones push", "Notas del cliente destacadas", "Confirmar, preparar y marcar listo con un toque"],
     img: "/vaqueros/cocina-2.jpg", label: "Panel de cocina", tipo: "escritorio", nota: "Pantalla con pedidos de ejemplo.",
   },
   {
@@ -77,13 +77,6 @@ export default function Caso() {
           <DeviceShowcase priority className="mt-14 sm:mt-24" />
         </section>
 
-        {v.metricas.some((m) => m.valor) && (
-          <section className="border-y border-line bg-surface">
-            <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-3">
-              {v.metricas.map((m) => <Metric key={m.etiqueta} {...m} />)}
-            </div>
-          </section>
-        )}
 
         <section className="border-y border-line bg-surface py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
@@ -134,7 +127,7 @@ export default function Caso() {
               </div>
               <div>
                 <h3 className="text-2xl font-normal tracking-tight">El resultado</h3>
-                <p className="mt-4 leading-relaxed text-mute">Hoy el restaurante recibe {v.metricas[0].valor} pedidos al mes con un ticket promedio de {v.metricas[2].valor} y un tiempo de entrega de {v.metricas[1].valor} en promedio.</p>
+                <p className="mt-4 leading-relaxed text-mute">Hoy el restaurante vende directo desde el celular de sus clientes, con pago con tarjeta, envío por distancia y seguimiento en vivo del pedido.</p>
                 <p className="mt-4 leading-relaxed text-mute">No paga comisión por pedido a plataformas de reparto, controla toda la operación y conoce sus números. Es el mismo sistema que hoy ofrezco a otros restaurantes como Pedidos Directos.</p>
               </div>
             </div>

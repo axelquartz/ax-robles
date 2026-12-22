@@ -10,7 +10,7 @@ import SavingsCalc from "@/components/SavingsCalc";
 import DeviceShowcase from "@/components/DeviceShowcase";
 import ContactForm from "@/components/ContactForm";
 import Planes from "@/components/Planes";
-import { Header, Footer, Metric, wa, btnPrimary, btnGhost } from "@/components/Chrome";
+import { Header, Footer, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
 const wrap = "mx-auto max-w-6xl px-5";
 const sec = "py-24 sm:py-36";
@@ -78,9 +78,6 @@ export default function Home() {
               <blockquote className="text-2xl leading-snug tracking-tight sm:text-3xl">“{v.cita.texto}”</blockquote>
               
             </figure>
-            {v.metricas.some((m) => m.valor) && (
-              <div className="mt-12 grid grid-cols-3 gap-4">{v.metricas.map((m) => <Metric key={m.etiqueta} {...m} />)}</div>
-            )}
           </div>
           <DeviceShowcase className="mt-16 sm:mt-24" />
           <div className={`${wrap} mt-4 flex flex-wrap gap-3`}>
