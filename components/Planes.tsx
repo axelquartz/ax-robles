@@ -13,6 +13,7 @@ const porDia = (mensualidad: number) => Math.round(mensualidad / 30);
 
 const plan = data.planes.find((p) => p.id === "entrega") ?? data.planes[0];
 const hecho = data.planes.find((p) => p.id === "hechoparati");
+const conMarca = data.planes.find((p) => p.id === "conmarca");
 const f = data.fundadores;
 const hayFundadores = f.lugares > 0;
 
@@ -69,6 +70,13 @@ export default function Planes() {
                   <dt className="flex justify-between gap-3"><span>{hecho.nombre}</span><span className="tabular-nums">{mx(hecho.entrada)}</span></dt>
                   <dd className="mt-1 text-sm text-mute">{hecho.incluye.slice(1).join(". ")}. {hecho.tiempo}.</dd>
                   <a href={`/empezar?plan=${hecho.id}`} className={`${btnGhost} mt-3 text-sm`}>Empezar con {hecho.nombre}</a>
+                </div>
+              )}
+              {conMarca && (
+                <div>
+                  <dt className="flex justify-between gap-3"><span>{conMarca.nombre}</span><span className="tabular-nums">{mx(conMarca.entrada)}</span></dt>
+                  <dd className="mt-1 text-sm text-mute">{conMarca.incluye.join(". ")}. {conMarca.tiempo}.</dd>
+                  <a href={`/empezar?plan=${conMarca.id}`} className={`${btnGhost} mt-3 text-sm`}>Empezar con {conMarca.nombre}</a>
                 </div>
               )}
             </dl>
