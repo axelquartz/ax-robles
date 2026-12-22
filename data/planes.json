@@ -79,6 +79,23 @@
         "Diseño a mano con tu marca, hecho por mí",
         "Captura de tu menú completo y configuración de zonas, cupones y promociones"
       ]
+    },
+    {
+      "id": "conmarca",
+      "nombre": "Hecho para ti con marca",
+      "para": "Si todavía no tienes logo o quieres renovar tu marca, y que yo deje todo listo por ti.",
+      "entrada": 12000,
+      "sinEntrada": true,
+      "mensualidad": 949,
+      "tiempo": "Lanzamiento estimado: 4 a 6 semanas",
+      "incluye": [
+        "Todo lo de Hecho para ti",
+        "Diseño de tu marca: logo y colores, hecho por mí",
+        "Códigos QR con tu marca para mesa, mostrador y empaque",
+        "Piezas digitales con tu marca: foto de perfil y portada para redes y WhatsApp, y publicaciones para anunciar tu menú",
+        "Todo se entrega en archivos digitales, listos para imprimir o publicar. No incluye impresión ni piezas físicas"
+      ],
+      "nota": "Sin liga de Mercado Pago todavía: quien lo elige en /empezar no ve botón de pago de este paquete; Axel le escribe para el pago."
     }
   ]
 }

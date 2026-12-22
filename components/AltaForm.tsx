@@ -50,6 +50,8 @@ const MP = {
   dominio: process.env.NEXT_PUBLIC_MP_DOMINIO || pagos.ligas.dominio,
   hechoparati: process.env.NEXT_PUBLIC_MP_HECHOPARATI || pagos.ligas.hechoparati,
 };
+// Liga del pago único de cada plan con entrada. Un plan sin liga (como "conmarca" por ahora) no muestra botón de pago: Axel escribe al cliente.
+const ligaEntrada = (id: string): string | undefined => (id === "hechoparati" ? MP.hechoparati : undefined);
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
@@ -73,7 +75,7 @@ export default function AltaForm() {
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
   const sub = subTocado ? slugify(f.subdominio) : slugify(f.negocio);
-  // Pagos únicos: Hecho para ti (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
+  // Pagos únicos: Hecho para ti o Hecho para ti con marca (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
   const hayFundadores = data.fundadores.lugares > 0;
   const esFundador = hayFundadores && f.fundador;
   const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
@@ -158,7 +160,7 @@ export default function AltaForm() {
 
   if (estado === "enviado") {
     const ligaMensual = esFundador ? MP.fundador : MP.mensual;
-    const faltaLiga = (plan.id === "hechoparati" && !MP.hechoparati) || (f.dominio === "propio" && !MP.dominio);
+    const faltaLiga = (plan.entrada > 0 && !ligaEntrada(plan.id)) || (f.dominio === "propio" && !MP.dominio);
     const pagar = PAGO_ACTIVO && ligaMensual && !faltaLiga;
     return (
       <div className="rounded-3xl border border-line bg-surface p-8" role="status">
@@ -166,7 +168,7 @@ export default function AltaForm() {
         <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{f.dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
         {pagar ? (
           <div className="mt-6 space-y-3">
-            {plan.id === "hechoparati" && MP.hechoparati && <a href={MP.hechoparati} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar Hecho para ti: {mx(plan.entrada)}</a>}
+            {plan.entrada > 0 && ligaEntrada(plan.id) && <a href={ligaEntrada(plan.id)} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar {plan.nombre}: {mx(plan.entrada)}</a>}
             {f.dominio === "propio" && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(data.dominioPropio)}</a>}
             <a href={ligaMensual} className={`${entrada > 0 ? btnGhost : btnPrimary} w-full justify-center sm:w-auto`}>Activar mensualidad ({data.pruebaGratisDias} días gratis)</a>
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1}.</p>
@@ -194,7 +196,7 @@ export default function AltaForm() {
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
               <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
-              <span className="text-xl">{p.id === "hechoparati" ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
+              {p.id === "conmarca" && <span className="mb-2 mr-2 inline-flex rounded-full border border-accent/60 px-2.5 py-0.5 text-xs text-accent">Recomendado</span>}<span className="text-xl">{p.id !== data.planes[0].id ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
@@ -242,7 +244,7 @@ export default function AltaForm() {
             <div className="space-y-4">
               <label className="block text-sm">Tu logo (opcional)
                 <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void leerLogo(e)} className={`${field} file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-bg`} />
-                <span className="mt-1 block text-mute">Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo.</span>
+                <span className="mt-1 block text-mute">{f.plan === "conmarca" ? "Con Hecho para ti con marca, yo diseño tu logo y tus colores. Si tienes uno actual, súbelo como referencia." : "Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo."}</span>
               </label>
               <label className="block text-sm">Color de tu marca
                 <span className="mt-1 flex items-center gap-3">

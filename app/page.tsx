@@ -10,6 +10,7 @@ import SavingsCalc from "@/components/SavingsCalc";
 import DeviceShowcase from "@/components/DeviceShowcase";
 import ContactForm from "@/components/ContactForm";
 import Planes from "@/components/Planes";
+import PaqueteMarca from "@/components/PaqueteMarca";
 import { Header, Footer, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
 const wrap = "mx-auto max-w-6xl px-5";
@@ -34,11 +35,17 @@ export default function Home() {
                 <a href="/empezar?plan=entrega" className={btnPrimary}>Empezar gratis</a>
                 <Link href="/pedidos" className={btnGhost}>Ver cómo funciona</Link>
               </div>
+              <a href="#con-marca" className="mt-6 flex max-w-xl items-center gap-3 rounded-2xl border border-accent/60 px-4 py-3 text-[15px] transition hover:bg-surface">
+                <span className="text-accent">Nuevo</span>
+                <span>¿Aún no tienes logo? Te diseño la marca y te dejo todo listo. <span className="text-accent">Ver paquete →</span></span>
+              </a>
               <a href={wa("Hola, vi Pedidos Directos en tu sitio y quiero saber si me sirve.")} className="mt-6 inline-flex items-center gap-2 text-accent underline-offset-4 hover:underline">¿Dudas? Escríbeme por WhatsApp →</a>
             </div>
             <div className="flex justify-center lg:justify-end"><SavingsCalc /></div>
           </div>
         </section>
+
+        <PaqueteMarca galeria="#marca" />
 
         <section id="caso" className="border-y border-line bg-surface py-24 sm:py-36">
           <div className={wrap}>
@@ -109,7 +116,8 @@ export default function Home() {
         <section id="marca" className="border-y border-line bg-surface py-24 sm:py-36">
           <div className={wrap}>
           <h2 className="max-w-3xl text-4xl sm:text-6xl">Marcas que se antojan.</h2>
-          <p className="mt-4 max-w-xl text-mute">Identidades que diseñé para heladerías, cafeterías y restaurantes. Con Hecho para ti, diseño tu menú de pedidos a mano con el mismo cuidado. Toca cada proyecto para verlo completo.</p>
+          <p className="mt-4 max-w-xl text-mute">Identidades que diseñé para heladerías, cafeterías y restaurantes. Con Hecho para ti con marca, diseño la tuya con el mismo cuidado y la llevo a tu menú de pedidos, tus QR y tus redes. Toca cada proyecto para verlo completo.</p>
+          <a href="/empezar?plan=conmarca" className={`${btnGhost} mt-6`}>Quiero mi marca</a>
           <BrandGallery brands={brand} />
         </div>
         </section>
