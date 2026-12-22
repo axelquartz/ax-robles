@@ -75,7 +75,7 @@ export default function AltaForm() {
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
   const sub = subTocado ? slugify(f.subdominio) : slugify(f.negocio);
-  // Pagos únicos: Hecho para ti o Hecho para ti con marca (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
+  // Pagos únicos: Menú armado por mí o Marca nueva + menú armado (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
   const hayFundadores = data.fundadores.lugares > 0;
   const esFundador = hayFundadores && f.fundador;
   const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
@@ -196,7 +196,7 @@ export default function AltaForm() {
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
               <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
-              {p.id === "conmarca" && <span className="mb-2 mr-2 inline-flex rounded-full border border-accent/60 px-2.5 py-0.5 text-xs text-accent">Recomendado</span>}<span className="text-xl">{p.id !== data.planes[0].id ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
+              <span className="text-xl">{p.id !== data.planes[0].id ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
@@ -244,7 +244,7 @@ export default function AltaForm() {
             <div className="space-y-4">
               <label className="block text-sm">Tu logo (opcional)
                 <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void leerLogo(e)} className={`${field} file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-bg`} />
-                <span className="mt-1 block text-mute">{f.plan === "conmarca" ? "Con Hecho para ti con marca, yo diseño tu logo y tus colores. Si tienes uno actual, súbelo como referencia." : "Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo."}</span>
+                <span className="mt-1 block text-mute">{f.plan === "conmarca" ? "Con Marca nueva + menú armado, yo diseño tu logo y tus colores. Si tienes uno actual, súbelo como referencia." : "Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo."}</span>
               </label>
               <label className="block text-sm">Color de tu marca
                 <span className="mt-1 flex items-center gap-3">

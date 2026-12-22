@@ -48,48 +48,55 @@
     {
       "id": "entrega",
       "nombre": "Pedidos Directos",
-      "para": "Restaurantes que entregan con sus propios repartidores y hoy toman pedidos por WhatsApp o por teléfono.",
+      "para": "Para restaurantes que entregan con sus propios repartidores y hoy toman pedidos por WhatsApp o por teléfono.",
       "entrada": 0,
       "sinEntrada": true,
       "mensualidad": 949,
       "tiempo": "Lanzamiento estimado: 2 a 3 semanas",
       "incluye": [
-        "Menú de pedidos con tu logo y tus colores, editable desde tu panel",
+        "Menú de pedidos con tu logo y tus colores, que editas tú desde tu panel",
         "Cobro con tarjeta por Mercado Pago, directo a tu cuenta",
-        "Panel de cocina en tiempo real, con avisos y pausa de pedidos",
+        "Pantalla de cocina en tiempo real, con aviso sonoro y botón para pausar pedidos",
         "Entrega a domicilio con zonas y costo de envío por distancia",
-        "App de repartidor: ve la dirección y marca entregado, con GPS",
+        "App para tus repartidores: ven la dirección y marcan entregado, con GPS",
         "Seguimiento del pedido para tu cliente",
-        "También pedidos para recoger y en mesa con QR",
-        "Cupones, promociones y tablero de ventas",
-        "Kit de lanzamiento en tu panel: cupón de \"pide directo\", cartel con QR, stickers para el empaque y mensaje para tus clientes",
-        "Hosting, respaldos, soporte y actualizaciones"
+        "Pedidos para recoger y en mesa con código QR",
+        "Cupones, promociones y resumen de tus ventas",
+        "Material para anunciarlo: cupón de \"pide directo\", cartel con QR, stickers para el empaque y un mensaje listo para tus clientes",
+        "Hosting, respaldos, soporte y actualizaciones, sin costo extra"
+      ],
+      "puntos": [
+        "Tu menú en línea con tu logo y tus colores; cambias precios y productos cuando quieras",
+        "Tus clientes pagan con tarjeta y el dinero llega a tu cuenta de Mercado Pago",
+        "Tu cocina ve cada pedido al instante, con aviso sonoro",
+        "Entregas con tus repartidores: ven la dirección y marcan entregado, con GPS",
+        "También pedidos para recoger y en mesa con código QR"
       ]
     },
     {
       "id": "hechoparati",
-      "nombre": "Hecho para ti",
-      "para": "Si quieres que yo diseñe tu menú a mano y lo deje listo por ti.",
+      "nombre": "Menú armado por mí",
+      "para": "Si prefieres no capturar nada: yo armo tu menú completo y lo dejo listo para vender, con tu logo y tus colores actuales.",
       "entrada": 5790,
       "sinEntrada": true,
       "mensualidad": 949,
       "tiempo": "Lanzamiento estimado: 3 a 4 semanas",
       "incluye": [
         "Todo lo de Pedidos Directos",
-        "Diseño a mano con tu marca, hecho por mí",
+        "Diseño a mano de tu menú de pedidos con tu logo y tus colores actuales, hecho por mí",
         "Captura de tu menú completo y configuración de zonas, cupones y promociones"
       ]
     },
     {
       "id": "conmarca",
-      "nombre": "Hecho para ti con marca",
-      "para": "Si todavía no tienes logo o quieres renovar tu marca, y que yo deje todo listo por ti.",
+      "nombre": "Marca nueva + menú armado",
+      "para": "Si todavía no tienes logo o quieres renovarlo: diseño tu marca y dejo tu menú de pedidos listo con ella.",
       "entrada": 12000,
       "sinEntrada": true,
       "mensualidad": 949,
       "tiempo": "Lanzamiento estimado: 4 a 6 semanas",
       "incluye": [
-        "Todo lo de Hecho para ti",
+        "Todo lo de Menú armado por mí",
         "Diseño de tu marca: logo y colores, hecho por mí",
         "Códigos QR con tu marca para mesa, mostrador y empaque",
         "Piezas digitales con tu marca: foto de perfil y portada para redes y WhatsApp, y publicaciones para anunciar tu menú",

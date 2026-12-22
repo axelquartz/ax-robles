@@ -7,7 +7,7 @@ import o from "@/data/oferta.json";
 import planes from "@/data/planes.json";
 import SavingsCalc from "@/components/SavingsCalc";
 import Planes from "@/components/Planes";
-import PaqueteMarca from "@/components/PaqueteMarca";
+import Comparativa from "@/components/Comparativa";
 import Faq from "@/components/Faq";
 import BarraMovil from "@/components/BarraMovil";
 import ContactForm from "@/components/ContactForm";
@@ -81,14 +81,11 @@ export default function Pedidos() {
                 ))}
               </dl>
               <a href="/empezar?plan=entrega" className="mt-6 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Empezar gratis</a>
-              {conMarca && <a href="#con-marca" className="mt-3 block text-center text-sm text-accent underline-offset-4 hover:underline">¿Sin logo? Ver el paquete con tu marca →</a>}
+              {conMarca && <a href="#opcional" className="mt-3 block text-center text-sm text-mute underline-offset-4 hover:text-ink hover:underline">¿Sin logo? También puedo diseñártelo (opcional) →</a>}
               <p className="mt-3 text-center text-xs text-mute">Precios con IVA incluido. Si cancelas antes del día {dias + 1}, no pagas nada.</p>
             </div>
           </div>
         </section>
-
-        {/* 1b. Paquete protagonista: marca + menú de pedidos listos, de pago único. */}
-        <PaqueteMarca />
 
         {/* 2. El problema, con datos que el dueño puede revisar. */}
         <section className={`border-y border-line bg-surface ${sec}`}>
@@ -172,23 +169,8 @@ export default function Pedidos() {
         <section className={`border-y border-line bg-surface ${sec}`}>
           <div className={wrap}>
             <h2 className="max-w-3xl text-4xl sm:text-6xl">WhatsApp, apps y tu propio sistema, lado a lado.</h2>
-            <div className="mt-12 overflow-x-auto rounded-3xl border border-line bg-bg">
-              <table className="w-full min-w-[44rem] text-left">
-                <thead>
-                  <tr className="border-b border-line text-sm text-mute">
-                    {o.comparativa.cols.map((c, i) => <th key={i} scope="col" className={`p-4 font-normal sm:p-5 ${i === o.comparativa.cols.length - 1 ? "text-accent" : ""}`}>{c}</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {o.comparativa.filas.map(([a, ...resto]) => (
-                    <tr key={a} className="border-b border-line last:border-0">
-                      <th scope="row" className="p-4 font-normal text-mute sm:p-5">{a}</th>
-                      {resto.map((c, i) => <td key={i} className={`p-4 sm:p-5 ${i === resto.length - 1 ? "text-ink" : "text-mute"}`}>{c}</td>)}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className="mt-5 max-w-2xl text-lg text-mute">{o.comparativa.intro}</p>
+            <Comparativa cols={o.comparativa.cols} filas={o.comparativa.filas} />
             <p className="mt-6 max-w-2xl text-mute">{o.comparativa.nota}</p>
           </div>
         </section>
