@@ -87,12 +87,6 @@
         "Con tarjeta en tu propio menú; el dinero llega a tu cuenta de Mercado Pago (que cobra su tarifa por pago)"
       ],
       [
-        "¿El pedido llega completo?",
-        "Depende de cómo lo escriba el cliente y de quién conteste",
-        "Sí",
-        "Sí: el cliente elige sabor, tamaño y dirección antes de pagar"
-      ],
-      [
         "¿Quién entrega?",
         "Tus repartidores, coordinados por mensajes",
         "Los repartidores de la app",
@@ -103,16 +97,10 @@
         "Tuya",
         "Tu negocio aparece junto a tu competencia",
         "Tuya: solo tu negocio, con tu logo y tus colores"
-      ],
-      [
-        "¿Quién te trae clientes nuevos?",
-        "Tú",
-        "La app te muestra a clientes nuevos",
-        "Tú, con tu link y tu código QR"
       ]
     ],
     "nota": "No tienes que dejar las apps. Te recomiendo seguir en ellas para que te conozcan clientes nuevos, y pasar a tu link a los que ya te piden seguido.",
-    "intro": "Las tres formas de recibir pedidos, con lo que cambia en el día a día de tu restaurante."
+    "intro": ""
   },
   "faq": [
     {
