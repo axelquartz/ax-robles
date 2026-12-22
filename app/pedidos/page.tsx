@@ -7,6 +7,7 @@ import o from "@/data/oferta.json";
 import planes from "@/data/planes.json";
 import SavingsCalc from "@/components/SavingsCalc";
 import Planes from "@/components/Planes";
+import PaqueteMarca from "@/components/PaqueteMarca";
 import Faq from "@/components/Faq";
 import BarraMovil from "@/components/BarraMovil";
 import ContactForm from "@/components/ContactForm";
@@ -30,6 +31,7 @@ const msgWa = "Hola, vi Pedidos Directos en tu sitio y quiero saber si me sirve.
 const dias = planes.pruebaGratisDias;
 const base = planes.planes[0];
 const fund = planes.fundadores;
+const conMarca = planes.planes.find((p) => p.id === "conmarca");
 const mx = (n: number) => `$${n.toLocaleString("es-MX")}`;
 
 export default function Pedidos() {
@@ -73,15 +75,20 @@ export default function Pedidos() {
                   ["Prueba", `${dias} días gratis`],
                   ["Plazo forzoso", "Ninguno"],
                   ["Dominio propio (opcional)", `${mx(planes.dominioPropio)}, una vez`],
+                  ...(conMarca ? [[`${conMarca.nombre} (opcional)`, `${mx(conMarca.entrada)}, una vez`]] : []),
                 ].map(([k, val]) => (
                   <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-mute">{k}</dt><dd className="text-right tabular-nums">{val}</dd></div>
                 ))}
               </dl>
               <a href="/empezar?plan=entrega" className="mt-6 flex w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white">Empezar gratis</a>
+              {conMarca && <a href="#con-marca" className="mt-3 block text-center text-sm text-accent underline-offset-4 hover:underline">¿Sin logo? Ver el paquete con tu marca →</a>}
               <p className="mt-3 text-center text-xs text-mute">Precios con IVA incluido. Si cancelas antes del día {dias + 1}, no pagas nada.</p>
             </div>
           </div>
         </section>
+
+        {/* 1b. Paquete protagonista: marca + menú de pedidos listos, de pago único. */}
+        <PaqueteMarca />
 
         {/* 2. El problema, con datos que el dueño puede revisar. */}
         <section className={`border-y border-line bg-surface ${sec}`}>
