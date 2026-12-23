@@ -43,6 +43,7 @@ function revisarMenu(csv: string): { productos: number; problema: string | null 
 
 // Horario por día: genera el mismo texto que entiende el script de alta ("Lun 13:00-22:00; Dom cerrado").
 type Dia = { d: string; abierto: boolean; abre: string; cierra: string };
+const NOMBRE_DIA: Record<string, string> = { Lun: "lunes", Mar: "martes", "Mié": "miércoles", Jue: "jueves", Vie: "viernes", "Sáb": "sábado", Dom: "domingo" };
 const DIAS_INICIO: Dia[] = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => ({ d, abierto: true, abre: "13:00", cierra: "22:00" }));
 const horarioTexto = (dias: Dia[]) => dias.map((x) => (x.abierto && x.abre && x.cierra ? `${x.d} ${x.abre}-${x.cierra}` : `${x.d} cerrado`)).join("; ");
 
@@ -92,6 +93,7 @@ export default function AltaForm() {
   const [dias, setDias] = useState<Dia[]>(DIAS_INICIO);
   const [modoMenu, setModoMenu] = useState<"lista" | "csv">("lista");
   const [prods, setProds] = useState<Prod[]>([{ ...PROD_VACIO }, { ...PROD_VACIO }]);
+  const [escriboYo, setEscriboYo] = useState(false);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
@@ -108,8 +110,10 @@ export default function AltaForm() {
   // Con Hecho para ti (y con marca) yo capturo el menú: basta con decir dónde verlo.
   const capturoYo = plan.id === "hechoparati" || plan.id === "conmarca";
   const horario = horarioTexto(dias);
-  const menuCsv = modoMenu === "lista" ? menuDeLista(prods) : f.menuCsv;
+  const menuCsv = capturoYo && !escriboYo ? "" : modoMenu === "lista" ? menuDeLista(prods) : f.menuCsv;
   const menu = useMemo(() => revisarMenu(menuCsv), [menuCsv]);
+  // Igual que en la pantalla final: hay pago en línea solo si existen las ligas de este plan.
+  const pagoEnLinea = Boolean(PAGO_ACTIVO && (esFundador ? MP.fundador : MP.mensual) && !((plan.entrada > 0 && !ligaEntrada(plan.id)) || (f.dominio === "propio" && !MP.dominio)));
   const field = "mt-1 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute";
   const set = (k: keyof typeof vacio) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const t = e.target as HTMLInputElement;
@@ -130,7 +134,7 @@ export default function AltaForm() {
       if (dias.some((x) => x.abierto && (!x.abre || !x.cierra))) return "Pon la hora en que abres y cierras cada día abierto.";
     }
     if (p === 3) {
-      if (capturoYo && !menuCsv.trim()) return f.menuNota.trim() ? null : "Dime dónde veo tu menú: un link o \"te lo mando por WhatsApp\".";
+      if (capturoYo && (!escriboYo || !menuCsv.trim())) return f.menuNota.trim() ? null : "Dime dónde veo tu menú: un link o \"te lo mando por WhatsApp\".";
       return modoMenu === "lista" ? problemaLista(prods) : menu.problema;
     }
     if (p === 4 && !f.aceptaTerminos) return "Para continuar, marca que leíste los términos del plan.";
@@ -332,7 +336,7 @@ export default function AltaForm() {
               </li>
             ))}
           </ul>
-          {dias.some((x) => x.abierto) && (() => { const ref = dias.find((x) => x.abierto) as Dia; return <button type="button" onClick={() => setDias(dias.map((y) => ({ ...y, abre: ref.abre, cierra: ref.cierra })))} className="text-sm text-accent underline-offset-4 hover:underline">Usar el horario del {ref.d.toLowerCase()} en todos los días</button>; })()}
+          {dias.some((x) => x.abierto) && (() => { const ref = dias.find((x) => x.abierto) as Dia; return <button type="button" onClick={() => setDias(dias.map((y) => ({ ...y, abre: ref.abre, cierra: ref.cierra })))} className="text-sm text-accent underline-offset-4 hover:underline">Usar el horario del {NOMBRE_DIA[ref.d]} en todos los días</button>; })()}
         </fieldset>
       )}
 
@@ -345,9 +349,10 @@ export default function AltaForm() {
               <label className="block text-sm">Link de tu menú o cómo me lo mandas
                 <input className={field} value={f.menuNota} onChange={set("menuNota")} placeholder="Ej. link de tu tienda en Rappi o Uber Eats, o &quot;te lo mando por WhatsApp&quot;" />
               </label>
-              <p className="text-sm text-mute">Si prefieres, también puedes escribirlo tú abajo.</p>
+              {!escriboYo && <button type="button" onClick={() => setEscriboYo(true)} className="text-sm text-accent underline-offset-4 hover:underline">Prefiero escribirlo yo</button>}
             </div>
           )}
+          {(!capturoYo || escriboYo) && (<>
           <div className="grid grid-cols-2 gap-2" role="group" aria-label="Cómo quieres capturar tu menú">
             <button type="button" aria-pressed={modoMenu === "lista"} onClick={() => setModoMenu("lista")} className={`rounded-xl border px-3 py-2 text-sm ${modoMenu === "lista" ? "border-accent text-accent" : "border-line text-mute"}`}>Producto por producto</button>
             <button type="button" aria-pressed={modoMenu === "csv"} onClick={() => setModoMenu("csv")} className={`rounded-xl border px-3 py-2 text-sm ${modoMenu === "csv" ? "border-accent text-accent" : "border-line text-mute"}`}>Ya lo tengo en Excel</button>
@@ -396,6 +401,7 @@ export default function AltaForm() {
               <textarea rows={8} className={`${field} font-mono text-xs`} value={f.menuCsv} onChange={set("menuCsv")} placeholder="categoria,producto,descripcion,precio,opciones,foto" aria-label="Menú en CSV" />
             </div>
           )}
+          </>)}
           {menu.productos > 0 && !menu.problema && !(modoMenu === "lista" && problemaLista(prods)) && <p className="text-sm text-ink">{menu.productos} producto(s) listos para revisar.</p>}
           {!capturoYo && <p className="text-sm text-mute">¿Prefieres que lo capture yo? Eso viene en <button type="button" onClick={() => setF({ ...f, plan: "hechoparati" })} className="text-accent underline underline-offset-4">Hecho para ti</button>.</p>}
         </fieldset>
@@ -415,7 +421,7 @@ export default function AltaForm() {
           <div className="rounded-3xl border border-line p-5 text-sm">
             <p className="text-ink">Qué sigue después de enviar</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
-              <li>En la siguiente pantalla ves cómo activar tu plan.</li>
+              <li>{pagoEnLinea ? "En la siguiente pantalla activas tu plan en Mercado Pago." : "Reviso lo que mandaste y te escribo con el siguiente paso, también para el pago."}</li>
               <li>Armo tu tienda con lo que mandaste: {plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas.</li>
               <li>Te mando tu link y tu QR para que se los compartas a tus clientes.</li>
             </ol>
