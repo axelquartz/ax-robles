@@ -50,9 +50,9 @@ export default function Landing() {
               <h1 className="mt-4 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Tus clientes te piden directo.<br /><span className="text-accent">Sin comisión.</span></h1>
               <p className="mt-5 max-w-xl text-lg text-mute sm:text-xl">Mándame tu menú y yo armo tu tienda en línea. Tú solo recibes pedidos.</p>
               <ul className="mt-7 flex flex-wrap gap-2 text-[15px]">
-                <li className="rounded-full bg-accent/15 px-4 py-2 text-accent"><span className="tabular-nums">{mx(base.mensualidad)}</span> al mes</li>
+                <li className="rounded-full bg-accent/15 px-4 py-2 text-accent">$0 para empezar</li>
                 <li className="rounded-full border border-line px-4 py-2">Primer mes gratis</li>
-                <li className="rounded-full border border-line px-4 py-2">$0 de entrada</li>
+                <li className="rounded-full border border-line px-4 py-2"><span className="tabular-nums">{mx(base.mensualidad)}</span> al mes</li>
                 <li className="rounded-full border border-line px-4 py-2">Sin visitas</li>
               </ul>
               <div className="mt-8 flex flex-wrap items-center gap-3">

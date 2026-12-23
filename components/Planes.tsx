@@ -30,6 +30,19 @@ function Celda({ v, fuerte }: { v: boolean | string; fuerte?: boolean }) {
   return <span className={fuerte ? "text-accent" : "text-ink"}>{v}</span>;
 }
 
+/** El número grande es lo que se paga para empezar; la mensualidad va abajo, igual en las dos opciones. */
+function Precio({ inicio, mensual, acento }: { inicio: number; mensual: number; acento?: boolean }) {
+  return (
+    <div className="mt-6">
+      <div className="text-sm text-mute">Para empezar</div>
+      <div className={`text-6xl font-display font-light tracking-tight tabular-nums ${acento ? "text-accent" : "text-ink"}`}>
+        {mx(inicio)}{inicio > 0 && <span className="text-xl text-mute"> una vez</span>}
+      </div>
+      <div className="mt-2 text-[15px] text-mute">+ {mx(mensual)} al mes · primer mes gratis</div>
+    </div>
+  );
+}
+
 const filaGrid = "grid grid-cols-[1fr_5.5rem_5.5rem] items-center gap-2 px-4 py-3 sm:grid-cols-[1fr_9rem_9rem] sm:px-6";
 
 /** Dos opciones con una sola diferencia: la marca. Precios y tiempos salen de data/planes.json. */
@@ -43,12 +56,8 @@ export default function Planes() {
         <article className="flex flex-col rounded-3xl border-2 border-accent/70 bg-surface p-7 sm:p-9">
           <h3 className="text-3xl">{directo.nombre}</h3>
           <p className="mt-2 text-mute">{directo.para}</p>
-          <div className="mt-6 text-6xl font-display font-light tracking-tight text-accent tabular-nums">{mx(directo.mensualidad)}<span className="text-xl text-mute"> al mes</span></div>
-          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
-            <li className="rounded-full bg-accent/15 px-3 py-1 text-accent">Primer mes gratis</li>
-            <li className="rounded-full border border-line px-3 py-1">$0 de entrada</li>
-            <li className="rounded-full border border-line px-3 py-1">Listo en {listo(directo.tiempo)}</li>
-          </ul>
+          <Precio inicio={directo.entrada} mensual={directo.mensualidad} acento />
+          <p className="mt-4 text-sm text-mute">Listo en {listo(directo.tiempo)}.</p>
           {hayFundadores && <p className="mt-5 text-sm text-mute"><span className="text-ink">Fundadores:</span> {mx(f.mensualidad)} al mes por {f.meses} meses para los primeros {f.cupo}, {f.condicion}.</p>}
           <a href={`/empezar?plan=${directo.id}`} className={`${btnPrimary} mt-8 w-full justify-center py-4 text-base lg:mt-auto`}>Empezar gratis</a>
         </article>
@@ -69,11 +78,8 @@ export default function Planes() {
             <span className="text-ink">tunegocio.com</span>
             <span className="ml-auto text-sm text-accent">Dominio incluido</span>
           </div>
-          <div className="mt-6 flex flex-wrap items-baseline gap-x-2 text-4xl font-display font-light tracking-tight tabular-nums">
-            {mx(marca.entrada)}<span className="text-base text-mute">una vez</span>
-            <span className="text-2xl text-mute">+ {mx(marca.mensualidad)}</span><span className="text-base text-mute">al mes</span>
-          </div>
-          <p className="mt-2 text-sm text-mute">Listo en {listo(marca.tiempo)}. Los {mx(marca.entrada)} no se reembolsan si cancelas.</p>
+          <Precio inicio={marca.entrada} mensual={marca.mensualidad} />
+          <p className="mt-4 text-sm text-mute">Listo en {listo(marca.tiempo)}. Los {mx(marca.entrada)} no se reembolsan si cancelas.</p>
           <a href={`/empezar?plan=${marca.id}`} className={`${btnGhost} mt-8 w-full justify-center py-4 text-base lg:mt-auto`}>Quiero {marca.nombre}</a>
         </article>
       </div>
@@ -93,7 +99,7 @@ export default function Planes() {
           </div>
         ))}
         <div className={`${filaGrid} border-t border-line bg-surface`}>
-          <span className="text-mute">Pago único</span>
+          <span className="text-mute">Para empezar</span>
           <span className="text-center tabular-nums">$0</span>
           <span className="text-center tabular-nums">{mx(marca.entrada)}</span>
         </div>
