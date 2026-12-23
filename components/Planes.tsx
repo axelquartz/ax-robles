@@ -25,26 +25,6 @@ export default function Planes() {
       <h2 className="max-w-3xl text-4xl sm:text-6xl">Una mensualidad fija y sin comisión mía por pedido. {data.pruebaGratisDias} días gratis.</h2>
       <p className="mt-5 max-w-2xl text-lg text-mute">La misma mensualidad vendas 100 pedidos o 2,000. Empiezas sin entrada, o con un pago único si quieres que yo lo deje todo listo. Si cancelas antes del día {data.pruebaGratisDias + 1}, no pagas mensualidad.</p>
 
-      {conMarca && (
-        <article className="mt-12 grid gap-8 rounded-3xl border border-accent/60 bg-surface p-7 sm:p-9 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div>
-            <p className="inline-flex rounded-full border border-accent/60 px-3 py-1 text-sm text-accent">Recomendado</p>
-            <h3 className="mt-4 text-3xl sm:text-4xl">{conMarca.nombre}</h3>
-            <p className="mt-2 text-mute">{conMarca.para}</p>
-            <ul className="mt-5 grid gap-1.5 text-[15px]">{conMarca.incluye.slice(0, -1).map((x) => <li key={x} className="flex gap-2"><span className="text-accent">+</span>{x}</li>)}</ul>
-            <p className="mt-3 text-sm text-mute">{conMarca.incluye[conMarca.incluye.length - 1]}.</p>
-          </div>
-          <div>
-            <div className="text-sm text-mute">Pago único</div>
-            <div className="text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(conMarca.entrada)}</div>
-            <div className="mt-1 text-sm text-mute">IVA incluido, más la mensualidad de {plan.nombre} desde el día {data.pruebaGratisDias + 1}</div>
-            <div className="mt-4 text-sm text-mute">{conMarca.tiempo}</div>
-            <a href={`/empezar?plan=${conMarca.id}`} className={`${btnPrimary} mt-6 w-full justify-center`}>Empezar con mi marca</a>
-            <a href={wa(`Hola, me interesa ${conMarca.nombre}.`)} className="mt-3 block text-center text-sm text-mute underline-offset-4 transition hover:text-ink hover:underline">Preguntar por WhatsApp</a>
-          </div>
-        </article>
-      )}
-
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <article className="flex flex-col rounded-3xl border border-line bg-surface p-7 sm:p-9">
           <h3 className="text-3xl">{plan.nombre}</h3>
@@ -63,7 +43,7 @@ export default function Planes() {
           </div>
           {hayFundadores && (
             <div className="mt-6 rounded-2xl border border-accent/50 px-4 py-3 text-[15px]">
-              <span className="text-accent">Precio de fundador:</span> {mx(f.mensualidad)} al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}. <span className="text-mute">Quedan {f.lugares} de {f.cupo}.</span>
+              <span className="text-accent">Precio de fundador:</span> {mx(f.mensualidad)} al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}.
             </div>
           )}
           <ul className="mt-6 grid gap-1.5 text-[15px] sm:grid-cols-2 sm:gap-x-6">{plan.incluye.map((x) => <li key={x} className="flex gap-2"><span className="text-accent">+</span>{x}</li>)}</ul>
@@ -97,7 +77,35 @@ export default function Planes() {
         </div>
       </div>
 
-      <dl className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
+      <div className="mt-12">
+        <h3 className="text-2xl sm:text-3xl">¿Qué te conviene?</h3>
+        <p className="mt-2 max-w-2xl text-mute">Las tres opciones llevan el mismo sistema y la misma mensualidad. Cambia cuánto dejo hecho yo.</p>
+        <div className="mt-6 overflow-x-auto rounded-3xl border border-line">
+          <table className="w-full min-w-[40rem] text-left text-[15px]">
+            <thead>
+              <tr className="border-b border-line text-sm text-mute">
+                <th scope="col" className="p-4 font-normal sm:p-5">Opción</th>
+                <th scope="col" className="p-4 font-normal sm:p-5">Pago único</th>
+                <th scope="col" className="p-4 font-normal sm:p-5">Mensualidad</th>
+                <th scope="col" className="p-4 font-normal sm:p-5">Para quién</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[plan, hecho, conMarca].filter((p) => p !== undefined).map((p) => (
+                <tr key={p.id} className="border-b border-line last:border-0">
+                  <th scope="row" className="p-4 font-normal text-ink sm:p-5"><a href={`/empezar?plan=${p.id}`} className="underline-offset-4 hover:underline">{p.id === plan.id ? p.nombre : `${plan.nombre} + ${p.nombre}`}</a><span className="mt-1 block text-sm text-mute">{p.tiempo.replace("Lanzamiento estimado: ", "Lista en ")}</span></th>
+                  <td className="p-4 tabular-nums sm:p-5">{p.entrada ? mx(p.entrada) : "$0"}</td>
+                  <td className="p-4 tabular-nums sm:p-5">{mx(p.mensualidad)}</td>
+                  <td className="p-4 text-mute sm:p-5">{p.id === plan.id ? "Si tú capturas tu menú en tu panel y quieres empezar sin pagar nada." : p.para}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-mute">Precios con IVA incluido. El dominio propio ({mx(data.dominioPropio)}, una vez) se agrega aparte en cualquiera de las tres.</p>
+      </div>
+
+      <dl id="terminos" className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
         {data.terminos.map(([t, d]) => (
           <div key={t} className="bg-bg p-6 sm:p-7"><dt className="text-lg text-accent">{t}</dt><dd className="mt-2 text-mute">{d}</dd></div>
         ))}
