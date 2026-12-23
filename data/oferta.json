@@ -1,7 +1,7 @@
 {
   "nota": "Textos de la página /pedidos. Las preguntas con \"pendiente\": true no se muestran hasta que Axel confirme la respuesta; al confirmarla, se escribe en \"r\" y se quita \"pendiente\".",
   "hero": {
-    "para": "Para restaurantes de Guadalajara que entregan con sus propios repartidores",
+    "para": "Para restaurantes de Guadalajara que venden en Rappi, Uber Eats o DiDi",
     "titulo": "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca.",
     "texto": "Tus clientes arman su pedido y pagan con tarjeta en tu propio link. Tu cocina lo ve al instante y tu repartidor recibe la dirección en su celular. Pruébalo 30 días sin pagar nada.",
     "puntos": [
@@ -29,7 +29,7 @@
   "pasos": [
     [
       "Haz tu alta en línea",
-      "Llenas tus datos, tu horario y tu menú en una plantilla. Son unos minutos, sin llamadas ni juntas."
+      "Llenas tus datos, tu horario y tu menú desde el celular. Son unos minutos, sin llamadas ni juntas."
     ],
     [
       "Monto tu tienda",
@@ -37,7 +37,7 @@
     ],
     [
       "Comparte tu link y tu QR",
-      "Tus clientes piden y pagan solos. La cocina lo ve al instante y tu repartidor ve la dirección en su celular."
+      "En tu empaque de Rappi o Uber Eats, en el mostrador y en tu WhatsApp. Tus clientes piden y pagan solos."
     ]
   ],
   "vistas": [
@@ -88,9 +88,9 @@
       ],
       [
         "¿Quién entrega?",
-        "Tus repartidores, coordinados por mensajes",
+        "Recoge el cliente o tus repartidores, coordinados por mensajes",
         "Los repartidores de la app",
-        "Tus repartidores, con una app que les muestra la dirección y marca la entrega"
+        "Tú eliges: el cliente recoge, pide en mesa con QR o recibe a domicilio con tu repartidor o uno de confianza"
       ],
       [
         "¿De quién es la marca?",
@@ -99,7 +99,7 @@
         "Tuya: solo tu negocio, con tu logo y tus colores"
       ]
     ],
-    "nota": "No tienes que dejar las apps. Te recomiendo seguir en ellas para que te conozcan clientes nuevos, y pasar a tu link a los que ya te piden seguido.",
+    "nota": "No tienes que dejar las apps. Te recomiendo seguir en ellas para que te conozcan clientes nuevos y para los pedidos a domicilio que no puedas entregar, y pasar a tu link a los que ya te piden seguido.",
     "intro": ""
   },
   "faq": [
@@ -128,12 +128,12 @@
       "r": "No. Te recomiendo seguir en las apps para que te encuentren clientes nuevos y pasar a tu link a los que ya te conocen, con tu QR en el empaque y en el mostrador."
     },
     {
-      "q": "¿Quién entrega los pedidos?",
-      "r": "Tus propios repartidores. Usan una app que les muestra la dirección y marca el pedido como entregado, con GPS."
+      "q": "¿Necesito repartidores propios?",
+      "r": "No para empezar. Tu link sirve para pedidos para recoger en tu local y en mesa con QR. Si quieres dar domicilio, lo haces con tu repartidor o con uno de confianza: le llega la dirección en una app con GPS y tú defines las zonas y el costo de envío por distancia. El sistema no incluye repartidores; las apps sí, por eso te recomiendo seguir en ellas para los pedidos que no puedas entregar."
     },
     {
       "q": "¿Necesito juntas o visitas?",
-      "r": "No. El alta se hace en línea: subes tus datos, tu horario y tu menú en una plantilla."
+      "r": "No. El alta se hace en línea desde el celular: llenas tus datos, tu horario y tu menú."
     },
     {
       "q": "¿Cuánto tarda en estar listo?",

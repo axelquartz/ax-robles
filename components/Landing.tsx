@@ -18,15 +18,15 @@ const mx = (n: number) => `$${n.toLocaleString("es-MX")}`;
 const msgWa = "Hola, vi Pedidos Directos en tu sitio y quiero saber si me sirve.";
 
 // Las seis preguntas que más pesan en la decisión; el resto queda plegado.
-const CLAVE = ["¿Cuánto cuesta?", "¿Me cobras algo por cada pedido?", "¿Puedo probarlo sin pagar?", "¿Tengo que dejar Rappi, Uber Eats o DiDi?", "¿Me garantizas más ventas?", "¿Qué pasa si quiero cancelar?"];
+const CLAVE = ["¿Cuánto cuesta?", "¿Necesito repartidores propios?", "¿Me cobras algo por cada pedido?", "¿Puedo probarlo sin pagar?", "¿Tengo que dejar Rappi, Uber Eats o DiDi?", "¿Me garantizas más ventas?", "¿Qué pasa si quiero cancelar?"];
 const faqClave = CLAVE.map((q) => o.faq.find((x) => x.q === q)).filter((x): x is NonNullable<typeof x> => !!x);
 const faqResto = o.faq.filter((x) => !CLAVE.includes(x.q));
 
 const queRecibes = [
   ["Tu menú en línea", "Con tu logo y tus colores. Tú cambias precios y productos cuando quieras."],
   ["Cobro con tarjeta", "Tus clientes pagan en tu link y el dinero llega a tu cuenta de Mercado Pago."],
-  ["Cocina y repartidores", "Ves cada pedido al instante, con aviso sonoro. Tu repartidor ve la dirección en su celular, con GPS."],
-  ["Todo incluido", "Hosting, respaldos, soporte y actualizaciones. También pedidos para recoger y en mesa con QR."],
+  ["Recoger, mesa o domicilio", "Tu cocina ve cada pedido al instante. No necesitas repartidores para empezar: si das domicilio, tu repartidor ve la dirección con GPS."],
+  ["Todo incluido", "Hosting, respaldos, soporte y actualizaciones, sin costo extra."],
 ];
 
 /** Página única y simple: una frase, un producto, un precio, un botón. Lo demás va debajo, para quien quiera leer más. */
@@ -40,8 +40,8 @@ export default function Landing() {
           <div className={`${wrap} grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.35fr_1fr]`}>
             <div>
               <p className="text-mute">{o.hero.para}</p>
-              <h1 className="mt-4 text-4xl leading-[1.06] sm:text-5xl lg:text-6xl">Tu propio menú para recibir pedidos por WhatsApp, <span className="text-accent">sin pagar comisión a las apps.</span></h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">Tus clientes piden y pagan con tarjeta en tu link. Tu cocina lo ve al instante y tu repartidor recibe la dirección.</p>
+              <h1 className="mt-4 text-4xl leading-[1.06] sm:text-5xl lg:text-6xl">Que tus clientes de siempre te pidan directo, <span className="text-accent">sin comisión para las apps.</span></h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">Sigues en Rappi o Uber Eats para que te conozcan. A los que ya te piden seguido les das tu propio menú: piden y pagan con tarjeta, para recoger, en mesa o a domicilio. No necesitas repartidores propios.</p>
               <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="text-6xl font-display font-light tracking-tight text-accent tabular-nums sm:text-7xl">{mx(base.mensualidad)}</span>
                 <span className="text-xl text-ink">al mes</span>
@@ -73,9 +73,9 @@ export default function Landing() {
             </div>
             <details className="group rounded-3xl border border-line bg-bg">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg marker:hidden [&::-webkit-details-marker]:hidden">
-                Calcula cuánto ahorrarías <span aria-hidden="true" className="text-accent transition group-open:rotate-45 motion-reduce:transition-none">+</span>
+                Calcula cuánto ahorrarías, con el envío incluido <span aria-hidden="true" className="text-accent transition group-open:rotate-45 motion-reduce:transition-none">+</span>
               </summary>
-              <div className="flex justify-center px-4 pb-6"><SavingsCalc inicial={{ pedidos: 300, ticket: 200, comision: 25, migra: 25, plan: "entrega" }} /></div>
+              <div className="flex justify-center px-4 pb-6"><SavingsCalc /></div>
             </details>
           </div>
         </section>

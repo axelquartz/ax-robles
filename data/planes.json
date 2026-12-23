@@ -48,7 +48,7 @@
     {
       "id": "entrega",
       "nombre": "Pedidos Directos",
-      "para": "Para restaurantes que entregan con sus propios repartidores y hoy toman pedidos por WhatsApp o por teléfono.",
+      "para": "Para restaurantes que venden en apps o por WhatsApp y quieren que sus clientes les pidan directo: para recoger, en mesa o a domicilio.",
       "entrada": 0,
       "sinEntrada": true,
       "mensualidad": 949,
@@ -57,8 +57,8 @@
         "Menú de pedidos con tu logo y tus colores, que editas tú desde tu panel",
         "Cobro con tarjeta por Mercado Pago, directo a tu cuenta",
         "Pantalla de cocina en tiempo real, con aviso sonoro y botón para pausar pedidos",
-        "Entrega a domicilio con zonas y costo de envío por distancia",
-        "App para tus repartidores: ven la dirección y marcan entregado, con GPS",
+        "Si das domicilio: zonas y costo de envío por distancia",
+        "Si das domicilio: app para tu repartidor, que ve la dirección y marca entregado, con GPS",
         "Seguimiento del pedido para tu cliente",
         "Pedidos para recoger y en mesa con código QR",
         "Cupones, promociones y resumen de tus ventas",
@@ -69,8 +69,7 @@
         "Tu menú en línea con tu logo y tus colores; cambias precios y productos cuando quieras",
         "Tus clientes pagan con tarjeta y el dinero llega a tu cuenta de Mercado Pago",
         "Tu cocina ve cada pedido al instante, con aviso sonoro",
-        "Entregas con tus repartidores: ven la dirección y marcan entregado, con GPS",
-        "También pedidos para recoger y en mesa con código QR"
+        "Para recoger, en mesa con QR o a domicilio con tu repartidor; no necesitas repartidores para empezar"
       ]
     },
     {

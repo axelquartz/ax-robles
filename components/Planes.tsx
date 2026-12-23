@@ -40,7 +40,7 @@ export default function Planes() {
 
         {hayFundadores && (
           <p className="mt-8 rounded-2xl border border-line px-4 py-3 text-sm text-mute">
-            <span className="text-ink">Precio de fundador:</span> {mx(f.mensualidad)} al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}. Quedan {f.lugares} de {f.cupo}.
+            <span className="text-ink">Precio de fundador:</span> {mx(f.mensualidad)} al mes por {f.meses} meses para los primeros {f.cupo} restaurantes, {f.condicion}.
           </p>
         )}
 
@@ -103,7 +103,7 @@ export default function Planes() {
         </p>
       </details>
 
-      <details className="group mt-4 rounded-3xl border border-line">
+      <details id="terminos" className="group mt-4 scroll-mt-24 rounded-3xl border border-line">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg marker:hidden sm:p-7 [&::-webkit-details-marker]:hidden">
           <span>Condiciones, una por una</span>
           <span aria-hidden="true" className="text-accent transition group-open:rotate-45 motion-reduce:transition-none">+</span>

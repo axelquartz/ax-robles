@@ -12,10 +12,10 @@ export function Header() {
     <header className="sticky top-0 z-20 border-b border-line bg-bg/70 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Link href="/" aria-label={`${site.marca}, inicio`}><Image src="/logo-ax-robles.png" alt={site.marca} width={1200} height={130} priority className="h-[15px] w-auto sm:h-[17px]" /></Link>
-        <nav className="flex items-center gap-6 text-sm">
+        <nav className="flex items-center gap-4 text-sm sm:gap-6">
           <Link href="/pedidos" className="text-mute transition hover:text-ink"><span className="sm:hidden">Pedidos</span><span className="hidden sm:inline">Pedidos Directos</span></Link>
-          <Link href="/pedidos#planes" className="hidden text-mute transition hover:text-ink sm:inline">Precios</Link>
-          <Link href="/casos/vaqueros" className="hidden text-mute transition hover:text-ink sm:inline">Caso Vaquero&apos;s</Link>
+          <Link href="/pedidos#planes" className="text-mute transition hover:text-ink">Precios</Link>
+          <Link href="/casos/vaqueros" className="hidden text-mute transition hover:text-ink sm:inline">Caso Vaquero Wings</Link>
           <Link href="/#contacto" className="rounded-full bg-ink px-4 py-1.5 font-normal text-bg transition hover:bg-white">Escríbeme</Link>
         </nav>
       </div>
