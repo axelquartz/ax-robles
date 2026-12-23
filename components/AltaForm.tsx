@@ -231,7 +231,7 @@ export default function AltaForm() {
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
               <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
-<span className="text-xl">{p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", $0 de entrada, primer mes gratis"}</span>
+<span className="text-xl">{p.nombre}</span> <span className="text-mute">· {mx(p.entrada)} para empezar + {mx(p.mensualidad)} al mes, primer mes gratis</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
