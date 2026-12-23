@@ -99,7 +99,7 @@ export default function Planes() {
           )}
         </div>
         <p className="px-6 pb-7 text-[15px] text-mute sm:px-7">
-          También puedes poner tu <span className="text-ink">dominio propio</span> (tu menú en tu propia dirección, como tunegocio.com) por {mx(data.dominioPropio)}, una vez. Si no, arrancas gratis en tunegocio.axrobles.com.
+          También puedes poner tu <span className="text-ink">dominio propio</span> (tu menú en tu propia dirección, como tunegocio.com) por {mx(data.dominioPropio)}, una vez; con {conMarca?.nombre ?? "Marca nueva + menú armado"} ya viene incluido. Si no, arrancas gratis en tunegocio.axrobles.com.
         </p>
       </details>
 

@@ -109,11 +109,11 @@
     },
     {
       "q": "¿Cuánto cuesta?",
-      "r": "$949 al mes, con IVA incluido, sin entrada y sin comisión mía por pedido (Mercado Pago cobra su tarifa por cada pago con tarjeta). Los primeros 5 restaurantes pagan $599 al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Aparte, y solo si los quieres, hay pagos únicos: dominio propio por $1,790; Menú armado por mí por $5,790 (yo armo tu menú con tu logo actual); o Marca nueva + menú armado por $12,000 (además diseño tu logo y tus colores). Todo con IVA incluido."
+      "r": "$949 al mes, con IVA incluido, sin entrada y sin comisión mía por pedido (Mercado Pago cobra su tarifa por cada pago con tarjeta). Los primeros 5 restaurantes pagan $599 al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Aparte, y solo si los quieres, hay pagos únicos: dominio propio por $1,790 (ya viene en Marca nueva + menú armado); Menú armado por mí por $5,790 (yo armo tu menú con tu logo actual); o Marca nueva + menú armado por $12,000 (además diseño tu logo y tus colores). Todo con IVA incluido."
     },
     {
       "q": "¿Puedo probarlo sin pagar?",
-      "r": "Sí. Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin entrada, y los primeros 30 días son gratis. Si cancelas antes del día 31, no pagas nada."
+      "r": "Sí. Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin entrada, y los primeros 30 días son gratis. Si cancelas antes del día 31, no pagas nada. Los 30 días gratis son de la mensualidad: si eliges un pago único (dominio propio o menú armado), ese se paga al mandar tu alta."
     },
     {
       "q": "¿Me cobras algo por cada pedido?",
@@ -149,31 +149,31 @@
     },
     {
       "q": "¿Qué es Marca nueva + menú armado?",
-      "r": "Un pago único de $12,000, con IVA incluido. Es todo lo de Menú armado por mí, más el diseño de tu marca (logo y colores), tus códigos QR para mesa, mostrador y empaque, y piezas digitales con tu marca para redes y WhatsApp. Todo se entrega en archivos digitales; no incluye impresión ni nada físico."
+      "r": "Un pago único de $12,000, con IVA incluido. Es todo lo de Menú armado por mí, más el diseño de tu marca (logo y colores), tus códigos QR para mesa, mostrador y empaque, piezas digitales con tu marca para redes y WhatsApp, y tu dominio propio (por ejemplo, tunegocio.com). Todo se entrega en archivos digitales; no incluye impresión ni nada físico."
+    },
+    {
+      "q": "¿Necesito cuenta de Mercado Pago?",
+      "r": "Sí, a nombre de tu negocio, porque ahí te llega el dinero de tus pedidos. Si no la tienes, en el alta te explico cómo crearla en unos 5 minutos, y si te atoras te ayudo por WhatsApp. Yo no necesito tu contraseña."
     },
     {
       "q": "¿Los precios incluyen IVA?",
       "r": "Sí. Todos los precios ya incluyen IVA: lo que ves es lo que pagas, sin cargos aparte."
     },
     {
-      "q": "¿Me das factura?",
-      "r": "",
-      "pendiente": true
-    },
-    {
       "q": "¿Quién me ayuda si algo falla en plena hora pico?",
-      "r": "",
-      "pendiente": true
+      "r": "Yo. Me escribes por WhatsApp y te ayudo en horario de servicio."
     },
     {
       "q": "¿Sirve si tengo varias sucursales?",
-      "r": "",
-      "pendiente": true
+      "r": "Sí. Es una mensualidad por sucursal."
     },
     {
       "q": "¿Me devuelves el dominio propio o el pago único si cancelo?",
-      "r": "",
-      "pendiente": true
+      "r": "No. Los pagos únicos (dominio propio, Menú armado por mí y Marca nueva + menú armado) no se reembolsan si cancelas. Te lo digo antes de que pagues, en tu alta. La mensualidad sí la cancelas cuando quieras."
+    },
+    {
+      "q": "¿Me das factura?",
+      "r": "Por ahora no."
     }
   ]
 }
