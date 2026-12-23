@@ -31,7 +31,7 @@ export default function PaqueteMarca({ galeria = "/#marca" }: { galeria?: string
       <div className="overflow-hidden rounded-[2rem] border border-accent/60 bg-surface shadow-[0_40px_120px_-40px_rgba(240,184,107,.35)]">
         <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:p-14">
           <div>
-            <p className="inline-flex rounded-full border border-accent/60 px-3 py-1 text-sm text-accent">Mi recomendación · {conMarca.nombre}</p>
+            <p className="inline-flex rounded-full border border-accent/60 px-3 py-1 text-sm text-accent">¿Aún no tienes logo? · {conMarca.nombre}</p>
             <h2 className="mt-6 text-4xl leading-[1.04] sm:text-6xl">Te diseño la marca y te entrego el menú de pedidos listo para vender.</h2>
             <p className="mt-5 max-w-xl text-lg text-mute">
               Diseño tu logo y tus colores, monto con ellos tu menú de pedidos y te entrego tus códigos QR y piezas para redes, todo con la misma imagen. Tú me mandas tu menú y tus datos; sin juntas ni visitas.

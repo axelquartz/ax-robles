@@ -7,16 +7,16 @@ import DeviceShowcase from "@/components/DeviceShowcase";
 import CaseStory, { type Chapter } from "@/components/CaseStory";
 import { Header, Footer, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 
-export const metadata = { title: "Vaquero's · Caso de estudio · AX Robles" };
+export const metadata = { title: "Vaquero Wings · Caso de estudio · AX Robles" };
 
-// Borrador de dolores y soluciones: confirmar con la operación real de Vaquero's.
+// Borrador de dolores y soluciones: confirmar con la operación real de Vaquero Wings.
 const capitulos: Chapter[] = [
   {
     titulo: "Un menú propio que vende en línea.",
-    dolor: "No tenían ventas en línea: cada pedido dependía del mostrador o de un tercero.",
+    dolor: "No teníamos un menú en línea propio: cada pedido dependía del mostrador o de una app.",
     solucion: "Un menú hecho para el celular, con fotos grandes, categorías a un toque y el estado del restaurante a la vista.",
     puntos: ["Abierto o cerrado en tiempo real", "Pausa de pedidos cuando la cocina se satura"],
-    img: "/vaqueros/menu.jpg", label: "Menú de Vaquero's en celular", tipo: "movil",
+    img: "/vaqueros/menu.jpg", label: "Menú de Vaquero Wings en celular", tipo: "movil",
   },
   {
     titulo: "Pedidos que llegan completos.",
@@ -39,7 +39,7 @@ const capitulos: Chapter[] = [
   },
   {
     titulo: "Domicilio con repartidor propio y seguimiento.",
-    dolor: "Dependían de repartidores externos que cobraban comisiones excesivas y les quitaban control de la entrega.",
+    dolor: "Dependíamos de los repartidores de las apps, con comisiones altas y sin control de la entrega.",
     solucion: "Envío calculado por distancia, repartidor propio con GPS y seguimiento en vivo para el cliente, de principio a fin.",
     puntos: ["Vista propia para el repartidor", "Historial de pedidos del cliente", "Reseñas después de la entrega"],
     img: "/vaqueros/seguimiento.jpg", label: "Seguimiento del pedido", tipo: "movil", nota: "Pantalla con un pedido de ejemplo.",
@@ -53,7 +53,7 @@ const capitulos: Chapter[] = [
   },
 ];
 
-const corto = ["Sin ventas en línea", "Comisiones excesivas", "Repartidores externos", "Devoluciones a mano"];
+const corto = ["Sin menú en línea propio", "Comisiones excesivas", "Repartidores externos", "Devoluciones a mano"];
 
 export default function Caso() {
   return (
@@ -117,7 +117,7 @@ export default function Caso() {
             <div className="mt-14 grid gap-12 lg:grid-cols-3">
               <div>
                 <h3 className="text-2xl font-normal tracking-tight">El reto</h3>
-                <p className="mt-4 leading-relaxed text-mute">Vaquero Wings no vendía en línea. Los pedidos a domicilio dependían de repartidores externos que cobraban comisiones excesivas y dejaban al restaurante sin control sobre la entrega. Las devoluciones se resolvían a mano y no había forma sencilla de saber cuánto, a qué hora y qué se vendía.</p>
+                <p className="mt-4 leading-relaxed text-mute">Vaquero Wings es mi propio restaurante de alitas. No teníamos un menú en línea propio: los pedidos a domicilio dependían de las apps de reparto, que cobraban comisiones altas y nos dejaban sin control sobre la entrega. Las devoluciones se resolvían a mano y no había forma sencilla de saber cuánto, a qué hora y qué se vendía.</p>
                 <p className="mt-4 leading-relaxed text-mute">La meta: vender más sin regalar el margen y ofrecer una experiencia a la altura del producto.</p>
               </div>
               <div>
@@ -145,20 +145,8 @@ export default function Caso() {
         <section className="border-t border-line py-24 sm:py-36">
           <figure className="mx-auto max-w-4xl px-5 text-center">
             <blockquote className="text-3xl leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">“{v.cita.texto}”</blockquote>
-            
+            <figcaption className="mt-6 text-lg text-mute">{v.cita.autor}</figcaption>
           </figure>
-        </section>
-
-        <section className="border-t border-line bg-surface py-24 sm:py-32">
-          <div className="mx-auto grid max-w-6xl gap-16 px-5 lg:grid-cols-2">
-            <div>
-              <h2 className="text-4xl sm:text-6xl">Hecho para operar, no solo para verse bien.</h2>
-              <p className="mt-6 max-w-md text-mute">Tecnología moderna y probada, con pagos reales y base de datos propia.</p>
-            </div>
-            <ul className="flex flex-wrap content-start gap-2">
-              {v.stack.map((t) => <li key={t} className="rounded-full border border-line px-4 py-2 text-sm text-ink/90">{t}</li>)}
-            </ul>
-          </div>
         </section>
 
         <section className="border-t border-line py-16 sm:py-20">
@@ -167,7 +155,7 @@ export default function Caso() {
             <ul className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
               {corto.map((t) => (
                 <li key={t} className="flex flex-col justify-between gap-6 bg-bg p-5 sm:p-7">
-                  <span className="text-lg leading-snug text-mute line-through decoration-accent/60 decoration-2 sm:text-2xl">{t}</span>
+                  <span className="text-lg leading-snug text-mute line-through decoration-accent/60 decoration-2 sm:text-2xl"><span className="sr-only">Antes: </span>{t}</span>
                   <span className="inline-flex items-center gap-2 text-sm text-accent"><span className="grid h-5 w-5 place-items-center rounded-full bg-accent/15 text-xs">✓</span>Resuelto</span>
                 </li>
               ))}
@@ -183,7 +171,7 @@ export default function Caso() {
               <a href="/empezar?plan=entrega" className={btnPrimary}>Empezar gratis</a>
               <Link href="/pedidos" className={btnGhost}>Ver Pedidos Directos y precios</Link>
             </div>
-            <a href={wa("Hola, vi el caso de Vaquero's y quiero saber si Pedidos Directos me sirve.")} className="mt-6 inline-block text-sm text-mute underline underline-offset-4 transition hover:text-ink">O pregúntame por WhatsApp</a>
+            <a href={wa("Hola, vi el caso de Vaquero Wings y quiero saber si Pedidos Directos me sirve.")} className="mt-6 inline-block text-sm text-mute underline underline-offset-4 transition hover:text-ink">O pregúntame por WhatsApp</a>
           </div>
         </section>
       </main>

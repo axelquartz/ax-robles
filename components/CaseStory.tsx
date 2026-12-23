@@ -46,7 +46,7 @@ export default function CaseStory({ chapters }: { chapters: Chapter[] }) {
         {chapters.map((ch, i) => (
           <article key={ch.titulo} data-i={i} ref={(el) => { refs.current[i] = el; }} className="flex min-h-[85vh] flex-col justify-center border-t border-line py-16 first:border-t-0 lg:py-0">
             <p className="font-mono text-sm text-accent">{ch.dolor ? `Problema ${numero(i)} de ${conDolor}` : "Además"}</p>
-            {ch.dolor && <p className="mt-5 text-3xl leading-tight text-mute line-through decoration-accent/60 decoration-2 sm:text-5xl">{ch.dolor}</p>}
+            {ch.dolor && <p className="mt-5 text-3xl leading-tight text-mute line-through decoration-accent/60 decoration-2 sm:text-5xl"><span className="sr-only">Antes: </span>{ch.dolor}</p>}
             <h2 className={`${ch.dolor ? "mt-10" : "mt-5"} text-4xl leading-[1.04] sm:text-6xl`}>{ch.titulo}</h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/90">{ch.solucion}</p>
             <ul className="mt-6 space-y-2 text-mute">

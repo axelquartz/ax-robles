@@ -16,9 +16,9 @@ import { Header, Footer, wa, btnPrimary, btnGhost } from "@/components/Chrome";
 export const metadata: Metadata = {
   title: "Pedidos Directos · AX Robles",
   description:
-    "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca. Menú en línea con pago, panel de cocina y app de repartidor para restaurantes con reparto propio. $949 al mes con IVA incluido, sin entrada, sin comisión por pedido para AX Robles y 30 días gratis.",
+    "Que tus clientes de siempre te pidan directo y no por la app. Menú en línea con pago con tarjeta y panel de cocina, para recoger, en mesa o a domicilio. $949 al mes con IVA incluido, sin entrada, sin comisión por pedido para AX Robles y 30 días gratis.",
   openGraph: {
-    title: "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca",
+    title: "Que tus clientes de siempre te pidan directo, sin comisión",
     description: "Sin entrada, sin comisión por pedido y 30 días gratis. Cancela cuando quieras.",
     locale: "es_MX",
     type: "website",
@@ -65,7 +65,7 @@ export default function Pedidos() {
               <div className="text-sm text-mute">{planes.producto}</div>
               <div className="mt-2 text-5xl font-display font-light tracking-tight text-accent tabular-nums">{mx(base.mensualidad)}<span className="text-lg text-mute"> al mes</span></div>
               {fund.lugares > 0 && (
-                <p className="mt-3 rounded-2xl border border-accent/50 px-4 py-3 text-sm">Fundadores: {mx(fund.mensualidad)} al mes por {fund.meses} meses, {fund.condicion}. <span className="text-mute">Quedan {fund.lugares} de {fund.cupo}.</span></p>
+                <p className="mt-3 rounded-2xl border border-accent/50 px-4 py-3 text-sm">Precio de fundador para los primeros {fund.cupo} restaurantes: {mx(fund.mensualidad)} al mes por {fund.meses} meses, {fund.condicion}.</p>
               )}
               <dl className="mt-5 divide-y divide-line text-[15px]">
                 {[
@@ -87,9 +87,6 @@ export default function Pedidos() {
           </div>
         </section>
 
-        {/* 1b. Paquete protagonista: marca + menú de pedidos listos, de pago único. */}
-        <PaqueteMarca />
-
         {/* 2. El problema, con datos que el dueño puede revisar. */}
         <section className={`border-y border-line bg-surface ${sec}`}>
           <div className={wrap}>
@@ -104,11 +101,11 @@ export default function Pedidos() {
             </div>
             <div id="calculadora" className="mt-16 grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
               <div>
-                <h3 className="text-3xl sm:text-4xl">¿También vendes en apps?</h3>
-                <p className="mt-4 max-w-md text-mute">Calcula cuánto dejarías de pagar en comisiones si una parte de esos pedidos pasa a tu link. Es una estimación con tus números, no una promesa.</p>
+                <h3 className="text-3xl sm:text-4xl">¿Cuánto dejarías de pagar en comisiones?</h3>
+                <p className="mt-4 max-w-md text-mute">Mueve los controles con tus números. La cuenta descuenta la tarifa de Mercado Pago, la mensualidad y, si tú pagas el envío, lo que te cuesta cada entrega. Es una estimación, no una promesa.</p>
               </div>
               <div className="flex justify-center lg:justify-end">
-                <SavingsCalc inicial={{ pedidos: 300, ticket: 200, comision: 25, migra: 25, plan: "entrega" }} />
+                <SavingsCalc />
               </div>
             </div>
             <p className="mt-10 text-xs text-mute">
@@ -196,6 +193,9 @@ export default function Pedidos() {
         {/* 7. Precios con ancla y términos (componente compartido con el inicio). */}
         <Planes />
 
+        {/* 7b. Paquete con marca: para quien aún no tiene logo. */}
+        <PaqueteMarca />
+
         {/* 8. Lo que no arriesgas: la prueba sin costo que ya permiten los términos. */}
         <section className={`border-y border-line bg-surface ${sec}`}>
           <div className={`${wrap} grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center`}>
@@ -213,7 +213,7 @@ export default function Pedidos() {
         </section>
 
         {/* 9. Preguntas frecuentes, solo con respuestas ya confirmadas. */}
-        <section className={sec}>
+        <section id="preguntas" className={sec}>
           <div className={wrap}>
             <h2 className="max-w-3xl text-4xl sm:text-6xl">Preguntas frecuentes</h2>
             <div className="mt-10"><Faq items={o.faq} /></div>
