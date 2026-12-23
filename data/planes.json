@@ -29,11 +29,19 @@
     ],
     [
       "30 días gratis",
-      "La mensualidad empieza a cobrarse el día 31. Si cancelas antes, no pagas nada."
+      "Son de la mensualidad y empiezan cuando tu tienda queda lista: ese día te mando la liga para activar tu suscripción en Mercado Pago. Si cancelas antes de que terminen, no pagas nada."
     ],
     [
       "Cancela cuando quieras",
       "No hay plazo forzoso."
+    ],
+    [
+      "Pagos únicos sin reembolso",
+      "El dominio propio, Menú armado por mí y Marca nueva + menú armado se pagan al mandar tu alta y no se reembolsan si cancelas."
+    ],
+    [
+      "Una mensualidad por sucursal",
+      "Cada sucursal lleva su propia mensualidad."
     ],
     [
       "Tus datos son tuyos",
@@ -99,9 +107,11 @@
         "Diseño de tu marca: logo y colores, hecho por mí",
         "Códigos QR con tu marca para mesa, mostrador y empaque",
         "Piezas digitales con tu marca: foto de perfil y portada para redes y WhatsApp, y publicaciones para anunciar tu menú",
+        "Tu dominio propio (por ejemplo, tunegocio.com), incluido",
         "Todo se entrega en archivos digitales, listos para imprimir o publicar. No incluye impresión ni piezas físicas"
       ],
-      "nota": "Sin liga de Mercado Pago todavía: quien lo elige en /empezar no ve botón de pago de este paquete; Axel le escribe para el pago."
+      "nota": "Sin liga de Mercado Pago todavía: quien lo elige en /empezar no ve botón de pago de este paquete; Axel le escribe para el pago.",
+      "incluyeDominio": true
     }
   ]
 }

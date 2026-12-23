@@ -78,7 +78,7 @@ const ligaEntrada = (id: string): string | undefined => (id === "hechoparati" ? 
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
-  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", color: "#C49B6C", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
+  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", color: "#C49B6C", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, tieneMp: "", "bot-field": "",
 };
 
 export default function AltaForm() {
@@ -106,14 +106,19 @@ export default function AltaForm() {
   const hayFundadores = data.fundadores.lugares > 0;
   const esFundador = hayFundadores && f.fundador;
   const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
-  const entrada = plan.entrada + (f.dominio === "propio" ? data.dominioPropio : 0);
+  // Marca nueva + menú armado ya incluye el dominio propio: no se cobra aparte.
+  const dominioIncluido = Boolean((plan as { incluyeDominio?: boolean }).incluyeDominio);
+  const cobraDominio = f.dominio === "propio" && !dominioIncluido;
+  const entrada = plan.entrada + (cobraDominio ? data.dominioPropio : 0);
   // Con los planes "hechoparati" y "conmarca" yo capturo el menú: basta con decir dónde verlo.
   const capturoYo = plan.id === "hechoparati" || plan.id === "conmarca";
   const horario = horarioTexto(dias);
   const menuCsv = capturoYo && !escriboYo ? "" : modoMenu === "lista" ? menuDeLista(prods) : f.menuCsv;
   const menu = useMemo(() => revisarMenu(menuCsv), [menuCsv]);
   // Igual que en la pantalla final: hay pago en línea solo si existen las ligas de este plan.
-  const pagoEnLinea = Boolean(PAGO_ACTIVO && (esFundador ? MP.fundador : MP.mensual) && !((plan.entrada > 0 && !ligaEntrada(plan.id)) || (f.dominio === "propio" && !MP.dominio)));
+  // La mensualidad no se activa en el alta: Axel manda la liga de suscripción cuando la tienda queda lista, y ahí empiezan los días gratis.
+  // En el alta solo se pagan los pagos únicos, si hay y si tienen liga.
+  const pagoEnLinea = Boolean(PAGO_ACTIVO && entrada > 0 && !((plan.entrada > 0 && !ligaEntrada(plan.id)) || (cobraDominio && !MP.dominio)));
   const field = "mt-1 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute";
   const set = (k: keyof typeof vacio) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const t = e.target as HTMLInputElement;
@@ -198,22 +203,21 @@ export default function AltaForm() {
   }
 
   if (estado === "enviado") {
-    const ligaMensual = esFundador ? MP.fundador : MP.mensual;
-    const faltaLiga = (plan.entrada > 0 && !ligaEntrada(plan.id)) || (f.dominio === "propio" && !MP.dominio);
-    const pagar = PAGO_ACTIVO && ligaMensual && !faltaLiga;
+    const faltaLiga = (plan.entrada > 0 && !ligaEntrada(plan.id)) || (cobraDominio && !MP.dominio);
+    const pagar = PAGO_ACTIVO && entrada > 0 && !faltaLiga;
     return (
       <div className="rounded-3xl border border-line bg-surface p-8" role="status">
         <h2 className="text-3xl">Recibí tu alta{f.negocio ? `, ${f.negocio}` : ""}.</h2>
         <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{f.dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
         {pagar ? (
           <div className="mt-6 space-y-3">
+            {entrada > 0 && <p className="text-sm text-ink">Antes de pagar: los pagos únicos ({mx(entrada)}) no se reembolsan si cancelas. La mensualidad sí la cancelas cuando quieras.</p>}
             {plan.entrada > 0 && ligaEntrada(plan.id) && <a href={ligaEntrada(plan.id)} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar {plan.nombre}: {mx(plan.entrada)}</a>}
-            {f.dominio === "propio" && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(data.dominioPropio)}</a>}
-            <a href={ligaMensual} className={`${entrada > 0 ? btnGhost : btnPrimary} w-full justify-center sm:w-auto`}>Activar mensualidad ({data.pruebaGratisDias} días gratis)</a>
-            <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1}.</p>
+            {cobraDominio && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(data.dominioPropio)}</a>}
+            <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad no se paga hoy: cuando tu tienda quede lista te mando la liga para activarla, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
           </div>
         ) : (
-          <p className="mt-6 text-mute">Reviso tu menú y te escribo a {f.correo} con el siguiente paso para activar tu tienda.</p>
+          <p className="mt-6 text-mute">Reviso lo que mandaste y te escribo a {f.correo} con el siguiente paso. Hoy no pagas nada: cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
         )}
       </div>
     );
@@ -246,7 +250,7 @@ export default function AltaForm() {
             </label>
             <label className={`block cursor-pointer rounded-2xl border p-4 text-sm ${f.dominio === "propio" ? "border-accent/60" : "border-line"}`}>
               <input type="radio" name="dominio" value="propio" checked={f.dominio === "propio"} onChange={set("dominio")} className="mr-2" />
-              Dominio propio <span className="block text-mute">{mx(data.dominioPropio)}, una vez</span>
+              Dominio propio <span className="block text-mute">{dominioIncluido ? "Incluido en tu plan" : `${mx(data.dominioPropio)}, una vez`}</span>
             </label>
           </div>
           {hayFundadores && (
@@ -312,6 +316,25 @@ export default function AltaForm() {
           <label className="block text-sm">Razón social para tu aviso de privacidad (opcional)
             <input className={field} value={f.razonSocial} onChange={set("razonSocial")} />
           </label>
+          <fieldset className="rounded-3xl border border-line p-5 text-sm">
+            <legend className="px-1 text-base text-ink">Tu cuenta de Mercado Pago</legend>
+            <p className="text-mute">Ahí te llega el dinero de tus pedidos, así que va a nombre de tu negocio. Yo no necesito tu contraseña.</p>
+            <div className="mt-3 flex flex-wrap gap-4">
+              <label className="flex items-center gap-2"><input type="radio" name="tieneMp" value="si" checked={f.tieneMp === "si"} onChange={set("tieneMp")} /> Ya tengo cuenta</label>
+              <label className="flex items-center gap-2"><input type="radio" name="tieneMp" value="no" checked={f.tieneMp === "no"} onChange={set("tieneMp")} /> Todavía no</label>
+            </div>
+            {f.tieneMp === "no" && (
+              <div className="mt-4">
+                <p className="text-ink">Se crea en unos 5 minutos, y puedes seguir con tu alta mientras:</p>
+                <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
+                  <li>Descarga la app de Mercado Pago o entra a mercadopago.com.mx.</li>
+                  <li>Crea tu cuenta con el correo y el celular de tu negocio.</li>
+                  <li>Si te pide validar tu identidad, ten a la mano tu identificación oficial.</li>
+                </ol>
+                <p className="mt-3 text-mute">Si te atoras, <a className="text-accent underline underline-offset-4" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Axel, estoy haciendo mi alta y me atoré creando mi cuenta de Mercado Pago.")}`} target="_blank" rel="noopener">escríbeme por WhatsApp</a> y te ayudo.</p>
+              </div>
+            )}
+          </fieldset>
         </fieldset>
       )}
 
@@ -414,21 +437,22 @@ export default function AltaForm() {
             <div className="bg-bg p-5"><dt className="text-mute">Plan</dt><dd className="mt-1 text-lg">{plan.nombre}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{f.dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, desde el día {data.pruebaGratisDias + 1}{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, después de {data.pruebaGratisDias} días gratis{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : "Lo capturo yo"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo.replace("Lanzamiento estimado: ", "")}</dd></div>
           </dl>
           <div className="rounded-3xl border border-line p-5 text-sm">
             <p className="text-ink">Qué sigue después de enviar</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
-              <li>{pagoEnLinea ? "En la siguiente pantalla activas tu plan en Mercado Pago." : "Reviso lo que mandaste y te escribo con el siguiente paso, también para el pago."}</li>
+              <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? "Reviso lo que mandaste y te escribo con el siguiente paso, también para tus pagos únicos." : "Reviso lo que mandaste. Hoy no pagas nada."}</li>
               <li>Armo tu tienda con lo que mandaste: {plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas.</li>
-              <li>Te mando tu link y tu QR para que se los compartas a tus clientes.</li>
+              <li>Cuando tu tienda quede lista, te mando tu link, tu QR y la liga para activar tu mensualidad en Mercado Pago. Ese día empiezan tus {data.pruebaGratisDias} días gratis.</li>
             </ol>
           </div>
+          {entrada > 0 && <p className="rounded-3xl border border-accent/40 p-5 text-sm text-ink">Tus pagos únicos ({mx(entrada)}) se pagan al mandar tu alta y no se reembolsan si cancelas. Los {data.pruebaGratisDias} días gratis son de la mensualidad.</p>}
           <label className="flex gap-3 text-sm">
             <input type="checkbox" checked={f.aceptaTerminos} onChange={set("aceptaTerminos")} className="mt-1" />
-            <span>Leí las <a className="underline" href="/pedidos#terminos" target="_blank">condiciones del plan</a>: la mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1} y puedo cancelar cuando quiera.</span>
+            <span>Leí las <a className="underline" href="/pedidos#terminos" target="_blank">condiciones del plan</a>: mis {data.pruebaGratisDias} días gratis empiezan cuando mi tienda queda lista y puedo cancelar cuando quiera{entrada > 0 ? "; los pagos únicos no se reembolsan" : ""}.</span>
           </label>
           <label className="flex gap-3 text-sm">
             <input type="checkbox" checked={f.aceptaWhatsapp} onChange={set("aceptaWhatsapp")} className="mt-1" />

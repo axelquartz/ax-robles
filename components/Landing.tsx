@@ -49,7 +49,7 @@ export default function Landing() {
               </p>
               <div className="mt-8">
                 <a href="/empezar?plan=entrega" className={`${btnPrimary} px-8 py-4 text-lg`}>Empezar {dias} días gratis</a>
-                <p className="mt-4 text-sm text-mute">Cancelas cuando quieras; si cancelas antes del día {dias + 1}, no pagas nada. <a href="#planes" className="text-ink underline underline-offset-4">Ver precio completo</a></p>
+                <p className="mt-4 text-sm text-mute">Tus {dias} días gratis empiezan cuando tu tienda queda lista, y cancelas cuando quieras. <a href="#planes" className="text-ink underline underline-offset-4">Ver precio completo</a></p>
               </div>
             </div>
             <div className="hidden justify-end lg:flex">

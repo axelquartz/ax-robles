@@ -11,7 +11,6 @@ const hecho = data.planes.find((p) => p.id === "hechoparati");
 const conMarca = data.planes.find((p) => p.id === "conmarca");
 const f = data.fundadores;
 const hayFundadores = f.lugares > 0;
-const dia = data.pruebaGratisDias + 1;
 const muestras = (brand as Brand[]).slice(0, 3);
 const porDia = (m: number) => Math.round(m / 30);
 
@@ -33,7 +32,7 @@ export default function Planes() {
           </div>
           <div className="w-full sm:w-auto sm:min-w-[18rem]">
             <a href={`/empezar?plan=${plan.id}`} className={`${btnPrimary} w-full justify-center py-4 text-base`}>Empezar {data.pruebaGratisDias} días gratis</a>
-            <p className="mt-3 text-center text-sm text-mute">Si cancelas antes del día {dia}, no pagas nada.</p>
+            <p className="mt-3 text-center text-sm text-mute">Los {data.pruebaGratisDias} días gratis empiezan cuando tu tienda queda lista. Si cancelas antes de que terminen, no pagas nada.</p>
           </div>
         </div>
 
@@ -99,7 +98,7 @@ export default function Planes() {
           )}
         </div>
         <p className="px-6 pb-7 text-[15px] text-mute sm:px-7">
-          También puedes poner tu <span className="text-ink">dominio propio</span> (tu menú en tu propia dirección, como tunegocio.com) por {mx(data.dominioPropio)}, una vez. Si no, arrancas gratis en tunegocio.axrobles.com.
+          También puedes poner tu <span className="text-ink">dominio propio</span> (tu menú en tu propia dirección, como tunegocio.com) por {mx(data.dominioPropio)}, una vez; con {conMarca?.nombre ?? "Marca nueva + menú armado"} ya viene incluido. Si no, arrancas gratis en tunegocio.axrobles.com.
         </p>
       </details>
 
