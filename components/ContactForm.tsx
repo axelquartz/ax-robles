@@ -3,7 +3,7 @@ import { useState } from "react";
 import site from "@/data/site.json";
 
 const giros = ["Restaurante", "Heladería", "Cafetería", "Otro negocio de comida"];
-const necesidades = ["Pedidos Directos", "Pedidos Directos + Hecho para ti", "Pedidos Directos + Hecho para ti con marca", "Tengo dudas antes de empezar"];
+const necesidades = ["Pedidos Directos", "Pedidos Directos + Menú armado por mí", "Pedidos Directos + Marca nueva y menú armado", "Tengo dudas antes de empezar"];
 
 type Estado = "libre" | "enviando" | "enviado" | "error";
 

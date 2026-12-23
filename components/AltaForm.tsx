@@ -41,6 +41,29 @@ function revisarMenu(csv: string): { productos: number; problema: string | null 
   return { productos: lineas.length - 1, problema: null };
 }
 
+// Horario por día: genera el mismo texto que entiende el script de alta ("Lun 13:00-22:00; Dom cerrado").
+type Dia = { d: string; abierto: boolean; abre: string; cierra: string };
+const NOMBRE_DIA: Record<string, string> = { Lun: "lunes", Mar: "martes", "Mié": "miércoles", Jue: "jueves", Vie: "viernes", "Sáb": "sábado", Dom: "domingo" };
+const DIAS_INICIO: Dia[] = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => ({ d, abierto: true, abre: "13:00", cierra: "22:00" }));
+const horarioTexto = (dias: Dia[]) => dias.map((x) => (x.abierto && x.abre && x.cierra ? `${x.d} ${x.abre}-${x.cierra}` : `${x.d} cerrado`)).join("; ");
+
+// Menú producto por producto: genera el mismo CSV que la plantilla, para no tener que usar Excel en el celular.
+type Prod = { categoria: string; producto: string; descripcion: string; precio: string; opciones: string };
+const PROD_VACIO: Prod = { categoria: "", producto: "", descripcion: "", precio: "", opciones: "" };
+const celdaCsv = (t: string) => (/[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+const menuDeLista = (ps: Prod[]) => {
+  const filas = ps.filter((p) => p.producto.trim() || p.precio.trim());
+  if (!filas.length) return "";
+  return ["categoria,producto,descripcion,precio,opciones,foto", ...filas.map((p) => [p.categoria.trim() || "Menú", p.producto.trim(), p.descripcion.trim(), p.precio.replace(/[^\d.]/g, ""), p.opciones.trim(), ""].map(celdaCsv).join(","))].join("\n");
+};
+const problemaLista = (ps: Prod[]): string | null => {
+  const filas = ps.filter((p) => p.producto.trim() || p.precio.trim());
+  if (!filas.length) return "Agrega al menos un producto con su precio.";
+  const malo = filas.find((p) => !p.producto.trim() || !/\d/.test(p.precio));
+  if (malo) return malo.producto.trim() ? `Ponle precio a "${malo.producto.trim()}".` : "A un producto le falta el nombre.";
+  return null;
+};
+
 // Ligas de pago (Mercado Pago), una por producto. Se leen al compilar; sin ellas no se muestra ningún botón de pago.
 // Las ligas viven en data/pagos.json; las variables de Netlify, si existen, tienen prioridad.
 const PAGO_ACTIVO = process.env.NEXT_PUBLIC_PAGO_ACTIVO ? process.env.NEXT_PUBLIC_PAGO_ACTIVO === "1" : pagos.activo;
@@ -55,7 +78,7 @@ const ligaEntrada = (id: string): string | undefined => (id === "hechoparati" ? 
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
-  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", color: "#C49B6C", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
+  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", color: "#C49B6C", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, "bot-field": "",
 };
 
 export default function AltaForm() {
@@ -67,6 +90,10 @@ export default function AltaForm() {
   const [logo, setLogo] = useState<File | null>(null);
   const [logoVista, setLogoVista] = useState<string | null>(null);
   const [colorTocado, setColorTocado] = useState(false);
+  const [dias, setDias] = useState<Dia[]>(DIAS_INICIO);
+  const [modoMenu, setModoMenu] = useState<"lista" | "csv">("lista");
+  const [prods, setProds] = useState<Prod[]>([{ ...PROD_VACIO }, { ...PROD_VACIO }]);
+  const [escriboYo, setEscriboYo] = useState(false);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
@@ -75,12 +102,18 @@ export default function AltaForm() {
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
   const sub = subTocado ? slugify(f.subdominio) : slugify(f.negocio);
-  // Pagos únicos: Hecho para ti o Hecho para ti con marca (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
+  // Pagos únicos: Menú armado por mí o Marca nueva + menú armado (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
   const hayFundadores = data.fundadores.lugares > 0;
   const esFundador = hayFundadores && f.fundador;
   const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
   const entrada = plan.entrada + (f.dominio === "propio" ? data.dominioPropio : 0);
-  const menu = useMemo(() => revisarMenu(f.menuCsv), [f.menuCsv]);
+  // Con los planes "hechoparati" y "conmarca" yo capturo el menú: basta con decir dónde verlo.
+  const capturoYo = plan.id === "hechoparati" || plan.id === "conmarca";
+  const horario = horarioTexto(dias);
+  const menuCsv = capturoYo && !escriboYo ? "" : modoMenu === "lista" ? menuDeLista(prods) : f.menuCsv;
+  const menu = useMemo(() => revisarMenu(menuCsv), [menuCsv]);
+  // Igual que en la pantalla final: hay pago en línea solo si existen las ligas de este plan.
+  const pagoEnLinea = Boolean(PAGO_ACTIVO && (esFundador ? MP.fundador : MP.mensual) && !((plan.entrada > 0 && !ligaEntrada(plan.id)) || (f.dominio === "propio" && !MP.dominio)));
   const field = "mt-1 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute";
   const set = (k: keyof typeof vacio) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const t = e.target as HTMLInputElement;
@@ -96,8 +129,14 @@ export default function AltaForm() {
       if (!whatsappOk(f.whatsapp)) return "Tu WhatsApp debe tener 10 dígitos.";
       if (!correoOk(f.correo)) return "Revisa tu correo.";
     }
-    if (p === 2 && !/\d/.test(f.horario) && !/24\s*h/i.test(f.horario)) return "Escribe tus días y horas, por ejemplo: Mar-Dom 13:00-22:00; Lun cerrado.";
-    if (p === 3) return menu.problema;
+    if (p === 2) {
+      if (!dias.some((x) => x.abierto)) return "Marca al menos un día abierto.";
+      if (dias.some((x) => x.abierto && (!x.abre || !x.cierra))) return "Pon la hora en que abres y cierras cada día abierto.";
+    }
+    if (p === 3) {
+      if (capturoYo && (!escriboYo || !menuCsv.trim())) return f.menuNota.trim() ? null : "Dime dónde veo tu menú: un link o \"te lo mando por WhatsApp\".";
+      return modoMenu === "lista" ? problemaLista(prods) : menu.problema;
+    }
     if (p === 4 && !f.aceptaTerminos) return "Para continuar, marca que leíste los términos del plan.";
     return null;
   }
@@ -137,7 +176,7 @@ export default function AltaForm() {
     if (p) { setAviso(p); return; }
     setEstado("enviando");
     try {
-      const cuerpo = { "form-name": "alta", ...f, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
+      const cuerpo = { "form-name": "alta", ...f, horario, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
       // Con logo va como multipart para que Netlify guarde el archivo; sin logo, como siempre.
       let r: Response;
       if (logo) {
@@ -196,7 +235,7 @@ export default function AltaForm() {
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
               <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
-              {p.id === "conmarca" && <span className="mb-2 mr-2 inline-flex rounded-full border border-accent/60 px-2.5 py-0.5 text-xs text-accent">Recomendado</span>}<span className="text-xl">{p.id !== data.planes[0].id ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
+<span className="text-xl">{p.id !== data.planes[0].id ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
@@ -213,7 +252,7 @@ export default function AltaForm() {
           {hayFundadores && (
             <label className={`flex cursor-pointer gap-3 rounded-2xl border p-4 text-sm ${f.fundador ? "border-accent/60" : "border-line"}`}>
               <input type="checkbox" checked={f.fundador} onChange={set("fundador")} className="mt-1" />
-              <span>Quiero el precio de fundador: {mx(data.fundadores.mensualidad)} al mes por {data.fundadores.meses} meses, {data.fundadores.condicion}. <span className="text-mute">Quedan {data.fundadores.lugares} de {data.fundadores.cupo}.</span></span>
+              <span>Quiero el precio de fundador, para los primeros {data.fundadores.cupo} restaurantes: {mx(data.fundadores.mensualidad)} al mes por {data.fundadores.meses} meses, {data.fundadores.condicion}.</span>
             </label>
           )}
         </fieldset>
@@ -243,8 +282,9 @@ export default function AltaForm() {
           <div className="grid gap-4 sm:grid-cols-[1fr_1fr]">
             <div className="space-y-4">
               <label className="block text-sm">Tu logo (opcional)
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void leerLogo(e)} className={`${field} file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3 file:py-1 file:text-bg`} />
-                <span className="mt-1 block text-mute">{f.plan === "conmarca" ? "Con Hecho para ti con marca, yo diseño tu logo y tus colores. Si tienes uno actual, súbelo como referencia." : "Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo."}</span>
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void leerLogo(e)} className="sr-only" />
+                <span className={`${btnGhost} mt-2 cursor-pointer text-sm`}>{logo ? `Cambiar logo (${logo.name.slice(0, 24)})` : "Subir mi logo"}</span>
+                <span className="mt-1 block text-mute">{f.plan === "conmarca" ? `Con ${plan.nombre}, yo diseño tu logo y tus colores. Si tienes uno actual, súbelo como referencia.` : "Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo."}</span>
               </label>
               <label className="block text-sm">Color de tu marca
                 <span className="mt-1 flex items-center gap-3">
@@ -278,25 +318,92 @@ export default function AltaForm() {
       {paso === 2 && (
         <fieldset className="space-y-4">
           <legend className="text-2xl">¿Cuándo recibes pedidos?</legend>
-          <label className="block text-sm">Horario
-            <textarea rows={3} className={field} value={f.horario} onChange={set("horario")} placeholder="Mar-Vie 13:00-22:00; Sáb y Dom 12:00-23:00; Lun cerrado" />
-          </label>
-          <p className="text-sm text-mute">Separa cada tramo con punto y coma. Los días que no escribas quedan cerrados. Lo puedes cambiar después desde tu panel.</p>
+          <p className="text-sm text-mute">Marca los días que abres y tus horas. Lo puedes cambiar después desde tu panel.</p>
+          <ul className="divide-y divide-line rounded-3xl border border-line">
+            {dias.map((x, i) => (
+              <li key={x.d} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                <label className="flex w-24 items-center gap-2 text-sm">
+                  <input type="checkbox" checked={x.abierto} onChange={(e) => setDias(dias.map((y, j) => (j === i ? { ...y, abierto: e.target.checked } : y)))} />
+                  {x.d}
+                </label>
+                {x.abierto ? (
+                  <span className="flex items-center gap-2 text-sm">
+                    <input type="time" aria-label={`${x.d}, abre`} value={x.abre} onChange={(e) => setDias(dias.map((y, j) => (j === i ? { ...y, abre: e.target.value } : y)))} className="rounded-xl border border-line bg-surface px-2 py-2 text-ink" />
+                    <span className="text-mute">a</span>
+                    <input type="time" aria-label={`${x.d}, cierra`} value={x.cierra} onChange={(e) => setDias(dias.map((y, j) => (j === i ? { ...y, cierra: e.target.value } : y)))} className="rounded-xl border border-line bg-surface px-2 py-2 text-ink" />
+                  </span>
+                ) : <span className="text-sm text-mute">Cerrado</span>}
+              </li>
+            ))}
+          </ul>
+          {dias.some((x) => x.abierto) && (() => { const ref = dias.find((x) => x.abierto) as Dia; return <button type="button" onClick={() => setDias(dias.map((y) => ({ ...y, abre: ref.abre, cierra: ref.cierra })))} className="text-sm text-accent underline-offset-4 hover:underline">Usar el horario del {NOMBRE_DIA[ref.d]} en todos los días</button>; })()}
         </fieldset>
       )}
 
       {paso === 3 && (
         <fieldset className="space-y-4">
           <legend className="text-2xl">Tu menú</legend>
-          <p className="text-mute">Descarga la <a className="underline" href="/plantilla-menu.csv" download>plantilla</a>, ábrela en Excel o Google Sheets, llénala y súbela aquí, o pega el contenido.</p>
-          <ul className="space-y-1 text-sm text-mute">
-            <li><b className="font-normal text-ink">opciones:</b> grupos separados por &quot;|&quot;. Un * vuelve obligatorio el grupo y &quot;(varios)&quot; deja elegir más de una.</li>
-            <li><b className="font-normal text-ink">Ejemplo:</b> Sabor*: BBQ, Búfalo | Extras (varios): Queso +15</li>
-            <li><b className="font-normal text-ink">foto:</b> opcional, un enlace https. Las fotos también se suben después desde el panel.</li>
-          </ul>
-          <input type="file" accept=".csv,text/csv,text/plain" onChange={leerArchivo} className="block text-sm text-mute" />
-          <textarea rows={8} className={`${field} font-mono text-xs`} value={f.menuCsv} onChange={set("menuCsv")} placeholder="categoria,producto,descripcion,precio,opciones,foto" />
-          {menu.productos > 0 && !menu.problema && <p className="text-sm text-ink">{menu.productos} producto(s) listos para revisar.</p>}
+          {capturoYo && (
+            <div className="space-y-3 rounded-3xl border border-accent/50 p-5">
+              <p className="text-[15px]">Con {plan.nombre} yo capturo tu menú completo. Solo dime dónde verlo.</p>
+              <label className="block text-sm">Link de tu menú o cómo me lo mandas
+                <input className={field} value={f.menuNota} onChange={set("menuNota")} placeholder="Ej. link de tu tienda en Rappi o Uber Eats, o &quot;te lo mando por WhatsApp&quot;" />
+              </label>
+              {!escriboYo && <button type="button" onClick={() => setEscriboYo(true)} className="text-sm text-accent underline-offset-4 hover:underline">Prefiero escribirlo yo</button>}
+            </div>
+          )}
+          {(!capturoYo || escriboYo) && (<>
+          <div className="grid grid-cols-2 gap-2" role="group" aria-label="Cómo quieres capturar tu menú">
+            <button type="button" aria-pressed={modoMenu === "lista"} onClick={() => setModoMenu("lista")} className={`rounded-xl border px-3 py-2 text-sm ${modoMenu === "lista" ? "border-accent text-accent" : "border-line text-mute"}`}>Producto por producto</button>
+            <button type="button" aria-pressed={modoMenu === "csv"} onClick={() => setModoMenu("csv")} className={`rounded-xl border px-3 py-2 text-sm ${modoMenu === "csv" ? "border-accent text-accent" : "border-line text-mute"}`}>Ya lo tengo en Excel</button>
+          </div>
+
+          {modoMenu === "lista" ? (
+            <div className="space-y-3">
+              {prods.map((p, i) => {
+                const cambia = (k: keyof Prod) => (e: React.ChangeEvent<HTMLInputElement>) => setProds(prods.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
+                return (
+                  <div key={i} className="space-y-2 rounded-3xl border border-line p-4">
+                    <div className="flex items-center justify-between text-sm text-mute">
+                      <span>Producto {i + 1}</span>
+                      {prods.length > 1 && <button type="button" onClick={() => setProds(prods.filter((_, j) => j !== i))} className="underline-offset-4 hover:underline">Quitar</button>}
+                    </div>
+                    <div className="grid grid-cols-[1fr_7rem] gap-2">
+                      <label className="text-sm">Nombre<input className={field} value={p.producto} onChange={cambia("producto")} placeholder="Ej. Alitas 10 pzas" /></label>
+                      <label className="text-sm">Precio<input className={field} value={p.precio} onChange={cambia("precio")} inputMode="decimal" placeholder="$" /></label>
+                    </div>
+                    <label className="block text-sm">Categoría<input className={field} value={p.categoria} onChange={cambia("categoria")} placeholder="Ej. Alitas" list="categorias-menu" /></label>
+                    <details className="text-sm">
+                      <summary className="cursor-pointer text-accent">Agregar descripción u opciones (sabor, tamaño, extras)</summary>
+                      <label className="mt-2 block">Descripción<input className={field} value={p.descripcion} onChange={cambia("descripcion")} placeholder="Ej. Con dip y totopos" /></label>
+                      <label className="mt-2 block">Opciones<input className={field} value={p.opciones} onChange={cambia("opciones")} placeholder="Sabor*: BBQ, Búfalo | Extras (varios): Queso +15" /></label>
+                      <span className="mt-1 block text-mute">Separa los grupos con |. Un * hace obligatorio el grupo y (varios) deja elegir más de una. Si te enredas, déjalo vacío: lo ajustas en tu panel.</span>
+                    </details>
+                  </div>
+                );
+              })}
+              <datalist id="categorias-menu">{[...new Set(prods.map((p) => p.categoria.trim()).filter(Boolean))].map((c) => <option key={c} value={c} />)}</datalist>
+              <button type="button" onClick={() => setProds([...prods, { ...PROD_VACIO, categoria: prods[prods.length - 1]?.categoria ?? "" }])} className={btnGhost}>+ Agregar otro producto</button>
+              <p className="text-sm text-mute">No tienes que poner todo hoy: con tus productos principales armo tu tienda y el resto lo agregas desde tu panel, con fotos.</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="text-mute">Descarga la <a className="underline" href="/plantilla-menu.csv" download>plantilla</a>, llénala en Excel o Google Sheets y súbela, o pega el contenido.</p>
+              <ul className="space-y-1 text-sm text-mute">
+                <li><b className="font-normal text-ink">opciones:</b> grupos separados por &quot;|&quot;. Un * vuelve obligatorio el grupo y &quot;(varios)&quot; deja elegir más de una.</li>
+                <li><b className="font-normal text-ink">Ejemplo:</b> Sabor*: BBQ, Búfalo | Extras (varios): Queso +15</li>
+                <li><b className="font-normal text-ink">foto:</b> opcional, un enlace https. Las fotos también se suben después desde el panel.</li>
+              </ul>
+              <label className="block">
+                <input type="file" accept=".csv,text/csv,text/plain" onChange={leerArchivo} className="sr-only" />
+                <span className={`${btnGhost} cursor-pointer text-sm`}>Subir mi archivo</span>
+              </label>
+              <textarea rows={8} className={`${field} font-mono text-xs`} value={f.menuCsv} onChange={set("menuCsv")} placeholder="categoria,producto,descripcion,precio,opciones,foto" aria-label="Menú en CSV" />
+            </div>
+          )}
+          </>)}
+          {menu.productos > 0 && !menu.problema && !(modoMenu === "lista" && problemaLista(prods)) && <p className="text-sm text-ink">{menu.productos} producto(s) listos para revisar.</p>}
+          {!capturoYo && <p className="text-sm text-mute">¿Prefieres que lo capture yo? Eso viene en <button type="button" onClick={() => setF({ ...f, plan: "hechoparati" })} className="text-accent underline underline-offset-4">{data.planes.find((x) => x.id === "hechoparati")?.nombre ?? "el plan con menú armado"}</button>.</p>}
         </fieldset>
       )}
 
@@ -308,12 +415,20 @@ export default function AltaForm() {
             <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{f.dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, desde el día {data.pruebaGratisDias + 1}{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos} producto(s)</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : "Lo capturo yo"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo.replace("Lanzamiento estimado: ", "")}</dd></div>
           </dl>
+          <div className="rounded-3xl border border-line p-5 text-sm">
+            <p className="text-ink">Qué sigue después de enviar</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
+              <li>{pagoEnLinea ? "En la siguiente pantalla activas tu plan en Mercado Pago." : "Reviso lo que mandaste y te escribo con el siguiente paso, también para el pago."}</li>
+              <li>Armo tu tienda con lo que mandaste: {plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas.</li>
+              <li>Te mando tu link y tu QR para que se los compartas a tus clientes.</li>
+            </ol>
+          </div>
           <label className="flex gap-3 text-sm">
             <input type="checkbox" checked={f.aceptaTerminos} onChange={set("aceptaTerminos")} className="mt-1" />
-            <span>Leí los <a className="underline" href="/pedidos#planes" target="_blank">términos del plan</a>: la mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1} y puedo cancelar cuando quiera.</span>
+            <span>Leí las <a className="underline" href="/pedidos#terminos" target="_blank">condiciones del plan</a>: la mensualidad empieza a cobrarse el día {data.pruebaGratisDias + 1} y puedo cancelar cuando quiera.</span>
           </label>
           <label className="flex gap-3 text-sm">
             <input type="checkbox" checked={f.aceptaWhatsapp} onChange={set("aceptaWhatsapp")} className="mt-1" />

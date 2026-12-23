@@ -1,7 +1,7 @@
 {
-  "nombre": "Vaquero's",
+  "nombre": "Vaquero Wings",
   "giro": "Restaurante de alitas",
-  "resumen": "Vaquero Wings pasó de no vender en línea y depender de plataformas de reparto externas a vender directo, con un sistema a la medida diseñado y desarrollado por AX Robles.",
+  "resumen": "Vaquero Wings es mi propio restaurante de alitas. Ahí diseñé y probé este sistema: pasamos de depender de las apps de reparto a vender directo con nuestro propio menú en línea, pago con tarjeta y repartidor propio.",
   "funciones": [
     "Menú digital pensado para el celular",
     "Carrito siempre a la mano y checkout por pasos",
@@ -23,6 +23,7 @@
     "Mercado Pago"
   ],
   "cita": {
-    "texto": "Tener nuestra plataforma nos permitió vender mucho más y nos hizo irresistibles para los clientes."
+    "texto": "Tener nuestra plataforma nos permitió vender mucho más y nos hizo irresistibles para los clientes.",
+    "autor": "Axel Robles, dueño de Vaquero Wings"
   }
 }
