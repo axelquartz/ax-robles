@@ -67,14 +67,8 @@ const problemaLista = (ps: Prod[]): string | null => {
 // Ligas de pago (Mercado Pago), una por producto. Se leen al compilar; sin ellas no se muestra ningún botón de pago.
 // Las ligas viven en data/pagos.json; las variables de Netlify, si existen, tienen prioridad.
 const PAGO_ACTIVO = process.env.NEXT_PUBLIC_PAGO_ACTIVO ? process.env.NEXT_PUBLIC_PAGO_ACTIVO === "1" : pagos.activo;
-const MP = {
-  mensual: process.env.NEXT_PUBLIC_MP_MENSUAL || pagos.ligas.mensual,
-  fundador: process.env.NEXT_PUBLIC_MP_MENSUAL_FUNDADOR || pagos.ligas.fundador,
-  dominio: process.env.NEXT_PUBLIC_MP_DOMINIO || pagos.ligas.dominio,
-  hechoparati: process.env.NEXT_PUBLIC_MP_HECHOPARATI || pagos.ligas.hechoparati,
-};
-// Liga del pago único de cada plan con entrada. Un plan sin liga (como "conmarca" por ahora) no muestra botón de pago: Axel escribe al cliente.
-const ligaEntrada = (id: string): string | undefined => (id === "hechoparati" ? MP.hechoparati : undefined);
+// Ningún plan tiene hoy liga de pago único: quien elige Marca Propia manda su alta y Axel le escribe para el pago.
+const ligaEntrada = (_id: string): string | undefined => undefined;
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
@@ -102,23 +96,22 @@ export default function AltaForm() {
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
   const sub = subTocado ? slugify(f.subdominio) : slugify(f.negocio);
-  // Pagos únicos: Menú armado por mí o Marca nueva + menú armado (si se eligió) y dominio propio (si se eligió). El plan base no tiene entrada.
   const hayFundadores = data.fundadores.lugares > 0;
   const esFundador = hayFundadores && f.fundador;
   const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
-  // Marca nueva + menú armado ya incluye el dominio propio: no se cobra aparte.
+  // Marca Propia incluye el dominio propio; Vende Directo arranca en un subdominio.
   const dominioIncluido = Boolean((plan as { incluyeDominio?: boolean }).incluyeDominio);
-  const cobraDominio = f.dominio === "propio" && !dominioIncluido;
-  const entrada = plan.entrada + (cobraDominio ? data.dominioPropio : 0);
-  // Con los planes "hechoparati" y "conmarca" yo capturo el menú: basta con decir dónde verlo.
-  const capturoYo = plan.id === "hechoparati" || plan.id === "conmarca";
+  const dominio = dominioIncluido ? "propio" : "subdominio";
+  const entrada = plan.entrada;
+  // En las dos opciones el cliente me manda su menú y yo lo armo; escribirlo aquí es opcional.
+  const capturoYo = true;
   const horario = horarioTexto(dias);
   const menuCsv = capturoYo && !escriboYo ? "" : modoMenu === "lista" ? menuDeLista(prods) : f.menuCsv;
   const menu = useMemo(() => revisarMenu(menuCsv), [menuCsv]);
   // Igual que en la pantalla final: hay pago en línea solo si existen las ligas de este plan.
   // La mensualidad no se activa en el alta: Axel manda la liga de suscripción cuando la tienda queda lista, y ahí empiezan los días gratis.
   // En el alta solo se pagan los pagos únicos, si hay y si tienen liga.
-  const pagoEnLinea = Boolean(PAGO_ACTIVO && entrada > 0 && !((plan.entrada > 0 && !ligaEntrada(plan.id)) || (cobraDominio && !MP.dominio)));
+  const pagoEnLinea = Boolean(PAGO_ACTIVO && entrada > 0 && ligaEntrada(plan.id));
   const field = "mt-1 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-mute";
   const set = (k: keyof typeof vacio) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const t = e.target as HTMLInputElement;
@@ -181,7 +174,7 @@ export default function AltaForm() {
     if (p) { setAviso(p); return; }
     setEstado("enviando");
     try {
-      const cuerpo = { "form-name": "alta", ...f, horario, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
+      const cuerpo = { "form-name": "alta", ...f, dominio, horario, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
       // Con logo va como multipart para que Netlify guarde el archivo; sin logo, como siempre.
       let r: Response;
       if (logo) {
@@ -203,21 +196,20 @@ export default function AltaForm() {
   }
 
   if (estado === "enviado") {
-    const faltaLiga = (plan.entrada > 0 && !ligaEntrada(plan.id)) || (cobraDominio && !MP.dominio);
+    const faltaLiga = plan.entrada > 0 && !ligaEntrada(plan.id);
     const pagar = PAGO_ACTIVO && entrada > 0 && !faltaLiga;
     return (
       <div className="rounded-3xl border border-line bg-surface p-8" role="status">
         <h2 className="text-3xl">Recibí tu alta{f.negocio ? `, ${f.negocio}` : ""}.</h2>
-        <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{f.dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
+        <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
         {pagar ? (
           <div className="mt-6 space-y-3">
             {entrada > 0 && <p className="text-sm text-ink">Antes de pagar: los pagos únicos ({mx(entrada)}) no se reembolsan si cancelas. La mensualidad sí la cancelas cuando quieras.</p>}
             {plan.entrada > 0 && ligaEntrada(plan.id) && <a href={ligaEntrada(plan.id)} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar {plan.nombre}: {mx(plan.entrada)}</a>}
-            {cobraDominio && MP.dominio && <a href={MP.dominio} className={`${btnPrimary} w-full justify-center sm:w-auto`}>Pagar dominio propio: {mx(data.dominioPropio)}</a>}
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad no se paga hoy: cuando tu tienda quede lista te mando la liga para activarla, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
           </div>
         ) : (
-          <p className="mt-6 text-mute">Reviso lo que mandaste y te escribo a {f.correo} con el siguiente paso. Hoy no pagas nada: cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
+          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo a ${f.correo} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. La mensualidad no se paga hoy:` : `Reviso lo que mandaste y te escribo a ${f.correo} con el siguiente paso. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
         )}
       </div>
     );
@@ -239,20 +231,11 @@ export default function AltaForm() {
           {data.planes.map((p) => (
             <label key={p.id} className={`block cursor-pointer rounded-3xl border p-5 ${f.plan === p.id ? "border-accent/60 bg-surface" : "border-line"}`}>
               <input type="radio" name="plan" value={p.id} checked={f.plan === p.id} onChange={() => setF({ ...f, plan: p.id })} className="mr-3" />
-<span className="text-xl">{p.id !== data.planes[0].id ? `${data.planes[0].nombre} + ${p.nombre}` : p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", sin entrada"}</span>
+<span className="text-xl">{p.nombre}</span> <span className="text-mute">· {mx(p.mensualidad)} al mes{p.entrada ? ` + ${mx(p.entrada)} una vez` : ", $0 de entrada, primer mes gratis"}</span>
               <span className="mt-1 block text-sm text-mute">{p.para}</span>
             </label>
           ))}
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className={`block cursor-pointer rounded-2xl border p-4 text-sm ${f.dominio === "subdominio" ? "border-accent/60" : "border-line"}`}>
-              <input type="radio" name="dominio" value="subdominio" checked={f.dominio === "subdominio"} onChange={set("dominio")} className="mr-2" />
-              Subdominio, sin costo <span className="block text-mute">tunegocio.axrobles.com</span>
-            </label>
-            <label className={`block cursor-pointer rounded-2xl border p-4 text-sm ${f.dominio === "propio" ? "border-accent/60" : "border-line"}`}>
-              <input type="radio" name="dominio" value="propio" checked={f.dominio === "propio"} onChange={set("dominio")} className="mr-2" />
-              Dominio propio <span className="block text-mute">{dominioIncluido ? "Incluido en tu plan" : `${mx(data.dominioPropio)}, una vez`}</span>
-            </label>
-          </div>
+          {dominioIncluido && <p className="rounded-2xl border border-line p-4 text-sm">Tu dominio propio (por ejemplo, tunegocio.com) viene incluido. Mientras lo conectamos, tu tienda funciona en tunegocio.axrobles.com.</p>}
           {hayFundadores && (
             <label className={`flex cursor-pointer gap-3 rounded-2xl border p-4 text-sm ${f.fundador ? "border-accent/60" : "border-line"}`}>
               <input type="checkbox" checked={f.fundador} onChange={set("fundador")} className="mt-1" />
@@ -273,7 +256,7 @@ export default function AltaForm() {
               <input className={`${field} mt-0`} value={subTocado ? f.subdominio : sub} onChange={(e) => { setSubTocado(true); setF({ ...f, subdominio: e.target.value }); }} aria-describedby="sub-ayuda" />
               <span className="shrink-0 text-mute">.axrobles.com</span>
             </div>
-            <span id="sub-ayuda" className="mt-1 block text-mute">Quedará así: {sub || "tunegocio"}.axrobles.com{f.dominio === "propio" ? " (mientras conectamos tu dominio)" : ""}</span>
+            <span id="sub-ayuda" className="mt-1 block text-mute">Quedará así: {sub || "tunegocio"}.axrobles.com{dominio === "propio" ? " (mientras conectamos tu dominio)" : ""}</span>
           </label>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">Tipo de comida
@@ -368,7 +351,7 @@ export default function AltaForm() {
           <legend className="text-2xl">Tu menú</legend>
           {capturoYo && (
             <div className="space-y-3 rounded-3xl border border-accent/50 p-5">
-              <p className="text-[15px]">Con {plan.nombre} yo capturo tu menú completo. Solo dime dónde verlo.</p>
+              <p className="text-[15px]">Mándame tu menú y yo hago el resto. Dime dónde lo veo o cómo me lo mandas: foto, PDF o el link de tu tienda en Rappi o Uber Eats.</p>
               <label className="block text-sm">Link de tu menú o cómo me lo mandas
                 <input className={field} value={f.menuNota} onChange={set("menuNota")} placeholder="Ej. link de tu tienda en Rappi o Uber Eats, o &quot;te lo mando por WhatsApp&quot;" />
               </label>
@@ -426,7 +409,6 @@ export default function AltaForm() {
           )}
           </>)}
           {menu.productos > 0 && !menu.problema && !(modoMenu === "lista" && problemaLista(prods)) && <p className="text-sm text-ink">{menu.productos} producto(s) listos para revisar.</p>}
-          {!capturoYo && <p className="text-sm text-mute">¿Prefieres que lo capture yo? Eso viene en <button type="button" onClick={() => setF({ ...f, plan: "hechoparati" })} className="text-accent underline underline-offset-4">{data.planes.find((x) => x.id === "hechoparati")?.nombre ?? "el plan con menú armado"}</button>.</p>}
         </fieldset>
       )}
 
@@ -435,7 +417,7 @@ export default function AltaForm() {
           <legend className="text-2xl">Confirma</legend>
           <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line text-sm sm:grid-cols-2">
             <div className="bg-bg p-5"><dt className="text-mute">Plan</dt><dd className="mt-1 text-lg">{plan.nombre}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{f.dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, después de {data.pruebaGratisDias} días gratis{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : "Lo capturo yo"}</dd></div>
@@ -444,7 +426,7 @@ export default function AltaForm() {
           <div className="rounded-3xl border border-line p-5 text-sm">
             <p className="text-ink">Qué sigue después de enviar</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
-              <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? "Reviso lo que mandaste y te escribo con el siguiente paso, también para tus pagos únicos." : "Reviso lo que mandaste. Hoy no pagas nada."}</li>
+              <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? `Reviso lo que mandaste y te escribo para el pago de ${plan.nombre}.` : "Reviso lo que mandaste. Hoy no pagas nada."}</li>
               <li>Armo tu tienda con lo que mandaste: {plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas.</li>
               <li>Cuando tu tienda quede lista, te mando tu link, tu QR y la liga para activar tu mensualidad en Mercado Pago. Ese día empiezan tus {data.pruebaGratisDias} días gratis.</li>
             </ol>

@@ -28,16 +28,16 @@
   ],
   "pasos": [
     [
-      "Haz tu alta en línea",
-      "Llenas tus datos, tu horario y tu menú desde el celular. Son unos minutos, sin llamadas ni juntas."
+      "Mándame tu menú",
+      "Foto, PDF o el link de Rappi o Uber Eats, por WhatsApp."
     ],
     [
-      "Monto tu tienda",
-      "La armo con lo que mandaste. Lanzamiento estimado de 2 a 3 semanas."
+      "Yo armo tu tienda",
+      "Sin visitas ni juntas."
     ],
     [
-      "Comparte tu link y tu QR",
-      "En tu empaque de Rappi o Uber Eats, en el mostrador y en tu WhatsApp. Tus clientes piden y pagan solos."
+      "Compartes tu link y tu QR",
+      "Tus clientes piden y pagan solos."
     ]
   ],
   "vistas": [
@@ -109,11 +109,11 @@
     },
     {
       "q": "¿Cuánto cuesta?",
-      "r": "$949 al mes, con IVA incluido, sin entrada y sin comisión mía por pedido (Mercado Pago cobra su tarifa por cada pago con tarjeta). Los primeros 5 restaurantes pagan $599 al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Aparte, y solo si los quieres, hay pagos únicos: dominio propio por $1,790 (ya viene en Marca nueva + menú armado); Menú armado por mí por $5,790 (yo armo tu menú con tu logo actual); o Marca nueva + menú armado por $12,000 (además diseño tu logo y tus colores). Todo con IVA incluido."
+      "r": "Vende Directo: $949 al mes, sin entrada, y el primer mes es gratis. Marca Propia: $6,000 una vez, más los mismos $949 al mes. Los primeros 5 restaurantes pagan $599 al mes por 12 meses, a cambio de un testimonio y de su permiso para publicar sus números. Todo con IVA incluido, sin comisión mía por pedido."
     },
     {
       "q": "¿Puedo probarlo sin pagar?",
-      "r": "Sí. Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin entrada, y los primeros 30 días de mensualidad son gratis. Empiezan cuando tu tienda queda lista, y si cancelas antes de que terminen, no pagas nada. Si eliges un pago único (dominio propio o menú armado), ese se paga al mandar tu alta."
+      "r": "Sí. Tu primer mes es gratis y empieza cuando tu tienda queda lista. Si cancelas antes de que termine, no pagas nada. En Marca Propia, los $6,000 se pagan al mandar tu alta."
     },
     {
       "q": "¿Me cobras algo por cada pedido?",
@@ -133,23 +133,19 @@
     },
     {
       "q": "¿Necesito juntas o visitas?",
-      "r": "No. El alta se hace en línea desde el celular: llenas tus datos, tu horario y tu menú."
+      "r": "No. Me mandas tu menú por WhatsApp (foto, PDF o el link de tu tienda en Rappi o Uber Eats) y yo hago el resto."
     },
     {
       "q": "¿Cuánto tarda en estar listo?",
-      "r": "De 2 a 3 semanas con Pedidos Directos, de 3 a 4 con Menú armado por mí, o de 4 a 6 con Marca nueva + menú armado. El plazo cuenta desde que me mandas tu menú y tus datos."
+      "r": "De 2 a 3 semanas con Vende Directo y de 4 a 6 con Marca Propia, desde que me mandas tu menú y tus datos."
     },
     {
       "q": "¿Puedo cambiar mi menú y mis precios?",
       "r": "Sí, desde tu panel, cuando quieras."
     },
     {
-      "q": "¿Qué es Menú armado por mí?",
-      "r": "Un pago único de $5,790, con IVA incluido, para que yo diseñe tu menú de pedidos a mano con tu logo y tus colores, capture tu menú completo y configure tus zonas, cupones y promociones. Es opcional: puedes empezar solo con Pedidos Directos."
-    },
-    {
-      "q": "¿Qué es Marca nueva + menú armado?",
-      "r": "Un pago único de $12,000, con IVA incluido. Es todo lo de Menú armado por mí, más el diseño de tu marca (logo y colores), tus códigos QR para mesa, mostrador y empaque, piezas digitales con tu marca para redes y WhatsApp, y tu dominio propio (por ejemplo, tunegocio.com). Todo se entrega en archivos digitales; no incluye impresión ni nada físico."
+      "q": "¿Qué incluye Marca Propia?",
+      "r": "Todo lo de Vende Directo, más tu marca nueva: logo y colores, foto de perfil para tus redes, un QR diseñado con tu marca para mesas y puerta, y tu dominio propio (por ejemplo, tunegocio.com). Todo se entrega en archivos digitales; no incluye plantillas para redes ni impresión."
     },
     {
       "q": "¿Necesito cuenta de Mercado Pago?",
@@ -168,8 +164,8 @@
       "r": "Sí. Es una mensualidad por sucursal."
     },
     {
-      "q": "¿Me devuelves el dominio propio o el pago único si cancelo?",
-      "r": "No. Los pagos únicos (dominio propio, Menú armado por mí y Marca nueva + menú armado) no se reembolsan si cancelas. Te lo digo antes de que pagues, en tu alta. La mensualidad sí la cancelas cuando quieras."
+      "q": "¿Me devuelves el pago de Marca Propia si cancelo?",
+      "r": "No. Los $6,000 de Marca Propia no se reembolsan si cancelas. Te lo digo antes de que pagues, en tu alta. La mensualidad sí la cancelas cuando quieras."
     },
     {
       "q": "¿Me das factura?",

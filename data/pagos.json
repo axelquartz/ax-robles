@@ -1,10 +1,8 @@
 {
-  "nota": "Ligas de Mercado Pago del alta en línea. Con \"activo\": false no se muestra ningún botón de pago. Las variables NEXT_PUBLIC_MP_* y NEXT_PUBLIC_PAGO_ACTIVO de Netlify, si existen, tienen prioridad.",
+  "nota": "Ligas de Mercado Pago de la mensualidad. Axel las manda a cada cliente cuando su tienda queda lista; el sitio ya no muestra botones de pago. Las variables NEXT_PUBLIC_MP_* de Netlify, si existen, tienen prioridad.",
   "activo": true,
   "ligas": {
     "mensual": "https://mpago.la/1aVmSfp",
-    "fundador": "https://mpago.la/2QLi3aX",
-    "dominio": "https://mpago.la/21BtBQj",
-    "hechoparati": "https://mpago.la/1etMPtJ"
+    "fundador": "https://mpago.la/2QLi3aX"
   }
 }

@@ -8,7 +8,6 @@
     "plazo": "con el dinero al instante",
     "nota": "Tarifa de Mercado Pago por cobro en línea con tarjeta: porcentaje + cuota fija por pago, más IVA. La cobra Mercado Pago, no AX Robles. Es menor si el restaurante elige recibir su dinero en 14 o 30 días. Revisar contra la cuenta de Mercado Pago y actualizar aquí si cambia."
   },
-  "dominioPropio": 1790,
   "fundadores": {
     "cupo": 5,
     "lugares": 5,
@@ -21,23 +20,23 @@
   "terminos": [
     [
       "Sin comisión mía por pedido",
-      "No cobro comisión ni porcentaje por tus ventas. Lo que sí se descuenta en cada pago con tarjeta es la tarifa de Mercado Pago: la cobra Mercado Pago, no yo, y el resto llega directo a tu cuenta."
+      "No cobro comisión ni porcentaje por tus ventas. Lo único que se descuenta en cada pago con tarjeta es la tarifa de Mercado Pago: la cobra Mercado Pago, no yo."
     ],
     [
-      "Sin entrada",
-      "Arrancas en un subdominio (por ejemplo, tunegocio.axrobles.com) sin pagar nada por adelantado."
+      "Primer mes gratis",
+      "Tu primer mes (30 días) es gratis y empieza cuando tu tienda queda lista: ese día te mando la liga para activar tu suscripción en Mercado Pago. Si cancelas antes de que termine, no pagas nada."
     ],
     [
-      "30 días gratis",
-      "Son de la mensualidad y empiezan cuando tu tienda queda lista: ese día te mando la liga para activar tu suscripción en Mercado Pago. Si cancelas antes de que terminen, no pagas nada."
+      "Sin entrada en Vende Directo",
+      "Empiezas sin pagar nada por adelantado."
+    ],
+    [
+      "Marca Propia sin reembolso",
+      "Los $6,000 de Marca Propia se pagan al mandar tu alta y no se reembolsan si cancelas."
     ],
     [
       "Cancela cuando quieras",
       "No hay plazo forzoso."
-    ],
-    [
-      "Pagos únicos sin reembolso",
-      "El dominio propio, Menú armado por mí y Marca nueva + menú armado se pagan al mandar tu alta y no se reembolsan si cancelas."
     ],
     [
       "Una mensualidad por sucursal",
@@ -49,69 +48,45 @@
     ],
     [
       "Tiempos con margen",
-      "El plazo de lanzamiento es estimado y cuenta desde que me mandas tu menú y tus datos. Prefiero darte un plazo con margen y entregar antes."
+      "El plazo es estimado y cuenta desde que me mandas tu menú y tus datos."
     ]
   ],
   "planes": [
     {
       "id": "entrega",
-      "nombre": "Pedidos Directos",
-      "para": "Para restaurantes que venden en apps o por WhatsApp y quieren que sus clientes les pidan directo: para recoger, en mesa o a domicilio.",
+      "nombre": "Vende Directo",
+      "para": "Ya tienes logo. Me mandas tu menú y yo armo tu tienda.",
       "entrada": 0,
       "sinEntrada": true,
       "mensualidad": 949,
       "tiempo": "Lanzamiento estimado: 2 a 3 semanas",
       "incluye": [
-        "Menú de pedidos con tu logo y tus colores, que editas tú desde tu panel",
+        "Tu tienda en línea con tu logo y tus colores, armada por mí con tu menú",
         "Cobro con tarjeta por Mercado Pago, directo a tu cuenta",
-        "Pantalla de cocina en tiempo real, con aviso sonoro y botón para pausar pedidos",
-        "Si das domicilio: zonas y costo de envío por distancia",
-        "Si das domicilio: app para tu repartidor, que ve la dirección y marca entregado, con GPS",
-        "Seguimiento del pedido para tu cliente",
-        "Pedidos para recoger y en mesa con código QR",
-        "Cupones, promociones y resumen de tus ventas",
-        "Material para anunciarlo: cupón de \"pide directo\", cartel con QR, stickers para el empaque y un mensaje listo para tus clientes",
+        "Pedidos para recoger, en mesa con QR o a domicilio con tu repartidor",
+        "Pantalla de cocina en tiempo real",
+        "Un QR sencillo con el link de tu tienda",
         "Hosting, respaldos, soporte y actualizaciones, sin costo extra"
-      ],
-      "puntos": [
-        "Tu menú en línea con tu logo y tus colores; cambias precios y productos cuando quieras",
-        "Tus clientes pagan con tarjeta y el dinero llega a tu cuenta de Mercado Pago",
-        "Tu cocina ve cada pedido al instante, con aviso sonoro",
-        "Para recoger, en mesa con QR o a domicilio con tu repartidor; no necesitas repartidores para empezar"
-      ]
-    },
-    {
-      "id": "hechoparati",
-      "nombre": "Menú armado por mí",
-      "para": "Si prefieres no capturar nada: yo armo tu menú completo y lo dejo listo para vender, con tu logo y tus colores actuales.",
-      "entrada": 5790,
-      "sinEntrada": true,
-      "mensualidad": 949,
-      "tiempo": "Lanzamiento estimado: 3 a 4 semanas",
-      "incluye": [
-        "Todo lo de Pedidos Directos",
-        "Diseño a mano de tu menú de pedidos con tu logo y tus colores actuales, hecho por mí",
-        "Captura de tu menú completo y configuración de zonas, cupones y promociones"
       ]
     },
     {
       "id": "conmarca",
-      "nombre": "Marca nueva + menú armado",
-      "para": "Si todavía no tienes logo o quieres renovarlo: diseño tu marca y dejo tu menú de pedidos listo con ella.",
-      "entrada": 12000,
-      "sinEntrada": true,
+      "nombre": "Marca Propia",
+      "para": "Te diseño una marca nueva y vendes con tu propio dominio.",
+      "entrada": 6000,
+      "sinEntrada": false,
       "mensualidad": 949,
+      "incluyeDominio": true,
       "tiempo": "Lanzamiento estimado: 4 a 6 semanas",
       "incluye": [
-        "Todo lo de Menú armado por mí",
-        "Diseño de tu marca: logo y colores, hecho por mí",
-        "Códigos QR con tu marca para mesa, mostrador y empaque",
-        "Piezas digitales con tu marca: foto de perfil y portada para redes y WhatsApp, y publicaciones para anunciar tu menú",
+        "Todo lo de Vende Directo",
+        "Logo y colores nuevos, diseñados por mí",
+        "Foto de perfil para tus redes",
+        "QR diseñado con tu marca, para mesas y puerta",
         "Tu dominio propio (por ejemplo, tunegocio.com), incluido",
-        "Todo se entrega en archivos digitales, listos para imprimir o publicar. No incluye impresión ni piezas físicas"
+        "Todo en archivos digitales. No incluye plantillas para redes ni impresión"
       ],
-      "nota": "Sin liga de Mercado Pago todavía: quien lo elige en /empezar no ve botón de pago de este paquete; Axel le escribe para el pago.",
-      "incluyeDominio": true
+      "nota": "Sin liga de Mercado Pago: quien lo elige manda su alta y Axel le escribe para el pago."
     }
   ]
 }
