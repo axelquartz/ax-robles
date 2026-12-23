@@ -11,7 +11,6 @@ const hecho = data.planes.find((p) => p.id === "hechoparati");
 const conMarca = data.planes.find((p) => p.id === "conmarca");
 const f = data.fundadores;
 const hayFundadores = f.lugares > 0;
-const dia = data.pruebaGratisDias + 1;
 const muestras = (brand as Brand[]).slice(0, 3);
 const porDia = (m: number) => Math.round(m / 30);
 
@@ -33,7 +32,7 @@ export default function Planes() {
           </div>
           <div className="w-full sm:w-auto sm:min-w-[18rem]">
             <a href={`/empezar?plan=${plan.id}`} className={`${btnPrimary} w-full justify-center py-4 text-base`}>Empezar {data.pruebaGratisDias} días gratis</a>
-            <p className="mt-3 text-center text-sm text-mute">Si cancelas antes del día {dia}, no pagas nada.</p>
+            <p className="mt-3 text-center text-sm text-mute">Los {data.pruebaGratisDias} días gratis empiezan cuando tu tienda queda lista. Si cancelas antes de que terminen, no pagas nada.</p>
           </div>
         </div>
 
