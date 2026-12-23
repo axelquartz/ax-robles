@@ -332,7 +332,7 @@ export default function AltaForm() {
               </li>
             ))}
           </ul>
-          <button type="button" onClick={() => setDias(dias.map((y) => ({ ...y, abre: dias[0].abre, cierra: dias[0].cierra })))} className="text-sm text-accent underline-offset-4 hover:underline">Usar el horario del lunes en todos los días abiertos</button>
+          {dias.some((x) => x.abierto) && (() => { const ref = dias.find((x) => x.abierto) as Dia; return <button type="button" onClick={() => setDias(dias.map((y) => ({ ...y, abre: ref.abre, cierra: ref.cierra })))} className="text-sm text-accent underline-offset-4 hover:underline">Usar el horario del {ref.d.toLowerCase()} en todos los días</button>; })()}
         </fieldset>
       )}
 
@@ -396,7 +396,7 @@ export default function AltaForm() {
               <textarea rows={8} className={`${field} font-mono text-xs`} value={f.menuCsv} onChange={set("menuCsv")} placeholder="categoria,producto,descripcion,precio,opciones,foto" aria-label="Menú en CSV" />
             </div>
           )}
-          {menu.productos > 0 && !menu.problema && <p className="text-sm text-ink">{menu.productos} producto(s) listos para revisar.</p>}
+          {menu.productos > 0 && !menu.problema && !(modoMenu === "lista" && problemaLista(prods)) && <p className="text-sm text-ink">{menu.productos} producto(s) listos para revisar.</p>}
           {!capturoYo && <p className="text-sm text-mute">¿Prefieres que lo capture yo? Eso viene en <button type="button" onClick={() => setF({ ...f, plan: "hechoparati" })} className="text-accent underline underline-offset-4">Hecho para ti</button>.</p>}
         </fieldset>
       )}
