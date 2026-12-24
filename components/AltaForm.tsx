@@ -8,7 +8,10 @@ import MarcaPreview from "@/components/MarcaPreview";
 import { colorDeLogo, hexValido } from "@/lib/marca";
 
 /**
- * Alta en línea: el restaurante elige plan, llena sus datos, su horario y sube su menú en CSV.
+ * Alta en línea: el restaurante elige plan, deja sus datos y me dice cómo me manda su menú.
+ * Vende Directo usa el alta corta: solo nombre, WhatsApp y menú (foto, PDF o liga). Logo y color los
+ * toma Axel de su Rappi, Instagram o Google; horario, dirección y cuenta de Mercado Pago se confirman
+ * después por WhatsApp. Marca Propia conserva el alta completa (logo de referencia, horario, etc.).
  * Se envía como formulario de Netlify ("alta") y el script `npm run alta` del sistema de pedidos
  * convierte ese envío en la tienda. El pago queda apagado hasta que existan las ligas de Mercado Pago
  * (variables NEXT_PUBLIC_PAGO_ACTIVO y NEXT_PUBLIC_MP_*), así que este formulario no cobra nada.
@@ -95,7 +98,15 @@ export default function AltaForm() {
   }, []);
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
+  // Vende Directo: alta corta (sin logo, color, horario, dirección ni Mercado Pago; eso se ve por WhatsApp).
+  const altaCorta = plan.id === "entrega";
+  const pasosDelPlan: Paso[] = altaCorta ? [0, 1, 3, 4] : [0, 1, 2, 3, 4];
+  const siguientePaso = (p: Paso, delta: 1 | -1): Paso => {
+    const i = pasosDelPlan.indexOf(p);
+    return pasosDelPlan[Math.min(Math.max(i + delta, 0), pasosDelPlan.length - 1)];
+  };
   const sub = subTocado ? slugify(f.subdominio) : slugify(f.negocio);
+  const subOk = sub.length >= 3 && !RESERVADOS.includes(sub);
   const hayFundadores = data.fundadores.lugares > 0;
   const esFundador = hayFundadores && f.fundador;
   const mensualidad = esFundador ? data.fundadores.mensualidad : plan.mensualidad;
@@ -119,6 +130,12 @@ export default function AltaForm() {
   };
 
   function problemaDelPaso(p: Paso): string | null {
+    if (p === 1 && altaCorta) {
+      if (!f.negocio.trim()) return "Escribe el nombre de tu negocio.";
+      if (!whatsappOk(f.whatsapp)) return "Tu WhatsApp debe tener 10 dígitos.";
+      if (f.correo.trim() && !correoOk(f.correo)) return "Revisa tu correo, o déjalo vacío.";
+      return null;
+    }
     if (p === 1) {
       if (!f.negocio.trim()) return "Escribe el nombre de tu negocio.";
       if (sub.length < 3) return "El subdominio necesita al menos 3 letras o números.";
@@ -142,7 +159,7 @@ export default function AltaForm() {
   function avanzar() {
     const p = problemaDelPaso(paso);
     setAviso(p);
-    if (!p && paso < 4) setPaso((paso + 1) as Paso);
+    if (!p && paso < 4) setPaso(siguientePaso(paso, 1));
   }
 
   async function leerArchivo(e: React.ChangeEvent<HTMLInputElement>) {
@@ -174,10 +191,11 @@ export default function AltaForm() {
     if (p) { setAviso(p); return; }
     setEstado("enviando");
     try {
-      const cuerpo = { "form-name": "alta", ...f, dominio, horario, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
+      // En el alta corta no se manda horario ni color de ejemplo: Axel los confirma por WhatsApp.
+      const cuerpo = { "form-name": "alta", ...f, dominio, horario: altaCorta ? "" : horario, color: altaCorta ? "" : f.color, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
       // Con logo va como multipart para que Netlify guarde el archivo; sin logo, como siempre.
       let r: Response;
-      if (logo) {
+      if (logo && !altaCorta) {
         const datos = new FormData();
         for (const [k, v] of Object.entries(cuerpo)) datos.append(k, String(v));
         datos.append("logo", logo);
@@ -201,7 +219,7 @@ export default function AltaForm() {
     return (
       <div className="rounded-3xl border border-line bg-surface p-8" role="status">
         <h2 className="text-3xl">Recibí tu alta{f.negocio ? `, ${f.negocio}` : ""}.</h2>
-        <p className="mt-4 text-mute">Tu tienda queda en <b className="font-normal text-ink">{dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b> con el plan {plan.nombre}.</p>
+        <p className="mt-4 text-mute">{dominio !== "propio" && !subOk ? <>La dirección de tu tienda la elegimos juntos por WhatsApp</> : <>Tu tienda queda en <b className="font-normal text-ink">{dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b></>} con el plan {plan.nombre}.</p>
         {pagar ? (
           <div className="mt-6 space-y-3">
             {entrada > 0 && <p className="text-sm text-ink">Antes de pagar: los pagos únicos ({mx(entrada)}) no se reembolsan si cancelas. La mensualidad sí la cancelas cuando quieras.</p>}
@@ -209,7 +227,7 @@ export default function AltaForm() {
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad no se paga hoy: cuando tu tienda quede lista te mando la liga para activarla, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
           </div>
         ) : (
-          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo a ${f.correo} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. La mensualidad no se paga hoy:` : `Reviso lo que mandaste y te escribo a ${f.correo} con el siguiente paso. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
+          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo a ${f.correo} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. La mensualidad no se paga hoy:` : altaCorta ? `Te escribo por WhatsApp al ${f.whatsapp} para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada:` : `Reviso lo que mandaste y te escribo a ${f.correo} con el siguiente paso. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
         )}
       </div>
     );
@@ -219,8 +237,8 @@ export default function AltaForm() {
     <form onSubmit={enviar} className="space-y-8">
       <p className="hidden" aria-hidden="true"><label>No llenar: <input name="bot-field" tabIndex={-1} autoComplete="off" value={f["bot-field"]} onChange={set("bot-field")} /></label></p>
       <ol className="flex flex-wrap gap-2 text-sm" aria-label="Pasos">
-        {PASOS.map((n, i) => (
-          <li key={n} className={`rounded-full border px-3 py-1 ${i === paso ? "border-accent/60 text-accent" : i < paso ? "border-line text-ink" : "border-line text-mute"}`} aria-current={i === paso ? "step" : undefined}>{i + 1}. {n}</li>
+        {pasosDelPlan.map((i, n) => (
+          <li key={PASOS[i]} className={`rounded-full border px-3 py-1 ${i === paso ? "border-accent/60 text-accent" : i < paso ? "border-line text-ink" : "border-line text-mute"}`} aria-current={i === paso ? "step" : undefined}>{n + 1}. {PASOS[i]}</li>
         ))}
       </ol>
 
@@ -245,7 +263,23 @@ export default function AltaForm() {
         </fieldset>
       )}
 
-      {paso === 1 && (
+      {paso === 1 && altaCorta && (
+        <fieldset className="space-y-4">
+          <legend className="text-2xl">Tu negocio</legend>
+          <p className="text-sm text-mute">Solo lo necesario para escribirte. Tu logo y tus colores los tomo de tu Rappi, Instagram o Google; el horario y lo demás lo vemos por WhatsApp.</p>
+          <label className="block text-sm">Nombre del negocio
+            <input required className={field} value={f.negocio} onChange={set("negocio")} autoComplete="organization" />
+          </label>
+          <label className="block text-sm">WhatsApp del negocio
+            <input required className={field} value={f.whatsapp} onChange={set("whatsapp")} inputMode="tel" autoComplete="tel" placeholder="10 dígitos" />
+          </label>
+          <label className="block text-sm">Correo (opcional)
+            <input type="email" className={field} value={f.correo} onChange={set("correo")} autoComplete="email" />
+          </label>
+        </fieldset>
+      )}
+
+      {paso === 1 && !altaCorta && (
         <fieldset className="space-y-4">
           <legend className="text-2xl">Tu negocio</legend>
           <label className="block text-sm">Nombre del negocio
@@ -355,7 +389,10 @@ export default function AltaForm() {
               <label className="block text-sm">Link de tu menú o cómo me lo mandas
                 <input className={field} value={f.menuNota} onChange={set("menuNota")} placeholder="Ej. link de tu tienda en Rappi o Uber Eats, o &quot;te lo mando por WhatsApp&quot;" />
               </label>
-              {!escriboYo && <button type="button" onClick={() => setEscriboYo(true)} className="text-sm text-accent underline-offset-4 hover:underline">Prefiero escribirlo yo</button>}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button type="button" onClick={() => { setF({ ...f, menuNota: "Te lo mando por WhatsApp" }); setAviso(null); }} className={`${btnGhost} text-sm`}>Te lo mando por WhatsApp</button>
+                {!escriboYo && <button type="button" onClick={() => setEscriboYo(true)} className="text-sm text-accent underline-offset-4 hover:underline">Prefiero escribirlo yo</button>}
+              </div>
             </div>
           )}
           {(!capturoYo || escriboYo) && (<>
@@ -417,7 +454,7 @@ export default function AltaForm() {
           <legend className="text-2xl">Confirma</legend>
           <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line text-sm sm:grid-cols-2">
             <div className="bg-bg p-5"><dt className="text-mute">Plan</dt><dd className="mt-1 text-lg">{plan.nombre}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{dominio === "propio" ? "Dominio propio" : `${sub}.axrobles.com`}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{dominio === "propio" ? "Dominio propio" : subOk ? `${sub}.axrobles.com` : "La elegimos por WhatsApp"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, después de {data.pruebaGratisDias} días gratis{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : "Lo capturo yo"}</dd></div>
@@ -426,7 +463,8 @@ export default function AltaForm() {
           <div className="rounded-3xl border border-line p-5 text-sm">
             <p className="text-ink">Qué sigue después de enviar</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
-              <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? `Reviso lo que mandaste y te escribo para el pago de ${plan.nombre}.` : "Reviso lo que mandaste. Hoy no pagas nada."}</li>
+              {altaCorta && <li>Te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada.</li>}
+              {!altaCorta && <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? `Reviso lo que mandaste y te escribo para el pago de ${plan.nombre}.` : "Reviso lo que mandaste. Hoy no pagas nada."}</li>}
               <li>Armo tu tienda con lo que mandaste: {plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas.</li>
               <li>Cuando tu tienda quede lista, te mando tu link, tu QR y la liga para activar tu mensualidad en Mercado Pago. Ese día empiezan tus {data.pruebaGratisDias} días gratis.</li>
             </ol>
@@ -447,7 +485,7 @@ export default function AltaForm() {
       {estado === "error" && <p className="text-sm text-ink" role="alert">No se pudo enviar. Intenta de nuevo o escríbeme a <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
 
       <div className="flex flex-wrap gap-3">
-        {paso > 0 && <button type="button" onClick={() => { setAviso(null); setPaso((paso - 1) as Paso); }} className={btnGhost}>Atrás</button>}
+        {paso > 0 && <button type="button" onClick={() => { setAviso(null); setPaso(siguientePaso(paso, -1)); }} className={btnGhost}>Atrás</button>}
         {paso < 4 && <button type="button" onClick={avanzar} className={btnPrimary}>Continuar</button>}
         {paso === 4 && <button type="submit" disabled={estado === "enviando"} className={`${btnPrimary} disabled:opacity-60`}>{estado === "enviando" ? "Enviando…" : "Enviar mi alta"}</button>}
       </div>
