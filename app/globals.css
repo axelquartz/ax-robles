@@ -38,3 +38,47 @@ p { text-wrap: pretty; }
   html { scroll-behavior: auto; }
   .console-in { animation: none; }
 }
+
+/* ---------- Movimiento: sobrio, fluido y sin costo en celular ----------
+   Solo opacity y transform (los anima la GPU). Curva "expo out": arranca con decisión y aterriza suave.
+   Todo se apaga con prefers-reduced-motion. */
+@theme {
+  --default-transition-duration: 380ms;
+  --default-transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+:root { --ease-premium: cubic-bezier(.16, 1, .3, 1); interpolate-size: allow-keywords; }
+
+/* Entrada del primer bloque de cada página, escalonada, al cargar. */
+@keyframes subir { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+main > section:first-child > div:first-child > *,
+.entrada > * { animation: subir 1s var(--ease-premium) both; }
+main > section:first-child > div:first-child > *:nth-child(2), .entrada > *:nth-child(2) { animation-delay: 80ms; }
+main > section:first-child > div:first-child > *:nth-child(3), .entrada > *:nth-child(3) { animation-delay: 160ms; }
+main > section:first-child > div:first-child > *:nth-child(4), .entrada > *:nth-child(4) { animation-delay: 240ms; }
+main > section:first-child > div:first-child > *:nth-child(n+5), .entrada > *:nth-child(n+5) { animation-delay: 320ms; }
+
+/* Aparición al hacer scroll: Revelar.tsx marca los bloques que están fuera de pantalla al cargar. */
+[data-revelar] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease-premium), transform 1.1s var(--ease-premium); transition-delay: var(--retraso, 0ms); }
+[data-revelar="visto"] { opacity: 1; transform: none; }
+
+/* Botones y enlaces: elevación mínima al pasar, pulso al presionar. */
+.boton { transition: transform 380ms var(--ease-premium), background-color 380ms var(--ease-premium), border-color 380ms var(--ease-premium), box-shadow 380ms var(--ease-premium), opacity 380ms; }
+@media (hover: hover) { .boton:hover { transform: translate3d(0, -1px, 0); box-shadow: 0 10px 30px -12px rgba(240, 184, 107, .35); } }
+.boton:active { transform: scale(.98); transition-duration: 120ms; }
+
+/* Acordeones (preguntas, detalles): abren y cierran con altura animada donde el navegador lo permite. */
+details::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size 520ms var(--ease-premium), opacity 420ms var(--ease-premium), content-visibility 520ms allow-discrete; }
+details[open]::details-content { block-size: auto; opacity: 1; }
+
+/* Alta: cada paso entra deslizándose en la dirección en que avanzas. */
+@keyframes paso-entra { from { opacity: 0; transform: translate3d(var(--dx, 24px), 0, 0); } to { opacity: 1; transform: none; } }
+.paso-entra { animation: paso-entra 620ms var(--ease-premium) both; }
+@keyframes aparece { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+.aparece { animation: aparece 420ms var(--ease-premium) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  main > section:first-child > div:first-child > *, .entrada > *, .paso-entra, .aparece { animation: none; }
+  [data-revelar] { opacity: 1; transform: none; transition: none; }
+  .boton, .boton:hover, .boton:active { transform: none; transition: none; }
+  details::details-content { transition: none; }
+}

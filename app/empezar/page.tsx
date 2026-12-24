@@ -11,7 +11,7 @@ export default function Empezar() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-3xl px-5 py-16 sm:py-24">
+      <main className="entrada mx-auto max-w-3xl px-5 py-16 sm:py-24">
         <p className="mb-4 text-lg text-mute">Alta en línea</p>
         <h1 className="text-4xl leading-tight sm:text-6xl">Empieza hoy.</h1>
         <p className="mt-5 text-lg text-mute">Unos minutos desde tu celular. Tú me mandas tu menú y yo armo tu tienda, sin llamadas ni juntas.</p>

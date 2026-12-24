@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sora, Manrope, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import Revelar from "@/components/Revelar";
 
 const heading = Sora({ subsets: ["latin"], variable: "--font-heading" });
 const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-MX" className={`${heading.variable} ${body.variable} ${data.variable}`}>
-      <body>{children}</body>
+      <body>{children}<Revelar /></body>
     </html>
   );
 }
