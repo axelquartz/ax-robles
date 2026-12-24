@@ -51,8 +51,35 @@ const DIAS_INICIO: Dia[] = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].m
 const horarioTexto = (dias: Dia[]) => dias.map((x) => (x.abierto && x.abre && x.cierra ? `${x.d} ${x.abre}-${x.cierra}` : `${x.d} cerrado`)).join("; ");
 
 // Menú producto por producto: genera el mismo CSV que la plantilla, para no tener que usar Excel en el celular.
-type Prod = { categoria: string; producto: string; descripcion: string; precio: string; opciones: string };
-const PROD_VACIO: Prod = { categoria: "", producto: "", descripcion: "", precio: "", opciones: "" };
+type Foto = { archivo: File; vista: string };
+type Prod = { categoria: string; producto: string; descripcion: string; precio: string; opciones: string; foto?: Foto | null };
+const PROD_VACIO: Prod = { categoria: "", producto: "", descripcion: "", precio: "", opciones: "", foto: null };
+
+// Archivos del alta (Netlify Forms): cada archivo va en su propio campo declarado en public/__forms.html
+// (menuArchivo1..3 y foto1..12). Netlify acepta hasta 8 MB por envío, así que las fotos se achican
+// en el navegador antes de mandarse y el total se revisa antes de enviar.
+const ARCHIVOS_MENU_MAX = 3;
+const FOTOS_MAX = 12;
+const PESO_MAX = 7_500_000;
+const mb = (n: number) => `${(n / 1_000_000).toFixed(1)} MB`;
+/** Achica una foto a 1600 px por lado en JPEG; si no se puede (PDF, SVG, formato raro), regresa el archivo tal cual. */
+async function achicarFoto(archivo: File): Promise<File> {
+  if (!/^image\/(jpeg|png|webp|heic|heif)$/i.test(archivo.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(archivo.name)) return archivo;
+  try {
+    const img = await createImageBitmap(archivo);
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const lienzo = document.createElement("canvas");
+    lienzo.width = Math.round(img.width * k);
+    lienzo.height = Math.round(img.height * k);
+    lienzo.getContext("2d")?.drawImage(img, 0, 0, lienzo.width, lienzo.height);
+    img.close();
+    const blob = await new Promise<Blob | null>((ok) => lienzo.toBlob(ok, "image/jpeg", 0.8));
+    if (!blob || blob.size >= archivo.size) return archivo;
+    return new File([blob], archivo.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+  } catch {
+    return archivo;
+  }
+}
 const celdaCsv = (t: string) => (/[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
 const menuDeLista = (ps: Prod[]) => {
   const filas = ps.filter((p) => p.producto.trim() || p.precio.trim());
@@ -91,6 +118,7 @@ export default function AltaForm() {
   const [modoMenu, setModoMenu] = useState<"lista" | "csv">("lista");
   const [prods, setProds] = useState<Prod[]>([{ ...PROD_VACIO }, { ...PROD_VACIO }]);
   const [escriboYo, setEscriboYo] = useState(false);
+  const [menuArchivos, setMenuArchivos] = useState<File[]>([]);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("plan");
@@ -149,7 +177,7 @@ export default function AltaForm() {
       if (dias.some((x) => x.abierto && (!x.abre || !x.cierra))) return "Pon la hora en que abres y cierras cada día abierto.";
     }
     if (p === 3) {
-      if (capturoYo && (!escriboYo || !menuCsv.trim())) return f.menuNota.trim() ? null : "Dime dónde veo tu menú: un link o \"te lo mando por WhatsApp\".";
+      if (capturoYo && (!escriboYo || !menuCsv.trim())) return f.menuNota.trim() || menuArchivos.length ? null : "Sube una foto o PDF de tu menú, pega un link o dime \"te lo mando por WhatsApp\".";
       return modoMenu === "lista" ? problemaLista(prods) : menu.problema;
     }
     if (p === 4 && !f.aceptaTerminos) return "Para continuar, marca que leíste los términos del plan.";
@@ -168,6 +196,35 @@ export default function AltaForm() {
     if (archivo.size > 200_000) { setAviso("El archivo pesa más de 200 KB; quita las fotos y deja solo el texto del menú."); return; }
     setF({ ...f, menuCsv: await archivo.text() });
     setAviso(null);
+  }
+
+  async function leerMenuArchivos(e: React.ChangeEvent<HTMLInputElement>) {
+    const elegidos = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    if (!elegidos.length) return;
+    const validos = elegidos.filter((a) => a.type.startsWith("image/") || a.type === "application/pdf" || /\.(pdf|jpe?g|png|webp|heic|heif)$/i.test(a.name));
+    if (validos.length < elegidos.length) setAviso("Sube fotos (JPG, PNG) o PDF.");
+    const listos = await Promise.all(validos.map(achicarFoto));
+    const todos = [...menuArchivos, ...listos];
+    if (todos.length > ARCHIVOS_MENU_MAX) setAviso(`Puedes subir hasta ${ARCHIVOS_MENU_MAX} archivos. Si tu menú tiene más páginas, mándamelas por WhatsApp.`);
+    else if (validos.length === elegidos.length) setAviso(null);
+    setMenuArchivos(todos.slice(0, ARCHIVOS_MENU_MAX));
+  }
+
+  async function leerFotoProducto(i: number, e: React.ChangeEvent<HTMLInputElement>) {
+    const archivo = e.target.files?.[0];
+    e.target.value = "";
+    if (!archivo) return;
+    if (!archivo.type.startsWith("image/") && !/\.(jpe?g|png|webp|heic|heif)$/i.test(archivo.name)) { setAviso("La foto del producto debe ser JPG o PNG."); return; }
+    const conFoto = prods.filter((x, j) => j !== i && x.foto).length;
+    if (conFoto >= FOTOS_MAX) { setAviso(`Puedes subir hasta ${FOTOS_MAX} fotos aquí; las demás las agregas después desde tu panel.`); return; }
+    const listo = await achicarFoto(archivo);
+    setAviso(null);
+    setProds((ps) => ps.map((x, j) => {
+      if (j !== i) return x;
+      if (x.foto) URL.revokeObjectURL(x.foto.vista);
+      return { ...x, foto: { archivo: listo, vista: URL.createObjectURL(listo) } };
+    }));
   }
 
   async function leerLogo(e: React.ChangeEvent<HTMLInputElement>) {
@@ -193,12 +250,29 @@ export default function AltaForm() {
     try {
       // En el alta corta no se manda horario ni color de ejemplo: Axel los confirma por WhatsApp.
       const cuerpo = { "form-name": "alta", ...f, dominio, horario: altaCorta ? "" : horario, color: altaCorta ? "" : f.color, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
-      // Con logo va como multipart para que Netlify guarde el archivo; sin logo, como siempre.
+      // Archivos que van en este envío: logo (solo alta completa), fotos o PDF del menú y fotos por producto.
+      const archivos: [string, File][] = [];
+      if (logo && !altaCorta) archivos.push(["logo", logo]);
+      menuArchivos.forEach((a, n) => archivos.push([`menuArchivo${n + 1}`, a]));
+      const mapa: string[] = [];
+      if (escriboYo && modoMenu === "lista") {
+        prods.filter((x) => x.foto && x.producto.trim()).slice(0, FOTOS_MAX).forEach((x, n) => {
+          archivos.push([`foto${n + 1}`, (x.foto as Foto).archivo]);
+          mapa.push(`foto${n + 1}: ${x.producto.trim()}`);
+        });
+      }
+      const peso = archivos.reduce((t, [, a]) => t + a.size, 0);
+      if (peso > PESO_MAX) {
+        setEstado("libre");
+        setAviso(`Tus archivos pesan ${mb(peso)} y el máximo es ${mb(PESO_MAX)}. Quita alguno o mándamelo por WhatsApp.`);
+        return;
+      }
+      // Con archivos va como multipart para que Netlify los guarde; sin archivos, como siempre.
       let r: Response;
-      if (logo && !altaCorta) {
+      if (archivos.length) {
         const datos = new FormData();
-        for (const [k, v] of Object.entries(cuerpo)) datos.append(k, String(v));
-        datos.append("logo", logo);
+        for (const [k, v] of Object.entries({ ...cuerpo, fotosMapa: mapa.join("; ") })) datos.append(k, String(v));
+        for (const [k, a] of archivos) datos.append(k, a, a.name);
         r = await fetch("/__forms.html", { method: "POST", body: datos });
       } else {
         r = await fetch("/__forms.html", {
@@ -386,7 +460,24 @@ export default function AltaForm() {
           {capturoYo && (
             <div className="space-y-3 rounded-3xl border border-accent/50 p-5">
               <p className="text-[15px]">Mándame tu menú y yo hago el resto. Dime dónde lo veo o cómo me lo mandas: foto, PDF o el link de tu tienda en Rappi o Uber Eats.</p>
-              <label className="block text-sm">Link de tu menú o cómo me lo mandas
+              <div className="space-y-2">
+                <label className="block">
+                  <input type="file" multiple accept="image/*,application/pdf" onChange={(e) => void leerMenuArchivos(e)} className="sr-only" disabled={menuArchivos.length >= ARCHIVOS_MENU_MAX} />
+                  <span className={`${btnPrimary} cursor-pointer text-sm ${menuArchivos.length >= ARCHIVOS_MENU_MAX ? "opacity-50" : ""}`}>{menuArchivos.length ? "Subir otra foto o PDF" : "Subir fotos o PDF de mi menú"}</span>
+                </label>
+                {menuArchivos.length > 0 && (
+                  <ul className="space-y-1 text-sm">
+                    {menuArchivos.map((a, n) => (
+                      <li key={`${a.name}-${n}`} className="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-2">
+                        <span className="truncate">{a.name} <span className="text-mute">· {mb(a.size)}</span></span>
+                        <button type="button" onClick={() => setMenuArchivos(menuArchivos.filter((_, j) => j !== n))} className="shrink-0 text-mute underline-offset-4 hover:underline">Quitar</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <span className="block text-sm text-mute">Hasta {ARCHIVOS_MENU_MAX} archivos: fotos de tu menú impreso o un PDF.</span>
+              </div>
+              <label className="block text-sm">O pega el link de tu menú (opcional si ya subiste archivos)
                 <input className={field} value={f.menuNota} onChange={set("menuNota")} placeholder="Ej. link de tu tienda en Rappi o Uber Eats, o &quot;te lo mando por WhatsApp&quot;" />
               </label>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -404,7 +495,7 @@ export default function AltaForm() {
           {modoMenu === "lista" ? (
             <div className="space-y-3">
               {prods.map((p, i) => {
-                const cambia = (k: keyof Prod) => (e: React.ChangeEvent<HTMLInputElement>) => setProds(prods.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
+                const cambia = (k: Exclude<keyof Prod, "foto">) => (e: React.ChangeEvent<HTMLInputElement>) => setProds(prods.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
                 return (
                   <div key={i} className="space-y-2 rounded-3xl border border-line p-4">
                     <div className="flex items-center justify-between text-sm text-mute">
@@ -416,6 +507,14 @@ export default function AltaForm() {
                       <label className="text-sm">Precio<input className={field} value={p.precio} onChange={cambia("precio")} inputMode="decimal" placeholder="$" /></label>
                     </div>
                     <label className="block text-sm">Categoría<input className={field} value={p.categoria} onChange={cambia("categoria")} placeholder="Ej. Alitas" list="categorias-menu" /></label>
+                    <div className="flex items-center gap-3 text-sm">
+                      {p.foto && <img src={p.foto.vista} alt={`Foto de ${p.producto || `producto ${i + 1}`}`} className="h-14 w-14 shrink-0 rounded-xl border border-line object-cover" />}
+                      <label className="cursor-pointer">
+                        <input type="file" accept="image/*" onChange={(e) => void leerFotoProducto(i, e)} className="sr-only" />
+                        <span className="text-accent underline-offset-4 hover:underline">{p.foto ? "Cambiar foto" : "Agregar foto (opcional)"}</span>
+                      </label>
+                      {p.foto && <button type="button" onClick={() => setProds(prods.map((x, j) => { if (j !== i) return x; if (x.foto) URL.revokeObjectURL(x.foto.vista); return { ...x, foto: null }; }))} className="text-mute underline-offset-4 hover:underline">Quitar foto</button>}
+                    </div>
                     <details className="text-sm">
                       <summary className="cursor-pointer text-accent">Agregar descripción u opciones (sabor, tamaño, extras)</summary>
                       <label className="mt-2 block">Descripción<input className={field} value={p.descripcion} onChange={cambia("descripcion")} placeholder="Ej. Con dip y totopos" /></label>
@@ -426,8 +525,8 @@ export default function AltaForm() {
                 );
               })}
               <datalist id="categorias-menu">{[...new Set(prods.map((p) => p.categoria.trim()).filter(Boolean))].map((c) => <option key={c} value={c} />)}</datalist>
-              <button type="button" onClick={() => setProds([...prods, { ...PROD_VACIO, categoria: prods[prods.length - 1]?.categoria ?? "" }])} className={btnGhost}>+ Agregar otro producto</button>
-              <p className="text-sm text-mute">No tienes que poner todo hoy: con tus productos principales armo tu tienda y el resto lo agregas desde tu panel, con fotos.</p>
+              <button type="button" onClick={() => setProds([...prods, { ...PROD_VACIO, foto: null, categoria: prods[prods.length - 1]?.categoria ?? "" }])} className={btnGhost}>+ Agregar otro producto</button>
+              <p className="text-sm text-mute">No tienes que poner todo hoy: con tus productos principales armo tu tienda y el resto lo agregas desde tu panel. Las fotos son opcionales, hasta {FOTOS_MAX} aquí.</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -457,7 +556,7 @@ export default function AltaForm() {
             <div className="bg-bg p-5"><dt className="text-mute">Tienda</dt><dd className="mt-1 text-lg">{dominio === "propio" ? "Dominio propio" : subOk ? `${sub}.axrobles.com` : "La elegimos por WhatsApp"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, después de {data.pruebaGratisDias} días gratis{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : "Lo capturo yo"}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : menuArchivos.length ? `${menuArchivos.length} archivo(s); lo capturo yo` : "Lo capturo yo"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo.replace("Lanzamiento estimado: ", "")}</dd></div>
           </dl>
           <div className="rounded-3xl border border-line p-5 text-sm">
