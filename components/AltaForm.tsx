@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import data from "@/data/planes.json";
 import pagos from "@/data/pagos.json";
 import site from "@/data/site.json";
@@ -101,6 +101,18 @@ const vacio = {
 export default function AltaForm() {
   const [f, setF] = useState(vacio);
   const [paso, setPaso] = useState<Paso>(0);
+  // Dirección del último cambio de paso (para que el paso nuevo entre del lado correcto).
+  const [dir, setDir] = useState<1 | -1>(1);
+  const formRef = useRef<HTMLFormElement>(null);
+  const primerPaso = useRef(true);
+  useEffect(() => {
+    // Al cambiar de paso, si el inicio del formulario quedó arriba de la pantalla, sube suave hasta él.
+    if (primerPaso.current) { primerPaso.current = false; return; }
+    const el = formRef.current;
+    if (!el || el.getBoundingClientRect().top >= 72) return;
+    const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 88, behavior: suave ? "smooth" : "auto" });
+  }, [paso]);
   const [subTocado, setSubTocado] = useState(false);
   const [estado, setEstado] = useState<Estado>("libre");
   const [aviso, setAviso] = useState<string | null>(null);
@@ -163,7 +175,7 @@ export default function AltaForm() {
   function avanzar() {
     const p = problemaDelPaso(paso);
     setAviso(p);
-    if (!p && paso < 4) setPaso(siguientePaso(paso, 1));
+    if (!p && paso < 4) { setDir(1); setPaso(siguientePaso(paso, 1)); }
   }
 
   async function leerArchivo(e: React.ChangeEvent<HTMLInputElement>) {
@@ -252,7 +264,7 @@ export default function AltaForm() {
     const faltaLiga = plan.entrada > 0 && !ligaEntrada(plan.id);
     const pagar = PAGO_ACTIVO && entrada > 0 && !faltaLiga;
     return (
-      <div className="rounded-3xl border border-line bg-surface p-8" role="status">
+      <div className="paso-entra rounded-3xl border border-line bg-surface p-8" role="status">
         <h2 className="text-3xl">Recibí tu alta{f.negocio ? `, ${f.negocio}` : ""}.</h2>
         <p className="mt-4 text-mute">{dominio !== "propio" && !subOk ? <>La dirección de tu tienda la elegimos juntos por WhatsApp</> : <>Tu tienda queda en <b className="font-normal text-ink">{dominio === "propio" ? "tu dominio propio" : `${sub}.axrobles.com`}</b></>} con el plan {plan.nombre}.</p>
         {pagar ? (
@@ -269,14 +281,18 @@ export default function AltaForm() {
   }
 
   return (
-    <form onSubmit={enviar} className="space-y-8">
+    <form ref={formRef} onSubmit={enviar} className="space-y-8">
       <p className="hidden" aria-hidden="true"><label>No llenar: <input name="bot-field" tabIndex={-1} autoComplete="off" value={f["bot-field"]} onChange={set("bot-field")} /></label></p>
-      <ol className="flex flex-wrap gap-2 text-sm" aria-label="Pasos">
+      <div className="h-px w-full overflow-hidden rounded-full bg-line" aria-hidden="true">
+        <div className="h-full origin-left bg-accent transition-transform duration-700" style={{ transform: `scaleX(${(pasosDelPlan.indexOf(paso) + 1) / pasosDelPlan.length})` }} />
+      </div>
+      <ol className="-mt-4 flex flex-wrap gap-2 text-sm" aria-label="Pasos">
         {pasosDelPlan.map((i, n) => (
-          <li key={PASOS[i]} className={`rounded-full border px-3 py-1 ${i === paso ? "border-accent/60 text-accent" : i < paso ? "border-line text-ink" : "border-line text-mute"}`} aria-current={i === paso ? "step" : undefined}>{n + 1}. {PASOS[i]}</li>
+          <li key={PASOS[i]} className={`rounded-full border px-3 py-1 transition-colors duration-500 ${i === paso ? "border-accent/60 text-accent" : i < paso ? "border-line text-ink" : "border-line text-mute"}`} aria-current={i === paso ? "step" : undefined}>{n + 1}. {PASOS[i]}</li>
         ))}
       </ol>
 
+      <div key={paso} className="paso-entra" style={{ "--dx": dir > 0 ? "28px" : "-28px" } as React.CSSProperties}>
       {paso === 0 && (
         <fieldset className="space-y-4">
           <legend className="text-2xl">¿Qué plan quieres?</legend>
@@ -443,12 +459,13 @@ export default function AltaForm() {
           </label>
         </fieldset>
       )}
+      </div>
 
-      {aviso && <p className="text-sm text-ink" role="alert">{aviso}</p>}
+      {aviso && <p key={aviso} className="aparece text-sm text-ink" role="alert">{aviso}</p>}
       {estado === "error" && <p className="text-sm text-ink" role="alert">No se pudo enviar. Intenta de nuevo o escríbeme a <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
 
       <div className="flex flex-wrap gap-3">
-        {paso > 0 && <button type="button" onClick={() => { setAviso(null); setPaso(siguientePaso(paso, -1)); }} className={btnGhost}>Atrás</button>}
+        {paso > 0 && <button type="button" onClick={() => { setAviso(null); setDir(-1); setPaso(siguientePaso(paso, -1)); }} className={btnGhost}>Atrás</button>}
         {paso < 4 && <button type="button" onClick={avanzar} className={btnPrimary}>Continuar</button>}
         {paso === 4 && <button type="submit" disabled={estado === "enviando"} className={`${btnPrimary} disabled:opacity-60`}>{estado === "enviando" ? "Enviando…" : "Enviar mi alta"}</button>}
       </div>

@@ -4,8 +4,8 @@ import site from "@/data/site.json";
 
 export const wa = (t: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t)}`;
 
-export const btnPrimary = "inline-flex items-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg transition hover:bg-white";
-export const btnGhost = "inline-flex items-center rounded-full border border-line px-6 py-3 text-[15px] font-normal text-ink transition hover:border-mute";
+export const btnPrimary = "inline-flex items-center rounded-full bg-ink px-6 py-3 text-[15px] font-normal text-bg boton hover:bg-white";
+export const btnGhost = "inline-flex items-center rounded-full border border-line px-6 py-3 text-[15px] font-normal text-ink boton hover:border-mute";
 
 export function Header() {
   return (
@@ -16,7 +16,7 @@ export function Header() {
           <Link href="/pedidos" className="text-mute transition hover:text-ink"><span className="sm:hidden">Pedidos</span><span className="hidden sm:inline">Pedidos Directos</span></Link>
           <Link href="/pedidos#planes" className="text-mute transition hover:text-ink">Precios</Link>
           <Link href="/casos/vaqueros" className="hidden text-mute transition hover:text-ink sm:inline">Caso Vaquero Wings</Link>
-          <Link href="/#contacto" className="rounded-full bg-ink px-4 py-1.5 font-normal text-bg transition hover:bg-white">Escríbeme</Link>
+          <Link href="/#contacto" className="rounded-full bg-ink px-4 py-1.5 font-normal text-bg boton hover:bg-white">Escríbeme</Link>
         </nav>
       </div>
     </header>
