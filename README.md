@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Altas a Notion
+
+Cada envío del formulario `alta` dispara `netlify/functions/submission-created.ts`, que crea una fila en la base de datos "Altas AxOps" de Notion. Necesita la variable `NOTION_TOKEN` en Netlify (llave de una integración de Notion con acceso a esa base). Si falta o Notion falla, el alta sigue guardada en Netlify > Forms.
