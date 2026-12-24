@@ -4,14 +4,13 @@ import data from "@/data/planes.json";
 import pagos from "@/data/pagos.json";
 import site from "@/data/site.json";
 import { btnPrimary, btnGhost } from "@/components/Chrome";
-import MarcaPreview from "@/components/MarcaPreview";
-import { colorDeLogo, hexValido } from "@/lib/marca";
 
 /**
  * Alta en línea: el restaurante elige plan, deja sus datos y me dice cómo me manda su menú.
- * Vende Directo usa el alta corta: solo nombre, WhatsApp y menú (foto, PDF o liga). Logo y color los
- * toma Axel de su Rappi, Instagram o Google; horario, dirección y cuenta de Mercado Pago se confirman
- * después por WhatsApp. Marca Propia conserva el alta completa (logo de referencia, horario, etc.).
+ * Las dos opciones usan el mismo alta corta: nombre, WhatsApp (correo opcional) y menú (foto, PDF o liga).
+ * En Vende Directo, Axel toma logo y color de su Rappi, Instagram o Google; en Marca Propia los diseña él
+ * (el restaurante puede dejar gustos opcionales). Horario, dirección y cuenta de Mercado Pago se confirman
+ * después por WhatsApp, así que el envío llega sin horario ni color.
  * Se envía como formulario de Netlify ("alta") y el script `npm run alta` del sistema de pedidos
  * convierte ese envío en la tienda. El pago queda apagado hasta que existan las ligas de Mercado Pago
  * (variables NEXT_PUBLIC_PAGO_ACTIVO y NEXT_PUBLIC_MP_*), así que este formulario no cobra nada.
@@ -43,12 +42,6 @@ function revisarMenu(csv: string): { productos: number; problema: string | null 
   if (falta.length) return { productos: 0, problema: `Falta la columna ${falta.join(", ")} en la primera fila.` };
   return { productos: lineas.length - 1, problema: null };
 }
-
-// Horario por día: genera el mismo texto que entiende el script de alta ("Lun 13:00-22:00; Dom cerrado").
-type Dia = { d: string; abierto: boolean; abre: string; cierra: string };
-const NOMBRE_DIA: Record<string, string> = { Lun: "lunes", Mar: "martes", "Mié": "miércoles", Jue: "jueves", Vie: "viernes", "Sáb": "sábado", Dom: "domingo" };
-const DIAS_INICIO: Dia[] = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d) => ({ d, abierto: true, abre: "13:00", cierra: "22:00" }));
-const horarioTexto = (dias: Dia[]) => dias.map((x) => (x.abierto && x.abre && x.cierra ? `${x.d} ${x.abre}-${x.cierra}` : `${x.d} cerrado`)).join("; ");
 
 // Menú producto por producto: genera el mismo CSV que la plantilla, para no tener que usar Excel en el celular.
 type Foto = { archivo: File; vista: string };
@@ -102,7 +95,7 @@ const ligaEntrada = (_id: string): string | undefined => undefined;
 
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
-  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", color: "#C49B6C", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, tieneMp: "", "bot-field": "",
+  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", gustosMarca: "", color: "", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, tieneMp: "", "bot-field": "",
 };
 
 export default function AltaForm() {
@@ -111,10 +104,6 @@ export default function AltaForm() {
   const [subTocado, setSubTocado] = useState(false);
   const [estado, setEstado] = useState<Estado>("libre");
   const [aviso, setAviso] = useState<string | null>(null);
-  const [logo, setLogo] = useState<File | null>(null);
-  const [logoVista, setLogoVista] = useState<string | null>(null);
-  const [colorTocado, setColorTocado] = useState(false);
-  const [dias, setDias] = useState<Dia[]>(DIAS_INICIO);
   const [modoMenu, setModoMenu] = useState<"lista" | "csv">("lista");
   const [prods, setProds] = useState<Prod[]>([{ ...PROD_VACIO }, { ...PROD_VACIO }]);
   const [escriboYo, setEscriboYo] = useState(false);
@@ -126,9 +115,10 @@ export default function AltaForm() {
   }, []);
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
-  // Vende Directo: alta corta (sin logo, color, horario, dirección ni Mercado Pago; eso se ve por WhatsApp).
-  const altaCorta = plan.id === "entrega";
-  const pasosDelPlan: Paso[] = altaCorta ? [0, 1, 3, 4] : [0, 1, 2, 3, 4];
+  // Alta corta para las dos opciones: sin logo, color, horario, dirección ni Mercado Pago (eso se ve por WhatsApp).
+  // El paso 2 (horario) ya no se usa; se salta en las dos opciones.
+  const pasosDelPlan: Paso[] = [0, 1, 3, 4];
+  const conMarca = plan.id === "conmarca";
   const siguientePaso = (p: Paso, delta: 1 | -1): Paso => {
     const i = pasosDelPlan.indexOf(p);
     return pasosDelPlan[Math.min(Math.max(i + delta, 0), pasosDelPlan.length - 1)];
@@ -144,7 +134,6 @@ export default function AltaForm() {
   const entrada = plan.entrada;
   // En las dos opciones el cliente me manda su menú y yo lo armo; escribirlo aquí es opcional.
   const capturoYo = true;
-  const horario = horarioTexto(dias);
   const menuCsv = capturoYo && !escriboYo ? "" : modoMenu === "lista" ? menuDeLista(prods) : f.menuCsv;
   const menu = useMemo(() => revisarMenu(menuCsv), [menuCsv]);
   // Igual que en la pantalla final: hay pago en línea solo si existen las ligas de este plan.
@@ -158,23 +147,10 @@ export default function AltaForm() {
   };
 
   function problemaDelPaso(p: Paso): string | null {
-    if (p === 1 && altaCorta) {
+    if (p === 1) {
       if (!f.negocio.trim()) return "Escribe el nombre de tu negocio.";
       if (!whatsappOk(f.whatsapp)) return "Tu WhatsApp debe tener 10 dígitos.";
       if (f.correo.trim() && !correoOk(f.correo)) return "Revisa tu correo, o déjalo vacío.";
-      return null;
-    }
-    if (p === 1) {
-      if (!f.negocio.trim()) return "Escribe el nombre de tu negocio.";
-      if (sub.length < 3) return "El subdominio necesita al menos 3 letras o números.";
-      if (RESERVADOS.includes(sub)) return `"${sub}" está reservado; elige otro.`;
-      if (!f.direccion.trim()) return "Escribe la dirección de tu local.";
-      if (!whatsappOk(f.whatsapp)) return "Tu WhatsApp debe tener 10 dígitos.";
-      if (!correoOk(f.correo)) return "Revisa tu correo.";
-    }
-    if (p === 2) {
-      if (!dias.some((x) => x.abierto)) return "Marca al menos un día abierto.";
-      if (dias.some((x) => x.abierto && (!x.abre || !x.cierra))) return "Pon la hora en que abres y cierras cada día abierto.";
     }
     if (p === 3) {
       if (capturoYo && (!escriboYo || !menuCsv.trim())) return f.menuNota.trim() || menuArchivos.length ? null : "Sube una foto o PDF de tu menú, pega un link o dime \"te lo mando por WhatsApp\".";
@@ -227,20 +203,6 @@ export default function AltaForm() {
     }));
   }
 
-  async function leerLogo(e: React.ChangeEvent<HTMLInputElement>) {
-    const archivo = e.target.files?.[0];
-    if (!archivo) return;
-    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(archivo.type)) { setAviso("Sube tu logo en PNG, JPG, WebP o SVG."); return; }
-    if (archivo.size > 2_000_000) { setAviso("El logo pesa más de 2 MB; súbelo más ligero."); return; }
-    setAviso(null);
-    setLogo(archivo);
-    setLogoVista((anterior) => { if (anterior) URL.revokeObjectURL(anterior); return URL.createObjectURL(archivo); });
-    if (!colorTocado) {
-      const c = await colorDeLogo(archivo);
-      if (c) setF((v) => ({ ...v, color: c }));
-    }
-  }
-
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     if (paso < 4) { avanzar(); return; }
@@ -248,11 +210,10 @@ export default function AltaForm() {
     if (p) { setAviso(p); return; }
     setEstado("enviando");
     try {
-      // En el alta corta no se manda horario ni color de ejemplo: Axel los confirma por WhatsApp.
-      const cuerpo = { "form-name": "alta", ...f, dominio, horario: altaCorta ? "" : horario, color: altaCorta ? "" : f.color, menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
-      // Archivos que van en este envío: logo (solo alta completa), fotos o PDF del menú y fotos por producto.
+      // Horario y color no se piden en el alta: Axel los confirma por WhatsApp.
+      const cuerpo = { "form-name": "alta", ...f, dominio, horario: "", color: "", gustosMarca: conMarca ? f.gustosMarca : "", menuCsv, subdominio: sub, fundador: esFundador ? "si" : "no", aceptaWhatsapp: f.aceptaWhatsapp ? "si" : "no", aceptaTerminos: f.aceptaTerminos ? "si" : "no" };
+      // Archivos que van en este envío: fotos o PDF del menú y fotos por producto.
       const archivos: [string, File][] = [];
-      if (logo && !altaCorta) archivos.push(["logo", logo]);
       menuArchivos.forEach((a, n) => archivos.push([`menuArchivo${n + 1}`, a]));
       const mapa: string[] = [];
       if (escriboYo && modoMenu === "lista") {
@@ -301,7 +262,7 @@ export default function AltaForm() {
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad no se paga hoy: cuando tu tienda quede lista te mando la liga para activarla, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
           </div>
         ) : (
-          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo a ${f.correo} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. Empiezo a trabajar en tu tienda en cuanto lo recibo. La mensualidad no se paga hoy:` : altaCorta ? `Te escribo por WhatsApp al ${f.whatsapp} para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada:` : `Reviso lo que mandaste y te escribo a ${f.correo} con el siguiente paso. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
+          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo por WhatsApp al ${f.whatsapp} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. Empiezo a trabajar en tu tienda en cuanto lo recibo, y ahí confirmamos tu horario, la dirección de tu local y tu cuenta de Mercado Pago. La mensualidad no se paga hoy:` : `Te escribo por WhatsApp al ${f.whatsapp} para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
         )}
       </div>
     );
@@ -337,10 +298,10 @@ export default function AltaForm() {
         </fieldset>
       )}
 
-      {paso === 1 && altaCorta && (
+      {paso === 1 && (
         <fieldset className="space-y-4">
           <legend className="text-2xl">Tu negocio</legend>
-          <p className="text-sm text-mute">Solo lo necesario para escribirte. Tu logo y tus colores los tomo de tu Rappi, Instagram o Google; el horario y lo demás lo vemos por WhatsApp.</p>
+          <p className="text-sm text-mute">Solo lo necesario para escribirte. {conMarca ? "Tu logo y tus colores los diseño yo" : "Tu logo y tus colores los tomo de tu Rappi, Instagram o Google"}; el horario y lo demás lo vemos por WhatsApp.</p>
           <label className="block text-sm">Nombre del negocio
             <input required className={field} value={f.negocio} onChange={set("negocio")} autoComplete="organization" />
           </label>
@@ -350,107 +311,11 @@ export default function AltaForm() {
           <label className="block text-sm">Correo (opcional)
             <input type="email" className={field} value={f.correo} onChange={set("correo")} autoComplete="email" />
           </label>
-        </fieldset>
-      )}
-
-      {paso === 1 && !altaCorta && (
-        <fieldset className="space-y-4">
-          <legend className="text-2xl">Tu negocio</legend>
-          <label className="block text-sm">Nombre del negocio
-            <input required className={field} value={f.negocio} onChange={set("negocio")} autoComplete="organization" />
-          </label>
-          <label className="block text-sm">Dirección de tu tienda en línea
-            <div className="mt-1 flex items-center gap-2">
-              <input className={`${field} mt-0`} value={subTocado ? f.subdominio : sub} onChange={(e) => { setSubTocado(true); setF({ ...f, subdominio: e.target.value }); }} aria-describedby="sub-ayuda" />
-              <span className="shrink-0 text-mute">.axrobles.com</span>
-            </div>
-            <span id="sub-ayuda" className="mt-1 block text-mute">Quedará así: {sub || "tunegocio"}.axrobles.com{dominio === "propio" ? " (mientras conectamos tu dominio)" : ""}</span>
-          </label>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm">Tipo de comida
-              <input className={field} value={f.giro} onChange={set("giro")} placeholder="Ej. Hamburguesas" />
+          {conMarca && (
+            <label className="block text-sm">¿Algo que te guste para tu marca? (opcional)
+              <textarea rows={3} className={field} value={f.gustosMarca} onChange={set("gustosMarca")} placeholder="Colores, estilos o marcas que te gusten. Si no sabes, lo platicamos." />
             </label>
-            <label className="block text-sm">Instagram (opcional)
-              <input className={field} value={f.instagram} onChange={set("instagram")} placeholder="https://instagram.com/tunegocio" />
-            </label>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-[1fr_1fr]">
-            <div className="space-y-4">
-              <label className="block text-sm">Tu logo (opcional)
-                <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => void leerLogo(e)} className="sr-only" />
-                <span className={`${btnGhost} mt-2 cursor-pointer text-sm`}>{logo ? `Cambiar logo (${logo.name.slice(0, 24)})` : "Subir mi logo"}</span>
-                <span className="mt-1 block text-mute">{f.plan === "conmarca" ? `Con ${plan.nombre}, yo diseño tu logo y tus colores. Si tienes uno actual, súbelo como referencia.` : "Tomo de tu logo el color de tu tienda. Puedes cambiarlo abajo."}</span>
-              </label>
-              <label className="block text-sm">Color de tu marca
-                <span className="mt-1 flex items-center gap-3">
-                  <input type="color" value={hexValido(f.color) ?? "#C49B6C"} onChange={(e) => { setColorTocado(true); setF({ ...f, color: e.target.value.toUpperCase() }); }} className="h-12 w-16 cursor-pointer rounded-xl border border-line bg-surface" aria-label="Elegir color" />
-                  <span className="font-mono text-mute">{hexValido(f.color) ?? "#C49B6C"}</span>
-                </span>
-              </label>
-            </div>
-            <div>
-              <span className="mb-1 block text-sm">Así se verá tu tienda</span>
-              <MarcaPreview nombre={f.negocio} logo={logoVista} color={f.color} />
-            </div>
-          </div>
-          <label className="block text-sm">Dirección del local
-            <input required className={field} value={f.direccion} onChange={set("direccion")} autoComplete="street-address" />
-          </label>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-sm">WhatsApp del negocio
-              <input required className={field} value={f.whatsapp} onChange={set("whatsapp")} inputMode="tel" autoComplete="tel" placeholder="10 dígitos" />
-            </label>
-            <label className="block text-sm">Correo
-              <input required type="email" className={field} value={f.correo} onChange={set("correo")} autoComplete="email" />
-            </label>
-          </div>
-          <label className="block text-sm">Razón social para tu aviso de privacidad (opcional)
-            <input className={field} value={f.razonSocial} onChange={set("razonSocial")} />
-          </label>
-          <fieldset className="rounded-3xl border border-line p-5 text-sm">
-            <legend className="px-1 text-base text-ink">Tu cuenta de Mercado Pago</legend>
-            <p className="text-mute">Ahí te llega el dinero de tus pedidos, así que va a nombre de tu negocio. Yo no necesito tu contraseña.</p>
-            <div className="mt-3 flex flex-wrap gap-4">
-              <label className="flex items-center gap-2"><input type="radio" name="tieneMp" value="si" checked={f.tieneMp === "si"} onChange={set("tieneMp")} /> Ya tengo cuenta</label>
-              <label className="flex items-center gap-2"><input type="radio" name="tieneMp" value="no" checked={f.tieneMp === "no"} onChange={set("tieneMp")} /> Todavía no</label>
-            </div>
-            {f.tieneMp === "no" && (
-              <div className="mt-4">
-                <p className="text-ink">Se crea en unos 5 minutos, y puedes seguir con tu alta mientras:</p>
-                <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
-                  <li>Descarga la app de Mercado Pago o entra a mercadopago.com.mx.</li>
-                  <li>Crea tu cuenta con el correo y el celular de tu negocio.</li>
-                  <li>Si te pide validar tu identidad, ten a la mano tu identificación oficial.</li>
-                </ol>
-                <p className="mt-3 text-mute">Si te atoras, <a className="text-accent underline underline-offset-4" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola Axel, estoy haciendo mi alta y me atoré creando mi cuenta de Mercado Pago.")}`} target="_blank" rel="noopener">escríbeme por WhatsApp</a> y te ayudo.</p>
-              </div>
-            )}
-          </fieldset>
-        </fieldset>
-      )}
-
-      {paso === 2 && (
-        <fieldset className="space-y-4">
-          <legend className="text-2xl">¿Cuándo recibes pedidos?</legend>
-          <p className="text-sm text-mute">Marca los días que abres y tus horas. Lo puedes cambiar después desde tu panel.</p>
-          <ul className="divide-y divide-line rounded-3xl border border-line">
-            {dias.map((x, i) => (
-              <li key={x.d} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                <label className="flex w-24 items-center gap-2 text-sm">
-                  <input type="checkbox" checked={x.abierto} onChange={(e) => setDias(dias.map((y, j) => (j === i ? { ...y, abierto: e.target.checked } : y)))} />
-                  {x.d}
-                </label>
-                {x.abierto ? (
-                  <span className="flex items-center gap-2 text-sm">
-                    <input type="time" aria-label={`${x.d}, abre`} value={x.abre} onChange={(e) => setDias(dias.map((y, j) => (j === i ? { ...y, abre: e.target.value } : y)))} className="rounded-xl border border-line bg-surface px-2 py-2 text-ink" />
-                    <span className="text-mute">a</span>
-                    <input type="time" aria-label={`${x.d}, cierra`} value={x.cierra} onChange={(e) => setDias(dias.map((y, j) => (j === i ? { ...y, cierra: e.target.value } : y)))} className="rounded-xl border border-line bg-surface px-2 py-2 text-ink" />
-                  </span>
-                ) : <span className="text-sm text-mute">Cerrado</span>}
-              </li>
-            ))}
-          </ul>
-          {dias.some((x) => x.abierto) && (() => { const ref = dias.find((x) => x.abierto) as Dia; return <button type="button" onClick={() => setDias(dias.map((y) => ({ ...y, abre: ref.abre, cierra: ref.cierra })))} className="text-sm text-accent underline-offset-4 hover:underline">Usar el horario del {NOMBRE_DIA[ref.d]} en todos los días</button>; })()}
+          )}
         </fieldset>
       )}
 
@@ -562,8 +427,7 @@ export default function AltaForm() {
           <div className="rounded-3xl border border-line p-5 text-sm">
             <p className="text-ink">Qué sigue después de enviar</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
-              {altaCorta && <li>Te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada.</li>}
-              {!altaCorta && <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? `Reviso lo que mandaste y te escribo para el pago de ${plan.nombre}.` : "Reviso lo que mandaste. Hoy no pagas nada."}</li>}
+              <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago. Después te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago." : entrada > 0 ? `Te escribo por WhatsApp para el pago de ${plan.nombre} (${mx(entrada)}) y para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago.` : "Te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada."}</li>
               <li>{entrada > 0 ? `Empiezo a trabajar en tu tienda cuando recibo tu pago de ${mx(entrada)}: ` : "Armo tu tienda con lo que mandaste: "}{plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas{entrada > 0 ? " a partir del pago" : ""}.</li>
               <li>Cuando tu tienda quede lista, te mando tu link, tu QR y la liga para activar tu mensualidad en Mercado Pago. Ese día empiezan tus {data.pruebaGratisDias} días gratis.</li>
             </ol>
