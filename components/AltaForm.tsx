@@ -301,7 +301,7 @@ export default function AltaForm() {
             <p className="text-sm text-mute">El pago se hace en Mercado Pago. La mensualidad no se paga hoy: cuando tu tienda quede lista te mando la liga para activarla, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
           </div>
         ) : (
-          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo a ${f.correo} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. La mensualidad no se paga hoy:` : altaCorta ? `Te escribo por WhatsApp al ${f.whatsapp} para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada:` : `Reviso lo que mandaste y te escribo a ${f.correo} con el siguiente paso. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
+          <p className="mt-6 text-mute">{entrada > 0 ? `Te escribo a ${f.correo} para el pago de ${plan.nombre} (${mx(entrada)}), que no se reembolsa si cancelas. Empiezo a trabajar en tu tienda en cuanto lo recibo. La mensualidad no se paga hoy:` : altaCorta ? `Te escribo por WhatsApp al ${f.whatsapp} para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada:` : `Reviso lo que mandaste y te escribo a ${f.correo} con el siguiente paso. Hoy no pagas nada:`} cuando tu tienda quede lista te mando la liga para activar tu mensualidad en Mercado Pago, y ese día empiezan tus {data.pruebaGratisDias} días gratis.</p>
         )}
       </div>
     );
@@ -564,7 +564,7 @@ export default function AltaForm() {
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
               {altaCorta && <li>Te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada.</li>}
               {!altaCorta && <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago." : entrada > 0 ? `Reviso lo que mandaste y te escribo para el pago de ${plan.nombre}.` : "Reviso lo que mandaste. Hoy no pagas nada."}</li>}
-              <li>Armo tu tienda con lo que mandaste: {plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas.</li>
+              <li>{entrada > 0 ? `Empiezo a trabajar en tu tienda cuando recibo tu pago de ${mx(entrada)}: ` : "Armo tu tienda con lo que mandaste: "}{plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas{entrada > 0 ? " a partir del pago" : ""}.</li>
               <li>Cuando tu tienda quede lista, te mando tu link, tu QR y la liga para activar tu mensualidad en Mercado Pago. Ese día empiezan tus {data.pruebaGratisDias} días gratis.</li>
             </ol>
           </div>
