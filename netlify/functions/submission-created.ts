@@ -100,6 +100,7 @@ function armarFila(envio: Envio, db: string) {
 
   // Todo lo que mandó, también dentro de la página, por si algún dato no tiene columna.
   const etiquetas: [string, string][] = [
+    ["Demo de origen", texto(d.demo)],
     ["Giro", texto(d.giro)],
     ["Dirección", texto(d.direccion)],
     ["Teléfono", texto(d.telefono)],

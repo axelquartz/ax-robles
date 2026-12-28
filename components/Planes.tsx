@@ -85,7 +85,7 @@ export default function Planes() {
       </div>
 
       {/* Lado a lado, sin texto de más. */}
-      <div className="mt-10 overflow-hidden rounded-3xl border border-line text-[15px]">
+      <div id="vs" className="mt-10 scroll-mt-24 overflow-hidden rounded-3xl border border-line text-[15px]">
         <div className={`${filaGrid} bg-surface text-sm`}>
           <span />
           <span className="text-center text-ink">{directo.nombre}</span>

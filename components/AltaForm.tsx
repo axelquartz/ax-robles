@@ -93,9 +93,18 @@ const PAGO_ACTIVO = process.env.NEXT_PUBLIC_PAGO_ACTIVO ? process.env.NEXT_PUBLI
 // Ningún plan tiene hoy liga de pago único: quien elige Marca Propia manda su alta y Axel le escribe para el pago.
 const ligaEntrada = (_id: string): string | undefined => undefined;
 
+/** De `?demo=<clave-del-demo>&negocio=<nombre>`: solo letras, números y guiones en la clave, y el nombre recortado y sin caracteres de control. */
+export function datosDeDemo(q: URLSearchParams): { demo: string; negocio: string } | null {
+  const demo = (q.get("demo") ?? "").trim().toLowerCase();
+  if (!/^[a-z0-9-]{1,60}$/.test(demo)) return null;
+  // eslint-disable-next-line no-control-regex
+  const negocio = (q.get("negocio") ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  return { demo, negocio };
+}
+
 const vacio = {
   plan: "entrega", dominio: "subdominio", negocio: "", subdominio: "", giro: "", direccion: "", whatsapp: "", telefono: "",
-  correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", gustosMarca: "", color: "", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, tieneMp: "", "bot-field": "",
+  demo: "", correo: "", razonSocial: "", instagram: "", horario: "", menuCsv: "", menuNota: "", gustosMarca: "", color: "", fundador: false, aceptaWhatsapp: false, aceptaTerminos: false, tieneMp: "", "bot-field": "",
 };
 
 export default function AltaForm() {
@@ -122,8 +131,12 @@ export default function AltaForm() {
   const [menuArchivos, setMenuArchivos] = useState<File[]>([]);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("plan");
+    const q = new URLSearchParams(window.location.search);
+    const p = q.get("plan");
     if (p && data.planes.some((x) => x.id === p)) setF((v) => ({ ...v, plan: p }));
+    // Quien llega desde el demo de su negocio: se anota de cuál demo viene y se precarga el nombre (si aún no escribió uno).
+    const d = datosDeDemo(q);
+    if (d) setF((v) => ({ ...v, demo: d.demo, negocio: v.negocio || d.negocio }));
   }, []);
 
   const plan = data.planes.find((p) => p.id === f.plan) ?? data.planes[0];
