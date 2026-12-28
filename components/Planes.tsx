@@ -43,6 +43,15 @@ function Precio({ inicio, mensual, acento }: { inicio: number; mensual: number; 
   );
 }
 
+// Lo que trae el sistema en las dos opciones, además de lo de la tabla. Solo cosas que ya funcionan en las tiendas.
+const enLasDos = [
+  "Seguimiento del pedido en vivo para tu cliente, con el recorrido del repartidor",
+  "Cupones y promociones que armas tú desde el panel",
+  "Reembolsos desde tu panel: tú los apruebas y el dinero regresa por Mercado Pago",
+  "Tablero de ventas con exportación a CSV",
+  "Aviso de pedido nuevo, con sonido y notificación",
+];
+
 const filaGrid = "grid grid-cols-[1fr_5.5rem_5.5rem] items-center gap-2 px-4 py-3 sm:grid-cols-[1fr_9rem_9rem] sm:px-6";
 
 /** Dos opciones con una sola diferencia: la marca. Precios y tiempos salen de data/planes.json. */
@@ -108,6 +117,14 @@ export default function Planes() {
           <span className="text-center tabular-nums">{mx(directo.mensualidad)}</span>
           <span className="text-center tabular-nums">{mx(marca.mensualidad)}</span>
         </div>
+      </div>
+      <div className="mt-8">
+        <h3 className="text-2xl">También incluido en las dos</h3>
+        <ul className="mt-4 grid gap-x-8 gap-y-2 text-[15px] sm:grid-cols-2">
+          {enLasDos.map((t) => (
+            <li key={t} className="flex gap-2 text-ink"><span aria-hidden="true" className="text-accent">✓</span><span>{t}</span></li>
+          ))}
+        </ul>
       </div>
       <p className="mt-4 text-sm text-mute">{data.nota} Todo digital: Marca Propia no incluye plantillas para redes ni impresión.</p>
 
