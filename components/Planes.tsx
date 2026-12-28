@@ -50,6 +50,9 @@ const enLasDos = [
   "Reembolsos desde tu panel: tú los apruebas y el dinero regresa por Mercado Pago",
   "Tablero de ventas con exportación a CSV",
   "Aviso de pedido nuevo, con sonido y notificación",
+  "Resumen semanal: tus pedidos y cuánto ahorras contra las apps (estimado)",
+  "Ticket de cocina para imprimir, y tus clientes pueden repetir su pedido con un toque",
+  "Guía para poner tu liga de pedidos en Google e Instagram",
 ];
 
 const filaGrid = "grid grid-cols-[1fr_5.5rem_5.5rem] items-center gap-2 px-4 py-3 sm:grid-cols-[1fr_9rem_9rem] sm:px-6";
