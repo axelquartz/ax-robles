@@ -23,6 +23,10 @@
       "No cobro comisión ni porcentaje por tus ventas. Lo único que se descuenta en cada pago con tarjeta es la tarifa de Mercado Pago: la cobra Mercado Pago, no yo."
     ],
     [
+      "Plazos de entrega",
+      "Vende Directo queda listo en 3 días hábiles y Marca Propia en 7 días hábiles, contados desde que recibo tu menú y tus datos."
+    ],
+    [
       "Primer mes gratis",
       "Tu primer mes (30 días) es gratis y empieza cuando tu tienda queda lista: ese día te mando la liga para activar tu suscripción en Mercado Pago. Si cancelas antes de que termine, no pagas nada."
     ],
@@ -59,7 +63,7 @@
       "entrada": 0,
       "sinEntrada": true,
       "mensualidad": 949,
-      "tiempo": "Lanzamiento estimado: 2 a 3 semanas",
+      "tiempo": "Listo en 3 días hábiles",
       "incluye": [
         "Tu tienda en línea con tu logo y tus colores, armada por mí con tu menú",
         "Cobro con tarjeta por Mercado Pago, directo a tu cuenta",
@@ -85,7 +89,7 @@
       "sinEntrada": false,
       "mensualidad": 949,
       "incluyeDominio": true,
-      "tiempo": "Lanzamiento estimado: 4 a 6 semanas",
+      "tiempo": "Listo en 7 días hábiles",
       "incluye": [
         "Todo lo de Vende Directo",
         "Logo y colores nuevos, diseñados por mí",

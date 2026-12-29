@@ -451,13 +451,13 @@ export default function AltaForm() {
             <div className="bg-bg p-5"><dt className="text-mute">Pagos únicos</dt><dd className="mt-1 text-lg">{entrada ? mx(entrada) : "$0"}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Mensualidad</dt><dd className="mt-1 text-lg">{mx(mensualidad)}, después de {data.pruebaGratisDias} días gratis{esFundador ? ` (fundador, ${data.fundadores.meses} meses)` : ""}</dd></div>
             <div className="bg-bg p-5"><dt className="text-mute">Menú</dt><dd className="mt-1 text-lg">{menu.productos ? `${menu.productos} producto(s)` : menuArchivos.length ? `${menuArchivos.length} archivo(s); lo capturo yo` : "Lo capturo yo"}</dd></div>
-            <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo.replace("Lanzamiento estimado: ", "")}</dd></div>
+            <div className="bg-bg p-5"><dt className="text-mute">Lanzamiento</dt><dd className="mt-1 text-lg">{plan.tiempo}</dd></div>
           </dl>
           <div className="rounded-3xl border border-line p-5 text-sm">
             <p className="text-ink">Qué sigue después de enviar</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-mute">
               <li>{pagoEnLinea ? "En la siguiente pantalla pagas tus pagos únicos en Mercado Pago. Después te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago." : entrada > 0 ? `Te escribo por WhatsApp para el pago de ${plan.nombre} (${mx(entrada)}) y para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago.` : "Te escribo por WhatsApp para confirmar tu horario, la dirección de tu local y tu cuenta de Mercado Pago. Hoy no pagas nada."}</li>
-              <li>{entrada > 0 ? `Empiezo a trabajar en tu tienda cuando recibo tu pago de ${mx(entrada)}: ` : "Armo tu tienda con lo que mandaste: "}{plan.tiempo.replace("Lanzamiento estimado: ", "").toLowerCase()} estimadas{entrada > 0 ? " a partir del pago" : ""}.</li>
+              <li>{entrada > 0 ? `Empiezo a trabajar en tu tienda cuando recibo tu pago de ${mx(entrada)}: ` : "Armo tu tienda con lo que mandaste: "}{plan.tiempo.toLowerCase()}, contados desde que recibo tu menú y tus datos.</li>
               <li>Cuando tu tienda quede lista, te mando tu link, tu QR y la liga para activar tu mensualidad en Mercado Pago. Ese día empiezan tus {data.pruebaGratisDias} días gratis.</li>
             </ol>
           </div>
