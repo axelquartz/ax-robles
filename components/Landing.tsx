@@ -46,8 +46,7 @@ export default function Landing() {
         <section className="hero-glow">
           <div className={`${wrap} grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.35fr_1fr]`}>
             <div>
-              <p className="text-mute">{o.hero.para}</p>
-              <h1 className="mt-4 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Tus clientes te piden directo.<br /><span className="text-accent">Sin comisión.</span></h1>
+              <h1 className="text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Tus clientes te piden directo.<br /><span className="text-accent">Sin comisión.</span></h1>
               <p className="mt-5 max-w-xl text-lg text-mute sm:text-xl">Mándame tu menú y yo armo tu tienda en línea. Tú solo recibes pedidos.</p>
               <ul className="mt-7 flex flex-wrap gap-2 text-[15px]">
                 <li className="rounded-full bg-accent/15 px-4 py-2 text-accent">$0 para empezar</li>
