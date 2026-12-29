@@ -41,6 +41,10 @@ export default function Landing() {
   return (
     <>
       <Header />
+      {/* Para que nadie se equivoque de servicio */}
+      <div className="border-b border-line bg-surface/60">
+        <div className={`${wrap} py-2.5 text-sm text-mute`}>¿Vendes productos y no comida? <Link href="/tiendas" className="text-accent underline underline-offset-4">Mira Tiendas en línea →</Link></div>
+      </div>
       <main>
         {/* 1. Qué es, el precio y un botón. */}
         <section className="hero-glow">

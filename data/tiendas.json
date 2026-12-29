@@ -1,0 +1,214 @@
+{
+  "_aviso": "Lo marcado con porConfirmar lo define Axel ANTES de publicar. No se inventan precios, plazos ni funciones: lo que no está confirmado se ve como 'Por confirmar'.",
+  "ejemplo": {
+    "nombre": "Ax Joyas",
+    "url": "https://joyas.axrobles.com",
+    "aviso": "Es una tienda de muestra que hice con una marca inventada. No vende productos reales: las fotos son de muestra, el pago es simulado y los precios, las existencias y los envíos son de ejemplo."
+  },
+  "precios": {
+    "iva": "Todo con IVA incluido.",
+    "fundadores": "Fundadores: los primeros 3 clientes pagan el arranque a mitad de precio.",
+    "planes": [
+      {
+        "id": "lista",
+        "nombre": "Tienda Lista",
+        "para": "Una tienda lista para vender, con diseño base.",
+        "arranque": 4900,
+        "mensualidad": 599,
+        "fundador": 2450,
+        "incluye": [
+          {
+            "t": "Diseño base"
+          },
+          {
+            "t": "Hasta 30 productos"
+          },
+          {
+            "t": "Pagos con Mercado Pago"
+          },
+          {
+            "t": "Subdominio o dominio propio"
+          }
+        ]
+      },
+      {
+        "id": "marca",
+        "nombre": "Tienda con Marca",
+        "para": "Tu marca en tu tienda.",
+        "arranque": 9900,
+        "mensualidad": 799,
+        "fundador": 4950,
+        "incluye": [
+          {
+            "t": "Logo y colores"
+          },
+          {
+            "t": "Hasta 100 productos"
+          },
+          {
+            "t": "Dominio propio"
+          },
+          {
+            "t": "Todo lo de Tienda Lista",
+            "confirmar": true
+          }
+        ]
+      }
+    ],
+    "plazo": {
+      "titulo": "Plazo de entrega",
+      "valor": null,
+      "nota": "Días hábiles, desde que me mandas tus productos"
+    },
+    "mercadoPago": "La tarifa de cada cobro con tarjeta la cobra Mercado Pago."
+  },
+  "pasos": [
+    {
+      "t": "Me mandas tus productos",
+      "d": "Fotos, nombre, precio, medidas, peso, colores o materiales y cuántas piezas hay de cada uno."
+    },
+    {
+      "t": "Yo armo tu tienda",
+      "d": "Catálogo, variantes con su propio precio, existencias, envío y tu marca."
+    },
+    {
+      "t": "Compartes tu liga",
+      "d": "En tu perfil de Instagram, por WhatsApp o donde ya te encuentran tus clientes."
+    }
+  ],
+  "incluye": [
+    {
+      "t": "Fotos grandes",
+      "d": "Varias fotos por producto, con galería y zoom en celular."
+    },
+    {
+      "t": "Variantes con precio propio",
+      "d": "Color, material o largo, cada uno con su precio."
+    },
+    {
+      "t": "Existencias",
+      "d": "Cuántas piezas quedan de cada variante, y las agotadas se marcan."
+    },
+    {
+      "t": "Carrito",
+      "d": "Cantidades, y el cliente ve su total con todo incluido antes de pagar."
+    },
+    {
+      "t": "Empaque de regalo",
+      "d": "Opcional, con su costo, por pieza."
+    },
+    {
+      "t": "Cupones",
+      "d": "Un descuento que tu cliente aplica en su carrito."
+    },
+    {
+      "t": "Envío",
+      "d": "Cobro de envío con tarifa fija o por zona, y número de rastreo para tu cliente."
+    },
+    {
+      "t": "Hecha para el celular",
+      "d": "Se ve y se usa bien desde el teléfono, donde compra la mayoría."
+    }
+  ],
+  "porConfirmar": [
+    "Plazo de entrega en días hábiles",
+    "Cómo recibes y administras tus pedidos (panel)",
+    "Cambios de productos y precios después de entregar",
+    "Quién registra y paga el dominio propio",
+    "Si Tienda con Marca incluye todo lo de Tienda Lista"
+  ],
+  "faq": [
+    {
+      "q": "¿Para qué negocios es?",
+      "r": "Para negocios que venden productos: joyería, accesorios, ropa, artesanías. Si vendes comida y quieres recibir pedidos de platillos, lo que buscas son los Menús de pedidos."
+    },
+    {
+      "q": "¿En qué se diferencia de los menús de pedidos?",
+      "r": "Los menús de pedidos son para restaurantes: tu cliente arma un pedido de comida y tu cocina lo recibe. Una tienda en línea es para productos: catálogo con fotos, variantes, existencias, carrito y envío por paquetería. Son servicios distintos, con su propia página, su propia alta y su propio precio."
+    },
+    {
+      "q": "¿Cuánto cuesta?",
+      "r": "Tienda Lista: $4,900 una vez y $599 al mes. Tienda con Marca: $9,900 una vez y $799 al mes. Todo con IVA incluido. Fundadores: los primeros 3 clientes pagan el arranque a mitad de precio ($2,450 en Tienda Lista y $4,950 en Tienda con Marca)."
+    },
+    {
+      "q": "¿Qué incluye cada opción?",
+      "r": "Tienda Lista: diseño base, hasta 30 productos, pagos con Mercado Pago, y subdominio o dominio propio. Tienda con Marca: logo y colores, hasta 100 productos y dominio propio. Todo lo de Tienda Lista, en Tienda con Marca: {{PC}}"
+    },
+    {
+      "q": "¿Puedo ver una tienda funcionando?",
+      "r": "Sí: Ax Joyas, en joyas.axrobles.com. Es una tienda de muestra con una marca inventada, hecha por mí para que veas cómo se vería y se sentiría la tuya."
+    },
+    {
+      "q": "¿Ax Joyas vende de verdad?",
+      "r": "No. Es una muestra: las fotos son de muestra, el pago es simulado y los precios, las existencias y los envíos son de ejemplo. No se cobra ni se envía nada."
+    },
+    {
+      "q": "¿Cómo me pagan mis clientes?",
+      "r": "Con Mercado Pago. La tarifa de cada cobro con tarjeta la cobra Mercado Pago. El pago de la tienda de muestra es simulado."
+    },
+    {
+      "q": "¿Cómo se envían mis pedidos?",
+      "r": "Tú eliges tu paquetería y generas tus guías, por ejemplo en Envia.com o Skydropx. La tienda cobra el envío con una tarifa fija o por zona, y le avisa a tu cliente con su número de rastreo."
+    },
+    {
+      "q": "¿La tienda cotiza el envío en vivo?",
+      "r": "Todavía no. La cotización en vivo y las guías automáticas quedan como extra a futuro. Hoy el envío se cobra con la tarifa fija o por zona que tú defines."
+    },
+    {
+      "q": "¿Quién se encarga de los impuestos y las facturas?",
+      "r": "Tú. Eres responsable de tus impuestos y de tus facturas. La tienda muestra los precios con IVA incluido."
+    },
+    {
+      "q": "¿Qué datos de mis productos necesito darte?",
+      "r": "Fotos, nombre, precio con IVA, las variantes que tengan (color, material, largo), cuántas piezas hay de cada una, y el peso y las medidas de cada producto. La tienda tiene campos para guardar el peso y las medidas."
+    },
+    {
+      "q": "¿Cuántos productos caben?",
+      "r": "Hasta 30 en Tienda Lista y hasta 100 en Tienda con Marca."
+    },
+    {
+      "q": "¿Tendré mi propio dominio?",
+      "r": "En Tienda Lista, un subdominio o tu dominio propio. En Tienda con Marca, tu dominio propio. Quién registra el dominio y quién lo paga: {{PC}}"
+    },
+    {
+      "q": "¿Cuánto tarda en estar lista?",
+      "r": "Se mide en días hábiles, desde que me mandas tus productos. Cuántos: {{PC}}"
+    },
+    {
+      "q": "¿Puedo cambiar mis productos y precios después?",
+      "r": "Es algo que confirmo contigo antes de empezar. {{PC}}"
+    }
+  ],
+  "envios": {
+    "titulo": "Cómo se envían tus pedidos",
+    "puntos": [
+      {
+        "t": "Tú eliges tu paquetería",
+        "d": "Y generas tus guías tú, por ejemplo en Envia.com o Skydropx."
+      },
+      {
+        "t": "La tienda cobra el envío",
+        "d": "Con una tarifa fija o por zona, que defines tú."
+      },
+      {
+        "t": "Tu cliente recibe su número de rastreo",
+        "d": "La tienda le avisa con el número de rastreo de su paquete."
+      }
+    ],
+    "futuro": "Cotización en vivo y guías automáticas: quedan como extra a futuro.",
+    "muestra": "En Ax Joyas ves un ejemplo del cobro de envío, con tarifas de ejemplo: una fija en Guadalajara y otra por peso para el resto del país."
+  },
+  "impuestos": {
+    "titulo": "Impuestos y datos de tus productos",
+    "puntos": [
+      {
+        "t": "Tus impuestos y facturas son tuyos",
+        "d": "Eres responsable de tus impuestos y de tus facturas. La tienda muestra los precios con IVA incluido."
+      },
+      {
+        "t": "Tú me das el peso y las medidas",
+        "d": "De cada producto. La tienda tiene campos para guardarlos."
+      }
+    ]
+  }
+}
