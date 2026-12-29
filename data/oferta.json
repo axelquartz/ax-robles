@@ -1,7 +1,7 @@
 {
   "nota": "Textos de la página /pedidos. Las preguntas con \"pendiente\": true no se muestran hasta que Axel confirme la respuesta; al confirmarla, se escribe en \"r\" y se quita \"pendiente\".",
   "hero": {
-    "para": "Para restaurantes de Guadalajara que venden en Rappi, Uber Eats o DiDi",
+    "para": "Para restaurantes de Guadalajara que reciben pedidos por WhatsApp o venden en Rappi, Uber Eats o DiDi",
     "titulo": "Tus pedidos de WhatsApp, ordenados y pagados, con tu marca.",
     "texto": "Tus clientes arman su pedido y pagan con tarjeta en tu propio link. Tu cocina lo ve al instante y tu repartidor recibe la dirección en su celular. Pruébalo 30 días sin pagar nada.",
     "puntos": [

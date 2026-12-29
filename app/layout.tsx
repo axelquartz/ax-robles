@@ -10,7 +10,7 @@ const data = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400"], variable: "--f
 export const metadata: Metadata = {
   title: "AX Robles · Pedidos Directos para restaurantes",
   description:
-    "Para restaurantes que venden en Rappi, Uber Eats o DiDi: tus clientes te piden directo, sin comisión. Mándame tu menú y yo armo tu tienda. $949 al mes con IVA incluido y primer mes gratis.",
+    "Para restaurantes que reciben pedidos por WhatsApp o venden en Rappi, Uber Eats o DiDi: tus clientes te piden directo, sin comisión. Mándame tu menú y yo armo tu tienda. $949 al mes con IVA incluido y primer mes gratis.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
