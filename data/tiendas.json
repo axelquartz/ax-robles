@@ -14,7 +14,7 @@
         "nombre": "Tienda Lista",
         "para": "Una tienda lista para vender, con diseño base.",
         "arranque": 4900,
-        "mensualidad": 599,
+        "mensualidad": 649,
         "fundador": 2450,
         "incluye": [
           {
@@ -27,10 +27,10 @@
             "t": "Pagos con Mercado Pago"
           },
           {
-            "t": "Subdominio gratis (y dominio propio, si lo quieres)"
+            "t": "Dominio .com o .com.mx incluido, sin cobro aparte"
           },
           {
-            "t": "Panel de pedidos con aviso por correo o WhatsApp"
+            "t": "Panel de pedidos con aviso por correo y en tu celular"
           }
         ],
         "plazoDias": 20
@@ -108,7 +108,7 @@
     },
     {
       "t": "Panel de pedidos",
-      "d": "Ves tus pedidos en un panel y te llega un aviso por correo o WhatsApp cuando entra uno."
+      "d": "Ves tus pedidos en un panel y te llega un aviso por correo y en tu celular cuando entra uno."
     },
     {
       "t": "Hecha para el celular",
@@ -127,11 +127,11 @@
     },
     {
       "q": "¿Cuánto cuesta?",
-      "r": "Tienda Lista: $4,900 una vez y $599 al mes. Tienda con Marca: $9,900 una vez y $799 al mes. Todo con IVA incluido. Fundadores: los primeros 3 clientes pagan el arranque a mitad de precio ($2,450 en Tienda Lista y $4,950 en Tienda con Marca)."
+      "r": "Tienda Lista: $4,900 una vez y $649 al mes. Tienda con Marca: $9,900 una vez y $799 al mes. Todo con IVA incluido. Fundadores: los primeros 3 clientes pagan el arranque a mitad de precio ($2,450 en Tienda Lista y $4,950 en Tienda con Marca)."
     },
     {
       "q": "¿Qué incluye cada opción?",
-      "r": "Tienda Lista: diseño base, hasta 30 productos, pagos con Mercado Pago, panel de pedidos y subdominio gratis. Tienda con Marca: todo lo de Tienda Lista, más logo y colores, hasta 100 productos y un dominio .com o .com.mx incluido."
+      "r": "Tienda Lista: diseño base, hasta 30 productos, pagos con Mercado Pago, panel de pedidos y un dominio .com o .com.mx incluido. Tienda con Marca: todo lo de Tienda Lista, más logo y colores, y hasta 100 productos."
     },
     {
       "q": "¿Cuánto tarda en estar lista?",
@@ -151,7 +151,7 @@
     },
     {
       "q": "¿Cómo me entero de mis pedidos?",
-      "r": "Los ves en un panel, y te llega un aviso por correo o por WhatsApp cuando entra uno."
+      "r": "Los ves en un panel, y te llega un aviso por correo y en tu celular cuando entra uno. Desde el panel puedes avisarle a tu cliente por WhatsApp con un toque, con el mensaje ya escrito."
     },
     {
       "q": "¿Cómo se envían mis pedidos?",
@@ -175,7 +175,7 @@
     },
     {
       "q": "¿Tendré mi propio dominio y quién se encarga de él?",
-      "r": "Yo lo compro y lo administro, sin trámites para ti. En Tienda con Marca el dominio .com o .com.mx va incluido en el precio: la compra y la renovación están dentro de la mensualidad, sin cobro aparte. En Tienda Lista usas un subdominio gratis y, si quieres un dominio propio, se agrega con el mismo esquema."
+      "r": "Yo lo compro y lo administro, sin trámites para ti. En las dos tiendas el dominio .com o .com.mx va incluido en el precio: la compra y la renovación están dentro de la mensualidad, sin cobro aparte. Si el negocio se va, te lo transfiero."
     },
     {
       "q": "¿Qué pasa con mi dominio si dejo el servicio?",
@@ -226,12 +226,12 @@
         "d": "No tienes trámites que hacer con el dominio."
       },
       {
-        "t": "Tienda con Marca: .com o .com.mx incluido",
-        "d": "La compra y la renovación van dentro de la mensualidad, sin cobro aparte."
+        "t": "Incluido en las dos tiendas",
+        "d": "Un dominio .com o .com.mx, en Tienda Lista y en Tienda con Marca."
       },
       {
-        "t": "Tienda Lista: subdominio gratis",
-        "d": "Si quieres un dominio propio, se agrega con el mismo esquema: yo lo compro y lo administro."
+        "t": "Sin cobro aparte",
+        "d": "La compra y la renovación van dentro de la mensualidad."
       },
       {
         "t": "Si te vas, es tuyo",
