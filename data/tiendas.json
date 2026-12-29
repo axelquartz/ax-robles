@@ -27,9 +27,13 @@
             "t": "Pagos con Mercado Pago"
           },
           {
-            "t": "Subdominio o dominio propio"
+            "t": "Subdominio gratis (y dominio propio, si lo quieres)"
+          },
+          {
+            "t": "Panel de pedidos con aviso por correo o WhatsApp"
           }
-        ]
+        ],
+        "plazoDias": 7
       },
       {
         "id": "marca",
@@ -40,27 +44,24 @@
         "fundador": 4950,
         "incluye": [
           {
+            "t": "Todo lo de Tienda Lista"
+          },
+          {
             "t": "Logo y colores"
           },
           {
             "t": "Hasta 100 productos"
           },
           {
-            "t": "Dominio propio"
-          },
-          {
-            "t": "Todo lo de Tienda Lista",
-            "confirmar": true
+            "t": "Dominio .com o .com.mx incluido, sin cobro aparte"
           }
-        ]
+        ],
+        "plazoDias": 10
       }
     ],
-    "plazo": {
-      "titulo": "Plazo de entrega",
-      "valor": null,
-      "nota": "Días hábiles, desde que me mandas tus productos"
-    },
-    "mercadoPago": "La tarifa de cada cobro con tarjeta la cobra Mercado Pago."
+    "mercadoPago": "La tarifa de cada cobro con tarjeta la cobra Mercado Pago.",
+    "cambios": "Los cambios menores están incluidos en la mensualidad. Un rediseño se cotiza aparte.",
+    "plazoNota": "Días hábiles, desde que me mandas tus productos."
   },
   "pasos": [
     {
@@ -106,17 +107,15 @@
       "d": "Cobro de envío con tarifa fija o por zona, y número de rastreo para tu cliente."
     },
     {
+      "t": "Panel de pedidos",
+      "d": "Ves tus pedidos en un panel y te llega un aviso por correo o WhatsApp cuando entra uno."
+    },
+    {
       "t": "Hecha para el celular",
       "d": "Se ve y se usa bien desde el teléfono, donde compra la mayoría."
     }
   ],
-  "porConfirmar": [
-    "Plazo de entrega en días hábiles",
-    "Cómo recibes y administras tus pedidos (panel)",
-    "Cambios de productos y precios después de entregar",
-    "Quién registra y paga el dominio propio",
-    "Si Tienda con Marca incluye todo lo de Tienda Lista"
-  ],
+  "porConfirmar": [],
   "faq": [
     {
       "q": "¿Para qué negocios es?",
@@ -132,7 +131,11 @@
     },
     {
       "q": "¿Qué incluye cada opción?",
-      "r": "Tienda Lista: diseño base, hasta 30 productos, pagos con Mercado Pago, y subdominio o dominio propio. Tienda con Marca: logo y colores, hasta 100 productos y dominio propio. Todo lo de Tienda Lista, en Tienda con Marca: {{PC}}"
+      "r": "Tienda Lista: diseño base, hasta 30 productos, pagos con Mercado Pago, panel de pedidos y subdominio gratis. Tienda con Marca: todo lo de Tienda Lista, más logo y colores, hasta 100 productos y un dominio .com o .com.mx incluido."
+    },
+    {
+      "q": "¿Cuánto tarda en estar lista?",
+      "r": "7 días hábiles en Tienda Lista y 10 días hábiles en Tienda con Marca, contados desde que me mandas tus productos."
     },
     {
       "q": "¿Puedo ver una tienda funcionando?",
@@ -145,6 +148,10 @@
     {
       "q": "¿Cómo me pagan mis clientes?",
       "r": "Con Mercado Pago. La tarifa de cada cobro con tarjeta la cobra Mercado Pago. El pago de la tienda de muestra es simulado."
+    },
+    {
+      "q": "¿Cómo me entero de mis pedidos?",
+      "r": "Los ves en un panel, y te llega un aviso por correo o por WhatsApp cuando entra uno."
     },
     {
       "q": "¿Cómo se envían mis pedidos?",
@@ -167,16 +174,16 @@
       "r": "Hasta 30 en Tienda Lista y hasta 100 en Tienda con Marca."
     },
     {
-      "q": "¿Tendré mi propio dominio?",
-      "r": "En Tienda Lista, un subdominio o tu dominio propio. En Tienda con Marca, tu dominio propio. Quién registra el dominio y quién lo paga: {{PC}}"
+      "q": "¿Tendré mi propio dominio y quién se encarga de él?",
+      "r": "Yo lo compro y lo administro, sin trámites para ti. En Tienda con Marca el dominio .com o .com.mx va incluido en el precio: la compra y la renovación están dentro de la mensualidad, sin cobro aparte. En Tienda Lista usas un subdominio gratis y, si quieres un dominio propio, se agrega con el mismo esquema."
     },
     {
-      "q": "¿Cuánto tarda en estar lista?",
-      "r": "Se mide en días hábiles, desde que me mandas tus productos. Cuántos: {{PC}}"
+      "q": "¿Qué pasa con mi dominio si dejo el servicio?",
+      "r": "Si el negocio se va, le transfiero el dominio."
     },
     {
-      "q": "¿Puedo cambiar mis productos y precios después?",
-      "r": "Es algo que confirmo contigo antes de empezar. {{PC}}"
+      "q": "¿Qué pasa con los cambios después de entregar mi tienda?",
+      "r": "Los cambios menores están incluidos en la mensualidad. Un rediseño se cotiza aparte."
     }
   ],
   "envios": {
@@ -208,6 +215,27 @@
       {
         "t": "Tú me das el peso y las medidas",
         "d": "De cada producto. La tienda tiene campos para guardarlos."
+      }
+    ]
+  },
+  "dominio": {
+    "titulo": "Tu dominio, sin trámites",
+    "puntos": [
+      {
+        "t": "Yo lo compro y lo administro",
+        "d": "No tienes trámites que hacer con el dominio."
+      },
+      {
+        "t": "Tienda con Marca: .com o .com.mx incluido",
+        "d": "La compra y la renovación van dentro de la mensualidad, sin cobro aparte."
+      },
+      {
+        "t": "Tienda Lista: subdominio gratis",
+        "d": "Si quieres un dominio propio, se agrega con el mismo esquema: yo lo compro y lo administro."
+      },
+      {
+        "t": "Si te vas, es tuyo",
+        "d": "Si el negocio se va, le transfiero el dominio."
       }
     ]
   }

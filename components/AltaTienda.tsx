@@ -85,7 +85,7 @@ export default function AltaTienda() {
             return (
               <label key={n} className={`flex cursor-pointer flex-col rounded-3xl border p-5 text-[15px] ${f.plan === n ? "border-accent bg-accent/10" : "border-line"}`}>
                 <span className="flex items-center gap-3"><input type="radio" name="plan" checked={f.plan === n} onChange={() => setF({ ...f, plan: n })} className="accent-[var(--accent)]" /><span className="text-lg">{n}</span></span>
-                <span className="mt-2 text-mute">{p ? <><span className="tabular-nums">${p.arranque.toLocaleString("es-MX")}</span> una vez + <span className="tabular-nums">${p.mensualidad.toLocaleString("es-MX")}</span>/mes</> : "Te ayudo a elegir."}</span>
+                <span className="mt-2 text-mute">{p ? <><span className="tabular-nums">${p.arranque.toLocaleString("es-MX")}</span> una vez + <span className="tabular-nums">${p.mensualidad.toLocaleString("es-MX")}</span>/mes · lista en {p.plazoDias} días hábiles</> : "Te ayudo a elegir."}</span>
               </label>
             );
           })}

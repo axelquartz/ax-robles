@@ -46,7 +46,7 @@ export default function TiendasLanding() {
               <p className="mt-5 max-w-xl text-lg text-mute sm:text-xl">Si vendes joyería, accesorios, ropa o artesanías, te armo una tienda con fotos grandes, variantes, existencias, carrito y envío. Tú me mandas tus productos; yo hago el resto.</p>
               <ul className="mt-7 flex flex-wrap gap-2 text-[15px]">
                 <li className="rounded-full border border-line px-4 py-2">Con tu marca</li>
-                <li className="rounded-full border border-line px-4 py-2">Hecha para el celular</li>
+                <li className="rounded-full border border-line px-4 py-2">Lista en {lista.plazoDias} o {t.precios.planes[1].plazoDias} días hábiles</li>
                 <li className="rounded-full border border-line px-4 py-2">Desde <span className="tabular-nums">{mx(lista.arranque)}</span> + <span className="tabular-nums">{mx(lista.mensualidad)}</span>/mes</li>
                 <li className="rounded-full border border-line px-4 py-2">Todo con IVA incluido</li>
               </ul>
@@ -107,7 +107,7 @@ export default function TiendasLanding() {
           <div className={wrap}>
             <h2 className="max-w-3xl text-4xl leading-tight sm:text-6xl">Lo que trae una tienda como esta.</h2>
             <p className="mt-4 max-w-2xl text-lg text-mute">Esto es lo que ves funcionando en la tienda de muestra.</p>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {t.incluye.map((x) => (
                 <div key={x.t} className="rounded-3xl border border-line p-6">
                   <h3 className="text-xl">{x.t}</h3>
@@ -115,7 +115,6 @@ export default function TiendasLanding() {
                 </div>
               ))}
             </div>
-            <p className="mt-8 max-w-3xl text-mute">Cómo recibes y administras tus pedidos, y los cambios de productos y precios después de entregar tu tienda: <PorConfirmar className="align-middle" /></p>
           </div>
         </section>
 
@@ -136,6 +135,15 @@ export default function TiendasLanding() {
                 {t.impuestos.puntos.map((x) => <li key={x.t} className="rounded-3xl border border-line p-6"><h3 className="text-xl">{x.t}</h3><p className="mt-2 text-[15px] text-mute">{x.d}</p></li>)}
               </ul>
             </div>
+          </div>
+        </section>
+
+        <section className="border-t border-line bg-surface py-16 sm:py-24">
+          <div className={wrap}>
+            <h2 className="max-w-3xl text-3xl leading-tight sm:text-5xl">{t.dominio.titulo}</h2>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {t.dominio.puntos.map((x) => <li key={x.t} className="rounded-3xl border border-line p-6"><h3 className="text-xl">{x.t}</h3><p className="mt-2 text-[15px] text-mute">{x.d}</p></li>)}
+            </ul>
           </div>
         </section>
 
@@ -161,7 +169,7 @@ export default function TiendasLanding() {
         <section id="precios" className="py-16 sm:py-24">
           <div className={wrap}>
             <h2 className="text-4xl sm:text-6xl">Precios</h2>
-            <p className="mt-4 max-w-2xl text-lg text-mute">{p.iva}</p>
+            <p className="mt-4 max-w-2xl text-lg text-mute">{p.iva} {p.plazoNota}</p>
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {p.planes.map((x) => (
                 <div key={x.id} className="flex flex-col rounded-3xl border border-line p-7">
@@ -169,8 +177,9 @@ export default function TiendasLanding() {
                   <p className="mt-1 text-mute">{x.para}</p>
                   <p className="mt-6 text-5xl font-display font-light tabular-nums">{mx(x.arranque)}<span className="ml-2 text-base font-sans text-mute">una vez</span></p>
                   <p className="mt-1 text-2xl font-display font-light tabular-nums">+ {mx(x.mensualidad)}<span className="ml-2 text-base font-sans text-mute">al mes</span></p>
+                  <p className="mt-4 inline-flex w-fit rounded-full border border-line px-4 py-1.5 text-[15px]">Lista en {x.plazoDias} días hábiles</p>
                   <ul className="mt-6 space-y-2 text-[15px]">
-                    {x.incluye.map((i) => <li key={i.t} className="flex gap-3"><span aria-hidden="true" className="text-accent">✓</span><span>{i.t}{"confirmar" in i && i.confirmar ? <PorConfirmar className="ml-2" /> : null}</span></li>)}
+                    {x.incluye.map((i) => <li key={i.t} className="flex gap-3"><span aria-hidden="true" className="text-accent">✓</span><span>{i.t}{null}</span></li>)}
                   </ul>
                   <Link href={`/tiendas/empezar?plan=${x.id}`} className={`${x.id === "lista" ? btnPrimary : btnGhost} mt-8 self-start`}>Quiero {x.nombre}</Link>
                 </div>
@@ -182,7 +191,7 @@ export default function TiendasLanding() {
             </div>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
               <p className="rounded-3xl border border-line p-6 text-[15px] text-mute">{p.mercadoPago}</p>
-              <div className="rounded-3xl border border-line p-6"><p className="text-sm text-mute">{p.plazo.titulo}</p><p className="mt-2"><PorConfirmar /></p><p className="mt-2 text-sm text-mute">{p.plazo.nota}</p></div>
+              <p className="rounded-3xl border border-line p-6 text-[15px] text-mute">{p.cambios}</p>
             </div>
           </div>
         </section>
