@@ -33,7 +33,7 @@
             "t": "Panel de pedidos con aviso por correo o WhatsApp"
           }
         ],
-        "plazoDias": 7
+        "plazoDias": 20
       },
       {
         "id": "marca",
@@ -56,7 +56,7 @@
             "t": "Dominio .com o .com.mx incluido, sin cobro aparte"
           }
         ],
-        "plazoDias": 10
+        "plazoDias": 25
       }
     ],
     "mercadoPago": "La tarifa de cada cobro con tarjeta la cobra Mercado Pago.",
@@ -135,7 +135,7 @@
     },
     {
       "q": "¿Cuánto tarda en estar lista?",
-      "r": "7 días hábiles en Tienda Lista y 10 días hábiles en Tienda con Marca, contados desde que me mandas tus productos."
+      "r": "20 días hábiles (unas 4 semanas) en Tienda Lista y 25 días hábiles (unas 5 semanas) en Tienda con Marca, contados desde que me mandas tus productos. Las primeras tiendas se construyen junto con sus dueños, por eso el plazo es más largo; si el tuyo va más rápido, te lo digo desde el inicio."
     },
     {
       "q": "¿Puedo ver una tienda funcionando?",
